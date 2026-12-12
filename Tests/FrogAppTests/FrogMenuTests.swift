@@ -2,18 +2,20 @@ import AppKit
 import Testing
 import FrogApp
 
-@MainActor private func makeMenu(_ login: FakeLogin, hidden: Bool = false) -> FrogMenu {
-    FrogMenu(login: login, isHidden: { hidden }, toggleHidden: {}, quit: {})
+@MainActor private final class Clicks { var hide = 0, quit = 0 }
+
+@MainActor private func makeMenu(_ login: FakeLogin, hidden: Bool = false, clicks: Clicks = Clicks()) -> FrogMenu {
+    FrogMenu(login: login, isHidden: { hidden }, toggleHidden: { clicks.hide += 1 }, quit: { clicks.quit += 1 })
 }
 @MainActor private func titles(_ m: FrogMenu) -> [String] {
     m.menu.items.filter { !$0.isSeparatorItem }.map(\.title)
 }
 
-/// Runs a menu item's action the way a click would. (`performActionForItem` does
-/// nothing when the shared application has not been started yet in the test run.)
+/// Chooses a menu item through AppKit, as a click would. performActionForItem
+/// does nothing until the shared application exists, so create it first.
 @MainActor private func choose(_ m: FrogMenu, _ index: Int) {
-    let item = m.menu.items[index]
-    _ = item.target?.perform(item.action!, with: item)
+    _ = NSApplication.shared
+    m.menu.performActionForItem(at: index)
 }
 
 @MainActor @Test func menuHasThreeItemsInOrder() {
@@ -53,6 +55,44 @@ import FrogApp
     let m = makeMenu(login)
     m.menuWillOpen(m.menu)
     choose(m, 1)
+    #expect(login.turnOnAttempts == 1)
     m.menuWillOpen(m.menu)
     #expect(m.menu.items[1].state == .off)
+}
+
+@MainActor @Test func choosingTurnsTheSettingOnThenOff() {
+    let login = FakeLogin(.off)
+    let m = makeMenu(login)
+    m.menuWillOpen(m.menu)
+    choose(m, 1)
+    #expect(login.turnedOn == 1 && login.turnedOff == 0)
+    m.menuWillOpen(m.menu)
+    #expect(m.menu.items[1].state == .on)
+    choose(m, 1)
+    #expect(login.turnedOn == 1 && login.turnedOff == 1)
+    m.menuWillOpen(m.menu)
+    #expect(m.menu.items[1].state == .off)
+}
+
+@MainActor @Test func hideAndQuitItemsCallTheirOwnClosures() {
+    let clicks = Clicks()
+    let m = makeMenu(FakeLogin(), clicks: clicks)
+    m.menuWillOpen(m.menu)
+    choose(m, 0)
+    #expect(clicks.hide == 1 && clicks.quit == 0)
+    choose(m, 3)
+    #expect(clicks.hide == 1 && clicks.quit == 1)
+}
+
+@MainActor @Test func iconCoversExactlyTheArtRows() {
+    // Art is 20 columns by 14 rows, centred in a square: 3 empty rows above and below at 1x.
+    let expected = [1: 3...14, 2: 5...30]
+    for rep in FrogMenu.makeIcon().representations.compactMap({ $0 as? NSBitmapImageRep }) {
+        let scale = rep.pixelsWide / 18
+        var rows = Set<Int>()
+        for y in 0..<rep.pixelsHigh { for x in 0..<rep.pixelsWide
+            where (rep.colorAt(x: x, y: y)?.alphaComponent ?? 0) > 0 { rows.insert(y) } }
+        #expect(rows.min() == expected[scale]?.lowerBound && rows.max() == expected[scale]?.upperBound,
+                "scale \(scale): rows \(rows.min() ?? -1)...\(rows.max() ?? -1)")
+    }
 }

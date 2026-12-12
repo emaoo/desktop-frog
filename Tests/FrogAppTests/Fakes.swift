@@ -4,9 +4,11 @@ import FrogApp
     var status: LoginStatus
     var failOnTurnOn = false
     var turnedOn = 0, turnedOff = 0, settingsOpened = 0
+    var turnOnAttempts = 0
     struct Refused: Error {}
     init(_ status: LoginStatus = .off) { self.status = status }
     func turnOn() throws {
+        turnOnAttempts += 1
         if failOnTurnOn { throw Refused() }
         turnedOn += 1; status = .on
     }

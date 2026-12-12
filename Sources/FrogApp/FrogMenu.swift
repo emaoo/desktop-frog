@@ -78,8 +78,8 @@ import FrogArt
                 for p in 0..<(rep.bytesPerRow * side) { data[p] = 0 }
                 for y in 0..<side {
                     for x in 0..<side {
-                        let c = Int((Double(x) + 0.5 - left) / unit.nextUp)
-                        let r = Int((Double(y) + 0.5 - top) / unit.nextUp)
+                        let c = Int(((Double(x) + 0.5 - left) / unit.nextUp).rounded(.down))
+                        let r = Int(((Double(y) + 0.5 - top) / unit.nextUp).rounded(.down))
                         guard c >= 0, c < cols, r >= 0, r < rows.count else { continue }
                         let row = Array(rows[r])
                         if c < row.count, row[c] != ".", row[c] != "b" { data[y * rep.bytesPerRow + x * 4 + 3] = 255 }
