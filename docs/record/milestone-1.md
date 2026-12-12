@@ -104,3 +104,7 @@ The coordinator looked at the rendered picture: the approved sitting frog, right
 **Decision by the coordinator:** two Minor findings join the fix round. T3-M1 is the same gap in the same test file, and T3-M3 is a visible flaw in what the owner is about to be shown. If wrong: a slightly larger fix. The other three are deferred for the milestone reviewer.
 
 **Fix round 1 of 5 started for Task 3.** The same builder was resumed with the findings word for word.
+
+**Builder returned from Task 3 fix round 1.** Commit `39417e8`. It repeated the reviewer's own breaks, and each now makes a test fail. The tests choose menu items the way AppKit does. Builder's claim: 20 of 20 tests pass, 25 runs in a row, with no warnings.
+
+**Agent started: Task 3 re-reviewer** (Sonnet). Assignment: judge only T3-I1, T3-M1 and T3-M3, repeat the breaks on a separate copy, and look for anything the fix broke. Why this model: the change is small and the questions are specific. Task 1's re-reviewer ran nothing; this one was told to run the breaks itself, because the finding is about what the tests can notice.
