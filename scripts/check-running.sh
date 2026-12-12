@@ -13,7 +13,7 @@ finish() { exit $FAILED; }
 PIDS=(); PATHS=()
 while read -r pid comm; do
     [ -n "$pid" ] || continue
-    if [ "$(basename "$comm")" = "$NAME" ]; then PIDS+=("$pid"); PATHS+=("$comm"); fi
+    if [ "${comm##*/}" = "$NAME" ]; then PIDS+=("$pid"); PATHS+=("$comm"); fi
 done < <(ps -axo pid=,comm=)
 
 if [ "${#PIDS[@]}" -ne 1 ]; then
