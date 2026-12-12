@@ -29,3 +29,5 @@ In date order. Every entry is something that happened: an agent started or retur
 3. *An option that isn't built yet gives a clear error and a failing exit code.* Why: ignoring it silently would look like success. If wrong: nothing lasting, since Tasks 4 and 8 replace it.
 4. *Scripts quit Frog with an ordinary signal, not AppleScript.* Why: AppleScript would make macOS ask for a permission. If wrong: a small script change.
 5. *Later milestones are scanned when they start.* Why: the owner said not to prepare later work while M1 is open. If wrong: a conflict is found later than it could have been.
+
+**Agent started: Task 1 builder** (Sonnet). Assignment: tests first, then the Swift package, launch options and the build, check and install scripts. Why this model: the plan spells the task out, but it spans several files and shell scripts, so the cheapest model would likely take more attempts. It was told not to touch `/Applications`.
