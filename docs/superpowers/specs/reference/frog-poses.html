@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Frog poses</title><style>*{box-sizing:border-box;margin:0;padding:0}:root{--bg-secondary:#fff;--border:#d1d1d6;--text-secondary:#6b6b70}body{font-family:system-ui;background:#f5f5f7;color:#1d1d1f;line-height:1.5;padding:2rem}h2{font-size:1.5rem;margin-bottom:.5rem}h3{font-size:1.1rem;margin-bottom:.25rem}.subtitle{color:var(--text-secondary);margin-bottom:1.5rem}</style></head><body>
+<style>
+.wrap{max-width:1080px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1rem;margin-top:1.25rem}
+.cell{grid-column:span 2;background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.cell.half{grid-column:span 3}
+.cell.maybe{border-style:dashed}
+@media(max-width:760px){.cell,.cell.half{grid-column:span 3}}
+.pic{background:#cfe0e6;height:236px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px}
+.cell svg{height:216px;width:100%}
+.cell .t{padding:.8rem 1rem 1rem}.cell p{font-size:.85rem;color:var(--text-secondary)}
+.desk{border-radius:12px;height:250px;position:relative;overflow:hidden;background:linear-gradient(#7d9bb8,#c9b9bd 75%,#dcc5b5)}
+.win{position:absolute;left:5%;top:20px;width:66%;height:200px;background:#fff;border-radius:10px;box-shadow:0 12px 34px #0003;padding:14px 18px}
+.dots{display:flex;gap:6px;margin-bottom:16px}.dots i{width:10px;height:10px;border-radius:50%;background:#d5d5da}
+.ln{height:8px;border-radius:4px;background:#e7e7ec;margin-bottom:11px}
+.home{position:absolute;right:2%;bottom:0}.home svg{width:136px;height:112px;display:block}
+.mt{margin:1.75rem 0 -.25rem}
+.blink{animation:blink 5s steps(1) infinite}.rare{animation-duration:9s}
+@keyframes blink{0%,100%{opacity:0}93%{opacity:1}96.5%{opacity:0}}
+.rare{animation-name:rare}@keyframes rare{0%,100%{opacity:0}60%{opacity:1}62%{opacity:0}}
+.a,.b{animation:ta .5s steps(1) infinite}.b{animation-name:tb}
+@keyframes ta{0%{opacity:1}50%,100%{opacity:0}}@keyframes tb{0%{opacity:0}50%,100%{opacity:1}}
+.s3>.a,.s3>.b{animation-duration:3.4s}.s1>.a,.s1>.b{animation-duration:.9s}
+.puff{animation:puff 3.6s steps(1) infinite}@keyframes puff{0%,100%{opacity:0}45%{opacity:1}58%{opacity:0}64%{opacity:1}80%{opacity:0}}
+.jump{animation:jy 3.2s infinite}
+@keyframes jy{0%,18%{transform:translateY(0);animation-timing-function:cubic-bezier(.15,.7,.4,1)}38%{transform:translateY(-15px);animation-timing-function:cubic-bezier(.6,0,.85,.35)}56%,100%{transform:translateY(0)}}
+.sit{animation:si 3.2s steps(1) infinite}@keyframes si{0%{opacity:1}10%{opacity:0}62%,100%{opacity:1}}
+.squash{animation:sq 3.2s steps(1) infinite}@keyframes sq{0%{opacity:0}10%{opacity:1}18%{opacity:0}56%{opacity:1}62%,100%{opacity:0}}
+.air{animation:ai 3.2s steps(1) infinite}@keyframes ai{0%{opacity:0}18%{opacity:1}56%,100%{opacity:0}}
+.heart{animation:he 3.2s infinite}@keyframes he{0%,24%{opacity:0;transform:translateY(3px)}34%,72%{opacity:1;transform:none}88%,100%{opacity:0;transform:translateY(-2px)}}
+.zf{animation:zf 4.5s steps(1) infinite}.z2{animation-name:zf2}.z3{animation-name:zf3}
+@keyframes zf{0%{opacity:0}12%{opacity:1}88%,100%{opacity:0}}@keyframes zf2{0%{opacity:0}32%{opacity:1}88%,100%{opacity:0}}@keyframes zf3{0%{opacity:0}52%{opacity:1}88%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.wrap *{animation:none!important}.b,.blink,.puff,.squash,.air{opacity:0}}
+</style>
+<div class="wrap">
+<h2>The frog's poses</h2>
+<p class="subtitle">It jumps only when you click it.</p>
+<div class="desk"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="ln" style="width:44%"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:81%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:38%"></div></div><div class="home" data-p="sit"></div></div>
+<div class="grid">
+<div class="cell"><div class="pic" data-p="sit"></div><div class="t"><h3>Sitting</h3><p>Its usual state, with a blink now and then.</p></div></div>
+<div class="cell"><div class="pic" data-p="lap"></div><div class="t"><h3>On its laptop</h3><p>Typing away, with a rare blink about every nine seconds.</p></div></div>
+<div class="cell"><div class="pic" data-p="zzz"></div><div class="t"><h3>Asleep</h3><p>Naps while you work, and dozes off if you leave. It just opens its eyes when you return.</p></div></div>
+<div class="cell"><div class="pic" data-p="croak"></div><div class="t"><h3>Croaking, silently</h3><p>Its throat puffs up every 5 to 10 minutes while it is awake.</p></div></div>
+<div class="cell"><div class="pic" data-p="jump"></div><div class="t"><h3>You click it</h3><p>It crouches, then jumps about its own height, with a heart.</p></div></div>
+<div class="cell"><div class="pic" data-p="drag"></div><div class="t"><h3>You move it</h3><p>It dangles while you drag it, then stays where you put it.</p></div></div>
+</div>
+<h3 class="mt">Saved for later</h3>
+<div class="grid">
+<div class="cell half maybe"><div class="pic" data-p="judge"></div><div class="t"><h3>Judging you</h3><p>Once in a while, a long sideways look toward your work.</p></div></div>
+</div></div>
+<script>
+(()=>{
+const pal={K:'#17330F',D:'#2C5F20',g:'#8BDF7B',m:'#66B558',y:'#D3F3B5',Y:'#B9E39A',b:'#0B1209',p:'#F29C8C',w:'#ffffff',s:'#8E99AB',t:'#5B6577',n:'#DFF3FF',r:'#E0524D',z:'#3E6B4C'};
+const dr=(rows,x0,yb)=>{let o='';const H=rows.length;rows.forEach((r,y)=>[...r].forEach((c,x)=>{if(pal[c])o+=`<rect x="${x0+x}" y="${yb-H+y}" width="1" height="1" fill="${pal[c]}"/>`}));return o};
+const X=12,G=29;
+const idle=[
+'..DDD...DDDD.......',
+'.DgggDDDggggD......',
+'.DbbggmmgbbggDD....',
+'.DbbgggggbbgggmD...',
+'KggggggggggggggmD..',
+'KgggbbbggggggggmDK.',
+'KppggggggppggggmKgD.',
+'KggggggggggggmmKgggD',
+'.KyyyyyyygggmmDggmmD',
+'.KyyyyyyyggmmKmgmmmD',
+'..KyyyyyYmmmmKmmmmmD',
+'.KDgDyyDgDmmmKKmmmD.',
+'.KgDgmmgDgDmDgggmD..',
+'.KKKKKKKKKKKKKKKK...'];
+const sleep=[
+'...DDD...DDDD.......',
+'..DgggDDDggggDD.....',
+'.DggggmmgggggggDD...',
+'.DbbbgggbbbggggmmDK.',
+'KggggggggggggggmmKgD',
+'KppgbbggpppggggmKgggD',
+'KgggggggggggmmmKggmmD',
+'.KyyyyyyygmmmmKmmmmmD',
+'KgDgmmgDgDmmDggggmmD.',
+'KKKKKKKKKKKKKKKKKKK..'];
+const sleep2=[sleep[0],sleep[1],sleep[2],...sleep.slice(3)];
+const squash=[
+'...DDD...DDDD.......',
+'..DgggDDDggggDD.....',
+'.DgbggmmggbgggggDD...',
+'.DbgbgggbgbggggmmDK.',
+'KggggbbbgggggggmmKgD',
+'KppggggggppggggmKgggD',
+'KgggggggggggmmmKggmmD',
+'.KyyyyyyygmmmmKmmmmmD',
+'KgDgmmgDgDmmDggggmmD.',
+'KKKKKKKKKKKKKKKKKKK..'];
+const hang=[
+'..DDD...DDDD.....',
+'.DgggDDDggggD....',
+'.DbbggmmgbbggDD..',
+'.DbbgggggbbgggmD.',
+'KggggggggggggggmD',
+'KgggbbbgggggggmmK',
+'KppggggggppgggmmK',
+'.KgggggggggggmmmK',
+'KgKyyyyyygKgmmmmK',
+'KgKyyyyyyyKggmmmK',
+'KKKyyyyyyYmKKmmmK',
+'..KyyyyyYmmmmmmK.',
+'...KgmmmmmmmmmmK.'];
+const legsA=['...KgmKKKKKKgmK..','...KgmK....KgmK..','..KggK....KggmK..','..KKKK....KKKKK..'];
+const legsB=['...KgmKKKKKKgmK..','..KgmK....KgmK...','.KggK....KggmK...','.KKKK....KKKKK...'];
+// eye overlays sit at columns 2-3 and 9-10, rows 2-3 of a standing sprite
+const eyes=(H,l,r)=>{const top=G-H;return dr(l,X+2,top+2+l.length)+dr(r,X+9,top+2+r.length)};
+const shut=H=>eyes(H,['gg','bb'],['gg','bb']);
+const glad=H=>eyes(H,['gbg','bgb'],['gbg','bgb']);
+const wide=H=>eyes(H,['www','wbw','www'],['www','wbw','www']);
+const side=H=>eyes(H,['www','bww','www'],['www','bww','www']);
+const z=(x,y)=>dr(['zzzz','..z.','.z..','zzzz'],x,y);
+const zz=(x,y,i)=>`<g class="zf z${i}"><g transform="translate(${x} ${y}) scale(.5)">${dr(['zzzz','..z.','.z..','zzzz'],0,0)}</g></g>`;const zs=zz(X+19,G-9,1)+zz(X+21.5,G-12,2)+zz(X+20.5,G-15.5,3);
+const heart=(x,y)=>dr(['.r.r.','rrrrr','rrrrr','.rrr.','..r..'],x,y);
+const g=(c,s)=>`<g class="${c}">${s}</g>`;
+const ground=`<rect x="${X}" y="${G}" width="19" height="1" fill="#17330F" opacity=".13"/>`;
+const svg=(s,gr=ground)=>`<svg viewBox="0 -9 43 39" preserveAspectRatio="xMidYMax meet" shape-rendering="crispEdges">${gr}${s}</svg>`;
+const lapBody=dr(['ss..........','ssn.........','ssn.........','.ssn........','.ssn........','..ssn.......','..ssn.......','...ttttttttt'],X-12,G);
+const airSprite=hang.concat(legsA);
+const P={
+sit:svg(dr(idle,X,G)+g('blink',shut(14))),
+lap:svg(dr(idle,X,G)+g('blink rare',shut(14))+lapBody+g('a',dr(['Dgg','KKK'],X-2,G-1))+g('b',dr(['Dgg','KKK'],X-2,G-2)+''))
+,
+zzz:svg(g('s3',g('a',dr(sleep,X,G))+g('b',dr(sleep.slice(7),X,G)+dr(sleep.slice(0,7),X,G-2)))+zs),
+jump:svg(g('sit',dr(idle,X,G)+glad(14))+g('squash',dr(squash,X,G))+g('air',g('jump',dr(airSprite,X,G)+glad(17)))+g('heart',heart(X+20,G-17))),
+drag:svg(`<g transform="translate(0 -5)">`+dr(hang,X,G-4)+wide(17)+g('s1',g('a',dr(legsA,X,G))+g('b',dr(legsB,X,G)))+`</g>`,''),
+croak:svg(dr(idle,X,G)+g('puff',dr(['..yyyyyyy..','.yyyyyyyyy.','Kyyyyyyyyyy','Kyyyyyyyyyy','KyyyyyyyyYY','.KYYYYYYYY.'],X-1,G-3))),
+judge:svg(dr(idle,X,G)+side(14))
+};
+document.querySelectorAll('[data-p]').forEach(e=>e.innerHTML=P[e.dataset.p]);
+})();
+</script>
+
+</body></html>
