@@ -31,3 +31,14 @@ In date order. Every entry is something that happened: an agent started or retur
 5. *Later milestones are scanned when they start.* Why: the owner said not to prepare later work while M1 is open. If wrong: a conflict is found later than it could have been.
 
 **Agent started: Task 1 builder** (Sonnet). Assignment: tests first, then the Swift package, launch options and the build, check and install scripts. Why this model: the plan spells the task out, but it spans several files and shell scripts, so the cheapest model would likely take more attempts. It was told not to touch `/Applications`.
+
+**Agent returned: Task 1 builder.** Result: done, with concerns. Commits `8d495f5` and `7a24f70`. Claimed, not yet independently reviewed:
+
+- 3 tests (7 cases) pass. Both apps build, sign and pass `check-app.sh`. A wrong commit and a one-byte change are each rejected.
+- `check-running.sh` passes for a real launch and fails for a wrong commit and for a program replaced while running. Its first version broke on processes whose names start with `-`; running it for real exposed that, and `7a24f70` fixed it.
+- `install.sh` was tried only with a temporary folder in place of `/Applications`.
+- `codesign` worked without asking for the Mac password.
+
+**Process note.** The "failing first" run was made by moving `LaunchOptions.swift` away, so the code probably existed before the test was seen to fail. That is weaker than the order the plan asks for. The reviewer was asked to judge the evidence, and later builders get a plainer instruction.
+
+**Agent started: Task 1 reviewer** (Opus). Assignment: check `cdb174b..7a24f70` against the plan and design, then its quality, read-only. Why this model: every later check depends on these scripts, and one replaces an app in Applications.
