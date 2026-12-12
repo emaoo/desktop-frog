@@ -42,3 +42,11 @@ In date order. Every entry is something that happened: an agent started or retur
 **Process note.** The "failing first" run was made by moving `LaunchOptions.swift` away, so the code probably existed before the test was seen to fail. That is weaker than the order the plan asks for. The reviewer was asked to judge the evidence, and later builders get a plainer instruction.
 
 **Agent started: Task 1 reviewer** (Opus). Assignment: check `cdb174b..7a24f70` against the plan and design, then its quality, read-only. Why this model: every later check depends on these scripts, and one replaces an app in Applications.
+
+**Agent returned: Task 1 reviewer.** Result: **needs fixes**. 0 Critical, 2 Important, 7 Minor, all listed in the [review file](../reviews/milestone-1.md). The two Important ones: `check-running.sh` can pass while an old copy is running, and `install.sh` deletes the working app before the new one is known to be good. The builder's own tests had missed both.
+
+**The test-first order wasn't shown.** The reviewer agreed with the doubt above. It can't be repaired afterward, so it stays here as a lapse. Later builders are told to save the failing run before writing the code.
+
+**Decision by the coordinator:** two of the Minor findings, T1-M1 and T1-M2, go into the fix round as well. The skill normally leaves Minor ones out, and the plan says only that they *may* wait. Why: either could make a later check pass when it shouldn't. If wrong: a slightly larger fix. The other five are deferred for the milestone reviewer.
+
+**Fix round 1 of 5 started.** The same builder was resumed with the findings word for word.
