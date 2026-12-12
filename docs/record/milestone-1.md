@@ -64,3 +64,15 @@ In date order. Every entry is something that happened: an agent started or retur
 **Decision by the coordinator:** *Task 2's builder opens Frog Dev, not Frog.* Its Step 4 says to look for a process named `Frog`, but "Which app is launched" reserves that for the owner's installed copy. Why: macOS could confuse an extra copy with the installed one in the startup test. If wrong: nothing lost, since both come from the same code.
 
 **Agent started: Task 2 builder** (Sonnet). Assignment: the sitting frog's artwork, the corner position, and the see-through window. Told to save the failing test run before writing any app code.
+
+**Agent returned: Task 2 builder.** Result: done, with concerns. Commit `a1ceea4`. Claimed, not yet independently reviewed:
+
+- 11 of 11 tests pass, with no warnings. The failing run was saved before any code was written, with only empty placeholder files so that the package would load.
+- It changed one color and then one pixel on purpose. The artwork test failed both times, so it really does compare with the approved reference.
+- Both apps pass `check-app.sh`. Frog Dev opened, passed `check-running.sh`, and was closed again. No permission prompt appeared.
+- It added two tests the plan didn't list: one for a frame's bounds, and one that renders the view and checks every pixel at standard and Retina scale.
+- It couldn't see the real screen, so whether the frog is visible, sits above the Dock and leaves focus alone is **not tested** yet.
+
+The coordinator looked at the rendered picture: the approved sitting frog, right way up, with hard edges.
+
+**Agent started: Task 2 reviewer** (Opus). Assignment: check `edc2a9e..a1ceea4` against the plan and design, then its quality, read-only. Why this model: macOS window settings have effects the tests don't show.
