@@ -6,10 +6,10 @@ Every finding, and what happened to it. C is Critical, I is Important, M is Mino
 
 | ID | Where | Finding | State |
 |---|---|---|---|
-| T1-I1 | `check-running.sh` | Reports all PASS while an old copy is running, if the whole app folder was renamed into place. Renaming a folder doesn't change the times of the files in it. Reproduced by the reviewer. | Fix round 1 |
-| T1-I2 | `install.sh` | Deletes the working app before the new one is known to be good. A failed copy, the same path for source and destination, or a badly signed build each leave the owner with no working app. First two reproduced by the reviewer. | Fix round 1 |
-| T1-M1 | `check-app.sh` | An empty commit argument silently skips the commit check | Fix round 1 |
-| T1-M2 | `build-app.sh` | If `git status` fails, the build is stamped as clean | Fix round 1 |
+| T1-I1 | `check-running.sh` | Reports all PASS while an old copy is running, if the whole app folder was renamed into place. Renaming a folder doesn't change the times of the files in it. Reproduced by the reviewer. | **Fixed** in `c2a48e8`, confirmed by a new reviewer |
+| T1-I2 | `install.sh` | Deletes the working app before the new one is known to be good. A failed copy, the same path for source and destination, or a badly signed build each leave the owner with no working app. First two reproduced by the reviewer. | **Fixed** in `c2a48e8`, confirmed by a new reviewer |
+| T1-M1 | `check-app.sh` | An empty commit argument silently skips the commit check | **Fixed** in `c2a48e8`, confirmed by a new reviewer |
+| T1-M2 | `build-app.sh` | If `git status` fails, the build is stamped as clean | **Fixed** in `c2a48e8`, confirmed by a new reviewer |
 | T1-M3 | `install.sh` | A running Frog whose app was deleted from disk isn't found or stopped | Deferred |
 | T1-M4 | `build-app.sh` | A failure other than signing leaves a half-made app in `build/` | Deferred |
 | T1-M5 | `LaunchOptionsTests` | No test for `--pose-sheet` or `--check-log`, or for their failing exit code | Deferred |
@@ -17,3 +17,11 @@ Every finding, and what happened to it. C is Critical, I is Important, M is Mino
 | T1-M7 | `check-running.sh` | A process started in the same second the file was placed passes | Deferred; the fix for T1-I1 may close it |
 
 Also noted, not a code fix: the report doesn't show the failing test being seen *before* the code was written. The tests themselves match the plan.
+
+## Task 1, re-review of fix round 1 (`3ff53a0..c2a48e8`): all four fixed
+
+| ID | Where | Finding | State |
+|---|---|---|---|
+| T1-M8 | `install.sh` | If putting the old app back ever failed, the script wouldn't say where it had kept it (a hidden `.Frog-previous-…` folder in Applications) | Deferred |
+
+The re-reviewer judged the fixes by reading the code and the builder's saved output. It ran nothing itself.

@@ -54,3 +54,7 @@ In date order. Every entry is something that happened: an agent started or retur
 **Builder returned from fix round 1.** Commit `c2a48e8`. It reproduced all four problems on the old scripts first, then showed the same steps giving the right result. `install.sh` now checks the new app, copies it beside the old one, swaps them by renaming, and restores the old app if a step fails. `check-running.sh` now also confirms the process is running the very file that is on disk. Builder's claim: 3 tests pass with no warnings. Not tried: a failure while restoring, and the final check failing after the swap.
 
 **Agent started: Task 1 re-reviewer** (Sonnet). Assignment: judge only T1-I1, T1-I2, T1-M1 and T1-M2, and whether the fix broke anything. Why a new agent: the builder can't confirm its own fix. Why this model: the change is small and the questions are specific.
+
+**Agent returned: Task 1 re-reviewer.** Result: all four findings fixed, nothing important broken, one new Minor (T1-M8, deferred). It worked from the code and the saved output and ran nothing, so the coordinator also read the final `install.sh` before relying on it.
+
+**Task 1 done**, after one fix round. Reviewed up to `c2a48e8`.
