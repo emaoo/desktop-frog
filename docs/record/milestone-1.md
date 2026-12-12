@@ -87,3 +87,14 @@ The coordinator looked at the rendered picture: the approved sitting frog, right
 **Task 2 done**, with no fix round. Reviewed up to `a1ceea4`.
 
 **Agent started: Task 3 builder** (Sonnet). Assignment: the menu bar icon, the three menu items and the startup setting. Its tests use a stand-in for macOS's startup service, and it was told never to turn the real setting on, because that is the owner's choice.
+
+**Agent returned: Task 3 builder.** Result: done, with concerns. Commit `f1bfd9e`. Claimed, not yet independently reviewed:
+
+- 17 of 17 tests pass, ten times in a row, with no warnings. The tests were written first.
+- It broke the code on purpose in seven ways, such as remembering the checkmark instead of asking macOS. A test caught each one.
+- Both apps pass `check-app.sh`. Opening Frog Dev twice left one process, which passed `check-running.sh`.
+- AppKit's own way of triggering a menu item worked only about half the time inside the tests, so they call the item's action directly. A real click on the menu is therefore **not tested** yet.
+- The menu bar icon is a solid shape of the frog with the eyes and mouth cut out. It found a thin outline too sparse to read.
+- Turning startup on and off for real is **not tested**. It is the owner's choice, and comes in R4–R6.
+
+**Agent started: Task 3 reviewer** (Opus). Assignment: check `4099841..f1bfd9e` against the plan and design, judge the builder's concerns, then its quality, read-only. Why this model: the tests replace macOS's startup service with a stand-in, so judging the real one needs care.
