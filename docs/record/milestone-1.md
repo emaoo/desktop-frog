@@ -58,3 +58,9 @@ In date order. Every entry is something that happened: an agent started or retur
 **Agent returned: Task 1 re-reviewer.** Result: all four findings fixed, nothing important broken, one new Minor (T1-M8, deferred). It worked from the code and the saved output and ran nothing, so the coordinator also read the final `install.sh` before relying on it.
 
 **Task 1 done**, after one fix round. Reviewed up to `c2a48e8`.
+
+**Repository published.** `gh repo create desktop-frog --private`, then `gh repo view` reported `PRIVATE` before anything was pushed. `main` and `m1-on-screen` are at <https://github.com/emaoo/desktop-frog>. The tracked files were searched first for keys, tokens and personal email addresses; none were found.
+
+**Decision by the coordinator:** *Task 2's builder opens Frog Dev, not Frog.* Its Step 4 says to look for a process named `Frog`, but "Which app is launched" reserves that for the owner's installed copy. Why: macOS could confuse an extra copy with the installed one in the startup test. If wrong: nothing lost, since both come from the same code.
+
+**Agent started: Task 2 builder** (Sonnet). Assignment: the sitting frog's artwork, the corner position, and the see-through window. Told to save the failing test run before writing any app code.

@@ -5,8 +5,8 @@ States: `not started`, `building`, `in review`, `fixing`, `waiting for owner`, `
 | Item | Branch | State | Start commit | Last reviewed commit | Fix round | Depends on | Next action |
 |---|---|---|---|---|---|---|---|
 | Task 1: Project, signing and app bundle | `m1-on-screen` | done | `cdb174b` | `c2a48e8` | 1 | – | – |
-| Publish private repository | `m1-on-screen` | building | – | – | – | Task 1 | Create after Task 1 passes review |
-| Task 2: A still frog in the corner | `m1-on-screen` | not started | – | – | 0 | Task 1 | – |
+| Publish private repository | `m1-on-screen` | done | – | – | – | Task 1 | – |
+| Task 2: A still frog in the corner | `m1-on-screen` | building | `0d4658f` | – | 0 | Task 1 | Builder is working |
 | Task 3: Menu and opening at startup | `m1-on-screen` | not started | – | – | 0 | Task 2 | – |
 | M1 step 1: app commit and builds | `m1-on-screen` | not started | – | – | – | Tasks 1–3 | – |
 | M1 step 2: app evaluation, R1–R3 | `m1-on-screen` | not started | – | – | 0 | M1 step 1 | – |
