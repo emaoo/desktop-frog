@@ -3,7 +3,7 @@
 # One PASS or FAIL line per check; exit 1 if any fails. Prints no signature details.
 # spctl is deliberately not a pass condition (see the plan); its result is for information.
 if [ $# -lt 1 ] || [ $# -gt 2 ]; then echo "usage: check-app.sh APP [COMMIT]" >&2; exit 2; fi
-APP="$1"; WANT="${2:-}"
+NARGS=$#; APP="$1"; WANT="${2:-}"
 FAILED=0
 report() { # status label
     echo "$1: $2"
@@ -35,7 +35,7 @@ else
     report FAIL "app settings are valid"
 fi
 
-if [ -n "$WANT" ]; then
+if [ "$NARGS" -eq 2 ]; then
     HAVE="$(/usr/libexec/PlistBuddy -c "Print :FrogBuildCommit" "$APP/Contents/Info.plist" 2>/dev/null)"
     if [ -n "$HAVE" ] && [ "$HAVE" = "$WANT" ]; then
         report PASS "built from commit $WANT"

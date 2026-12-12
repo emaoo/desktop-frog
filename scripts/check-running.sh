@@ -35,6 +35,16 @@ else
     report FAIL "running app was built from commit $WANT"
 fi
 
+# Is the process running the very file that is on disk at that path? Renaming a whole
+# bundle into place leaves the files inside with their old change time, so the time
+# check below cannot see it. The inode of the file the process has mapped can.
+DISK_INODE="$(stat -f %i "$PROGRAM" 2>/dev/null)"
+if [ -n "$DISK_INODE" ] && lsof -a -p "$PID" -d txt -F i 2>/dev/null | grep -qx "i$DISK_INODE"; then
+    report PASS "process is running the program file now on disk"
+else
+    report FAIL "process is running the program file now on disk"
+fi
+
 # When was the program file put there? Not the modification time: cp -p, ditto and
 # rsync keep the old one. The inode change time moves whenever a file is written,
 # renamed or copied in, and cannot be set by those tools.

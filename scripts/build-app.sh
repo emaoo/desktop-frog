@@ -17,7 +17,9 @@ swift build -c release
 BIN="$(swift build -c release --show-bin-path)/Frog"
 
 COMMIT="$(git rev-parse HEAD)"
-if [ -n "$(git status --porcelain -- . ':!docs')" ]; then COMMIT="$COMMIT-modified"; fi
+# Assigned on its own so that set -e stops the build if git status fails.
+DIRTY="$(git status --porcelain -- . ':!docs')"
+if [ -n "$DIRTY" ]; then COMMIT="$COMMIT-modified"; fi
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS"
