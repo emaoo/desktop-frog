@@ -7,7 +7,7 @@ States: `not started`, `building`, `in review`, `fixing`, `waiting for owner`, `
 | Task 1: Project, signing and app bundle | `m1-on-screen` | done | `cdb174b` | `c2a48e8` | 1 | – | – |
 | Publish private repository | `m1-on-screen` | done | – | – | – | Task 1 | – |
 | Task 2: A still frog in the corner | `m1-on-screen` | done | `edc2a9e` | `a1ceea4` | 0 | Task 1 | – |
-| Task 3: Menu and opening at startup | `m1-on-screen` | in review | `4099841` | – | 0 | Task 2 | Reviewer is checking `f1bfd9e` |
+| Task 3: Menu and opening at startup | `m1-on-screen` | fixing | `4099841` | `f1bfd9e` | 1 | Task 2 | Builder is fixing T3-I1, T3-M1, T3-M3 |
 | M1 step 1: app commit and builds | `m1-on-screen` | not started | – | – | – | Tasks 1–3 | – |
 | M1 step 2: app evaluation, R1–R3 | `m1-on-screen` | not started | – | – | 0 | M1 step 1 | – |
 | M1 step 3: milestone review | `m1-on-screen` | not started | – | – | 0 | M1 step 2 | – |

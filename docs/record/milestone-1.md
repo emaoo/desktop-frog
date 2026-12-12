@@ -98,3 +98,9 @@ The coordinator looked at the rendered picture: the approved sitting frog, right
 - Turning startup on and off for real is **not tested**. It is the owner's choice, and comes in R4–R6.
 
 **Agent started: Task 3 reviewer** (Opus). Assignment: check `4099841..f1bfd9e` against the plan and design, judge the builder's concerns, then its quality, read-only. Why this model: the tests replace macOS's startup service with a stand-in, so judging the real one needs care.
+
+**Agent returned: Task 3 reviewer.** Result: **needs fixes**. 0 Critical, 1 Important, 5 Minor. The app code is right, but the tests still pass with the startup item disconnected in both directions (T3-I1). The builder's seven deliberate breaks hadn't included that one, so "I broke it and the tests noticed" is only as good as the choice of breaks.
+
+**Decision by the coordinator:** two Minor findings join the fix round. T3-M1 is the same gap in the same test file, and T3-M3 is a visible flaw in what the owner is about to be shown. If wrong: a slightly larger fix. The other three are deferred for the milestone reviewer.
+
+**Fix round 1 of 5 started for Task 3.** The same builder was resumed with the findings word for word.
