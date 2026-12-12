@@ -76,3 +76,14 @@ In date order. Every entry is something that happened: an agent started or retur
 The coordinator looked at the rendered picture: the approved sitting frog, right way up, with hard edges.
 
 **Agent started: Task 2 reviewer** (Opus). Assignment: check `edc2a9e..a1ceea4` against the plan and design, then its quality, read-only. Why this model: macOS window settings have effects the tests don't show.
+
+**Agent returned: Task 2 reviewer.** Result: **approved**. 0 Critical, 0 Important, 2 Minor, both deferred. It ran its own experiments on a separate copy:
+
+- The frog stayed out of a full-screen app. A control window without that setting appeared there.
+- The app in front kept the keyboard.
+- The frog's body was in the same place in all 2,351 captures while the window changed size.
+- Clicks on empty pixels reached the frog, except in two early runs where nothing did, not even on the body. It didn't find out why, and it didn't happen again in 11 later runs. The app evaluator is asked to look at this.
+
+**Task 2 done**, with no fix round. Reviewed up to `a1ceea4`.
+
+**Agent started: Task 3 builder** (Sonnet). Assignment: the menu bar icon, the three menu items and the startup setting. Its tests use a stand-in for macOS's startup service, and it was told never to turn the real setting on, because that is the owner's choice.

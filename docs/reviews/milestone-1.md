@@ -25,3 +25,12 @@ Also noted, not a code fix: the report doesn't show the failing test being seen 
 | T1-M8 | `install.sh` | If putting the old app back ever failed, the script wouldn't say where it had kept it (a hidden `.Frog-previous-…` folder in Applications) | Deferred |
 
 The re-reviewer judged the fixes by reading the code and the builder's saved output. It ran nothing itself.
+
+## Task 2, first review (`edc2a9e..a1ceea4`): approved
+
+| ID | Where | Finding | State |
+|---|---|---|---|
+| T2-M1 | `SpritesTests` | The color test checks that every reference color is present, but not that no extra color was added | Deferred |
+| T2-M2 | Builder's saved output | The failing run stopped at the first test target, so it doesn't show the window and position tests failing first | Noted; later builders show a failure for each target |
+
+Questions it left for the real screen: is the frog visible on a normal desktop, in front of the Dock and below the menu bar; do clicks on empty pixels reach it; and where does it sit if the Dock hides itself?
