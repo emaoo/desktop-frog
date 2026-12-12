@@ -21,8 +21,16 @@ public enum Launcher {
             return 2
         }
 
+        let parts: AppParts
+        do {
+            parts = try AppParts.live(options)
+        } catch {
+            printError("\(error)")
+            return 1
+        }
+
         let app = NSApplication.shared
-        let controller = AppController()   // NSApplication.delegate is weak: keep it alive
+        let controller = AppController(parts: parts)   // NSApplication.delegate is weak: keep it alive
         app.delegate = controller
         app.setActivationPolicy(.accessory)
         app.run()
