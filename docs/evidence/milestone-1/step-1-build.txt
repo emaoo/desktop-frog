@@ -1,0 +1,63 @@
+# Milestone 1, step 1: tests and builds
+
+App commit: 1dd277c31524a43b9cae13e355b413d5ca0ece93
+Sat Dec 12 15:58:03 PST 2026
+
+$ swift test
+✔ Test windowMovesButTheBodyDoesNot() passed after 0.001 seconds.
+✔ Test readsSpeedAndLog() passed after 0.001 seconds.
+✔ Test idleSpriteIsTwentyByFourteen() passed after 0.001 seconds.
+✔ Test frameBoundsCoverEveryLayer() passed after 0.001 seconds.
+✔ Test startsBesideARightDock() passed after 0.001 seconds.
+✔ Test startsOnTheBottomEdgeWithALeftOrHiddenDock() passed after 0.001 seconds.
+✔ Test normalLaunchHasNoDevelopmentOptions() passed after 0.001 seconds.
+✔ Test startsAboveABottomDock() passed after 0.001 seconds.
+✔ Test rejectsBadOptions(_:) passed after 0.001 seconds.
+✔ Test artMatchesTheApprovedReference() passed after 0.001 seconds.
+✔ Test choosingTurnsTheSettingOnThenOff() passed after 0.110 seconds.
+✔ Test menuHasThreeItemsInOrder() passed after 0.110 seconds.
+✔ Test checkmarkFollowsTheRealSetting() passed after 0.110 seconds.
+✔ Test reopeningShowsAHiddenFrog() passed after 0.125 seconds.
+✔ Test needsApprovalOpensSettings() passed after 0.168 seconds.
+✔ Test failureLeavesItOff() passed after 0.228 seconds.
+✔ Test hideBecomesShow() passed after 0.228 seconds.
+✔ Test hideAndQuitItemsCallTheirOwnClosures() passed after 0.341 seconds.
+✔ Test drawsEveryArtPixelRightWayUpAndSharp(scale:) passed after 0.408 seconds.
+✔ Test iconCoversExactlyTheArtRows() passed after 0.410 seconds.
+✔ Test run with 20 tests passed after 0.410 seconds.
+
+$ scripts/build-app.sh 
+Build complete! (0.18s)
+build/Frog.app: replacing existing signature
+Built build/Frog.app (commit 1dd277c31524a43b9cae13e355b413d5ca0ece93)
+exit 0
+
+$ scripts/build-app.sh --dev
+Build complete! (0.12s)
+build/Frog Dev.app: replacing existing signature
+Built build/Frog Dev.app (commit 1dd277c31524a43b9cae13e355b413d5ca0ece93)
+exit 0
+
+$ scripts/check-app.sh "build/Frog.app" 1dd277c31524a43b9cae13e355b413d5ca0ece93
+PASS: signature is valid and sealed
+PASS: signed by an Apple Development authority
+PASS: has a team and is not ad hoc
+PASS: app settings are valid
+PASS: built from commit 1dd277c31524a43b9cae13e355b413d5ca0ece93
+exit 0
+
+$ scripts/check-app.sh "build/Frog Dev.app" 1dd277c31524a43b9cae13e355b413d5ca0ece93
+PASS: signature is valid and sealed
+PASS: signed by an Apple Development authority
+PASS: has a team and is not ad hoc
+PASS: app settings are valid
+PASS: built from commit 1dd277c31524a43b9cae13e355b413d5ca0ece93
+exit 0
+
+$ scripts/check-app.sh "build/milestones/M1/Frog.app" 1dd277c31524a43b9cae13e355b413d5ca0ece93
+PASS: signature is valid and sealed
+PASS: signed by an Apple Development authority
+PASS: has a team and is not ad hoc
+PASS: app settings are valid
+PASS: built from commit 1dd277c31524a43b9cae13e355b413d5ca0ece93
+exit 0

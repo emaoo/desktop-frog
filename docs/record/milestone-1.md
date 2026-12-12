@@ -114,3 +114,7 @@ The coordinator looked at the rendered picture: the approved sitting frog, right
 **Task 3 done**, after one fix round. Reviewed up to `39417e8`. All three M1 tasks are built and reviewed.
 
 **Milestone step 1 started:** run the tests, then build both apps from the commit that contains this entry.
+
+**Check: milestone step 1 passed.** App commit `1dd277c31524a43b9cae13e355b413d5ca0ece93`. 20 of 20 tests pass with no warnings. Frog, Frog Dev and the saved M1 copy each pass all five lines of `check-app.sh` against that commit. Output: [step-1-build.txt](../evidence/milestone-1/step-1-build.txt).
+
+**Skill loaded: `anthropic-skills:computer-use`.** Why: checks R2 and R3 use the real screen. It sets how to ask for access and says to work in the background unless a step can't be done that way.
