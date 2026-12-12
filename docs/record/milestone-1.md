@@ -108,3 +108,9 @@ The coordinator looked at the rendered picture: the approved sitting frog, right
 **Builder returned from Task 3 fix round 1.** Commit `39417e8`. It repeated the reviewer's own breaks, and each now makes a test fail. The tests choose menu items the way AppKit does. Builder's claim: 20 of 20 tests pass, 25 runs in a row, with no warnings.
 
 **Agent started: Task 3 re-reviewer** (Sonnet). Assignment: judge only T3-I1, T3-M1 and T3-M3, repeat the breaks on a separate copy, and look for anything the fix broke. Why this model: the change is small and the questions are specific. Task 1's re-reviewer ran nothing; this one was told to run the breaks itself, because the finding is about what the tests can notice.
+
+**Agent returned: Task 3 re-reviewer.** Result: all three findings fixed, nothing new broken. It repeated the breaks itself on a separate copy, and each made a test fail.
+
+**Task 3 done**, after one fix round. Reviewed up to `39417e8`. All three M1 tasks are built and reviewed.
+
+**Milestone step 1 started:** run the tests, then build both apps from the commit that contains this entry.

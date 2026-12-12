@@ -39,13 +39,17 @@ Questions it left for the real screen: is the frog visible on a normal desktop, 
 
 | ID | Where | Finding | State |
 |---|---|---|---|
-| T3-I1 | `FrogMenuTests`, `Fakes` | All tests pass even when choosing the startup item does nothing, in either direction. Shown by the reviewer, who disconnected each one. The app code is correct; the tests can't tell. | Fix round 1 |
-| T3-M1 | `FrogMenuTests` | Hide and Quit can be swapped and all tests still pass. The tests also bypass AppKit's way of choosing a menu item, which works reliably if the application object is created first (10 of 10 runs). | Fix round 1 |
+| T3-I1 | `FrogMenuTests`, `Fakes` | All tests pass even when choosing the startup item does nothing, in either direction. Shown by the reviewer, who disconnected each one. The app code is correct; the tests can't tell. | **Fixed** in `39417e8`, confirmed by a new reviewer |
+| T3-M1 | `FrogMenuTests` | Hide and Quit can be swapped and all tests still pass. The tests also bypass AppKit's way of choosing a menu item, which works reliably if the application object is created first (10 of 10 runs). | **Fixed** in `39417e8`, confirmed by a new reviewer |
 | T3-M2 | `AppControllerTests` | Hiding is checked by the app's own flag, not by whether the window is gone | Deferred; the app evaluator checks it on screen |
-| T3-M3 | `FrogMenu` | A rounding mistake draws the menu bar icon one pixel row too tall | Fix round 1 |
+| T3-M3 | `FrogMenu` | A rounding mistake draws the menu bar icon one pixel row too tall | **Fixed** in `39417e8`, confirmed by a new reviewer |
 | T3-M4 | `FrogMenu` | If macOS refuses a startup change, the owner sees only that the checkmark didn't change | Deferred |
 | T3-M5 | `AppControllerTests` | One test briefly shows a real frog on the screen | Deferred |
 
 On the builder's four concerns: the filled icon is acceptable, and the owner should judge its look; `@MainActor` is right; the other two are T3-M1 and T3-I1.
 
 Passed on to the app evaluator: hide the frog, open the app again, and expect one visible frog. Passed on to the owner's startup test: if the Dock isn't up yet at login, the frog could start lower than usual.
+
+## Task 3, re-review of fix round 1 (`33fbcf2..39417e8`): all three fixed
+
+No new findings. The re-reviewer repeated the breaks on its own copy: turning on does nothing, turning off does nothing, Hide and Quit swapped, and the icon's row rounding removed. Each one made a test fail.

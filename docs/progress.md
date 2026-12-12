@@ -7,8 +7,8 @@ States: `not started`, `building`, `in review`, `fixing`, `waiting for owner`, `
 | Task 1: Project, signing and app bundle | `m1-on-screen` | done | `cdb174b` | `c2a48e8` | 1 | – | – |
 | Publish private repository | `m1-on-screen` | done | – | – | – | Task 1 | – |
 | Task 2: A still frog in the corner | `m1-on-screen` | done | `edc2a9e` | `a1ceea4` | 0 | Task 1 | – |
-| Task 3: Menu and opening at startup | `m1-on-screen` | fixing | `4099841` | `f1bfd9e` | 1 | Task 2 | Re-reviewer is checking `39417e8` |
-| M1 step 1: app commit and builds | `m1-on-screen` | not started | – | – | – | Tasks 1–3 | – |
+| Task 3: Menu and opening at startup | `m1-on-screen` | done | `4099841` | `39417e8` | 1 | Task 2 | – |
+| M1 step 1: app commit and builds | `m1-on-screen` | building | – | – | – | Tasks 1–3 | Coordinator is building and checking |
 | M1 step 2: app evaluation, R1–R3 | `m1-on-screen` | not started | – | – | 0 | M1 step 1 | – |
 | M1 step 3: milestone review | `m1-on-screen` | not started | – | – | 0 | M1 step 2 | – |
 | M1 steps 4–6: evidence, pull request, tell the owner | `m1-on-screen` | not started | – | – | – | M1 step 3 | – |
