@@ -133,3 +133,15 @@ Both lessons are now in the rules every later reviewer gets.
 28. *The log checker must notice a frog that never sleeps, never wakes, or croaks at the wrong times.* So the "alive" lines also say what the frog is doing and how long the owner has been idle. Why: its verdict is the evidence for the owner's session. This goes beyond the plan's list of rules, but not beyond the design. If wrong: an honest log might be called bad, so at least 150 honest made-up lives are run through it.
 
 **Fix round 1 of 5 started for Task 8,** at 09:14. The same builder was woken with the findings word for word. It was told to load `superpowers:systematic-debugging` for the test command, because that skill fitted twice in M1 and M2 and wasn't loaded.
+
+**Builder returned from Task 8 fix round 1,** at 10:24. Commits `6cf007e` (the test command), `c52d078` (the log checker) and `37bcd29` (tests). Claimed:
+
+- Why the test command stopped early: when a real menu closes, macOS itself stops the loop that keeps the test program alive, and the program then leaves with "success". No test opens a real menu now. 42 full runs in a row were complete.
+- 335 of 335 tests pass from a clean build, with no warnings. All 27 earlier breaks were repeated, plus 32 new ones; each is caught by a named test.
+- 500 honest made-up lives gave no false alarm. Twelve more ways to fool the checker fail. Frog Dev ran for 150 seconds and the checker found no rule broken.
+
+**Its concerns:** a log forged to agree with itself still passes, and so does a stall of hours that the app reports honestly, though it shows up as a late check. The honest lives are made up, so the first real long run is the owner's session. It again wrote code before running its tests, this time in the checker.
+
+**Check (coordinator):** `scripts/test.sh` on `37bcd29` gave exit code 0 and "Test run with 335 tests passed", with nothing uncommitted and nothing left running. The builder's transcript shows that it did load the debugging skill.
+
+**Agent started: Task 8 re-reviewer** (Sonnet), at 10:27. Assignment: judge only the twenty fixes, repeating every break. Because the checker's code came before its tests, it must also switch off each new rule and see a test fail.

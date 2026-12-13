@@ -25,8 +25,9 @@ Counts come from the saved session files, with duplicate entries removed. Tokens
 | Dec 12, 18:08 | `superpowers:verification-before-completion` | Coordinator | Before opening M1's pull request | Every claim was checked again with a fresh run |
 | Dec 13, 00:28 | `anthropic-skills:computer-use` | Agent 18, the M2 app evaluator | Looking at Frog Dev on the real screen | It worked in the background, with the one app the owner had allowed |
 | Dec 13, 05:51 | `superpowers:subagent-driven-development` | Coordinator, in a new conversation | The owner named it for M3, and the plan is built around it | The same loop as before. New this time: the standing rules for builders and reviewers are in two shared files, so every agent gets identical ones. |
+| Dec 13, 09:14 | `superpowers:systematic-debugging` | Agent 27, the Task 8 builder | Finding out why the test command stops early and still says it passed. The coordinator told it to, because this skill was missed twice before. | It reproduced the problem 6 times out of 6, traced it to a message macOS sends when a real menu closes, and tried one idea at a time. Its first fix wasn't enough (1 of 8 runs still stopped early), so it looked again instead of guessing. |
 
-**Only one subagent has loaded a skill:** agent 18. All the others got their rules in their assignments, mostly from the templates in `subagent-driven-development`. *This page first said that no subagent had. That was true when it was written, but it wasn't updated when agent 18 loaded one.*
+**Two subagents have loaded a skill:** agents 18 and 27. All the others got their rules in their assignments, mostly from the templates in `subagent-driven-development`. *This page first said that no subagent had. That was true when it was written, but it wasn't updated when agent 18 loaded one.*
 
 **Skills that could have been used and weren't**
 
@@ -104,8 +105,9 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 26 | 06:52 | Re-reviewer, Task 7 | Sonnet | Only the seven fixes, running every break | All fixed | 18 | 94,000 | 5 |
 | 27 | 06:57 | Builder, Task 8 | Sonnet | Connect the brain to the app; log checker; leftovers | Cut off by the usage limit | 34 | | 12 |
 | | 08:11 | woken to continue | | The same task, from where it stopped | Done, with concerns | 33 | 292,000 | 19 |
-| | 09:14 | woken for fix round 1 | | Twenty findings | *Working* | | | |
+| | 09:14 | woken for fix round 1 | | Twenty findings | Done, says all twenty are fixed | 90 | 488,000 | 70 |
 | 28 | 08:40 | Reviewer, Task 8 | Opus | Check against plan, then quality | **Needs fixes:** 5 Important, 15 Minor | 36 | 210,000 | 30 |
+| 29 | 10:27 | Re-reviewer, Task 8 | Sonnet | Only the twenty fixes, repeating every break | *Working* | | | |
 
 ## Each subagent, explained
 
@@ -341,6 +343,8 @@ The tables above are a summary. This section says what each agent was asked, wha
 - **Tested the whole chain:** it wrote out three and a half hours of made-up frog life, worked out by hand what the log should say, and compared.
 - **Cut off for an hour** by the usage limit. It was woken with its memory intact and carried on from its own unsaved work, after the coordinator had read through it.
 - **A slip it admitted:** for one part it wrote the code before the tests.
+- **Woken to fix the reviewer's twenty findings.** It loaded the debugging skill, found why the test command stopped early, and changed the test so it no longer opens a real menu. It then ran all the tests 42 times in a row: every run finished. The log checker now also notices a frog that never sleeps, never wakes or croaks at the wrong times. To be sure it doesn't accuse an honest frog, it ran 500 made-up honest lives through it, with no false alarm.
+- **The same slip again:** it wrote the checker's new rules before running their tests. So the re-reviewer is asked to switch each rule off and see a test fail.
 - [Read the full transcript](../.superpowers/transcripts/27-task-8-builder.md)
 
 #### 28. Task 8 reviewer
@@ -353,6 +357,13 @@ The tables above are a summary. This section says what each agent was asked, wha
 - **What came of it:** the coordinator repeated it (3 of 4 runs stopped early), then checked that every recorded result came from a complete run. They all did.
 - **The best one to read in M3.** The question "who checks the checker?" is the point of the whole process.
 - [Read the full transcript](../.superpowers/transcripts/28-task-8-reviewer.md)
+
+#### 29. Task 8 re-reviewer
+
+- **Asked to:** judge only the twenty fixes, by repeating each failure on its own copy. It must also switch off each new checker rule to see a test fail, run the whole test suite five times, and look for honest logs that the stricter checker would call bad.
+- **Why a new agent:** neither the builder nor the first reviewer should judge whether the fixes are good enough.
+- *Working.*
+- [Read the full transcript](../.superpowers/transcripts/29-task-8-re-reviewer.md)
 
 ## Tools
 
