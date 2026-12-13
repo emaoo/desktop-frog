@@ -36,3 +36,7 @@ What is known: macOS itself knows both apps. `lsappinfo` lists Frog Dev as runni
 Likely, not proven: the tool leaves out running apps without a Dock icon, and reads its list of installed apps only now and then.
 
 Consequence: the fallback in the plan applies. The owner does the by-eye checks by hand. Later milestones planned to use this tool for R7, R8 and R10–R17, so this matters beyond M1.
+
+## Later
+
+In M2 the cause was found, and a way around it: the tool leaves out apps without a Dock icon. See [screen-control.md](../milestone-2/screen-control.md). The result for M1 stays **failed**.

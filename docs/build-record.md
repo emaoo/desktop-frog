@@ -21,3 +21,4 @@ The owner approved the design and the [plan](superpowers/plans/2026-12-12-deskto
 ## Milestones
 
 - [Milestone 1: On the screen](record/milestone-1.md)
+- [Milestone 2: Alive](record/milestone-2.md)

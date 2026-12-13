@@ -1,0 +1,43 @@
+# Milestone 2: Alive
+
+In date order. Every entry is something that happened: an agent started or returned, a skill loaded, a decision, a finding or a check.
+
+## 2026-12-12
+
+**Started** after the owner merged M1 and said "merged, start M2". Branch `m2-artwork` was made from the updated `main` (`0548cb4`). Still working under `superpowers:subagent-driven-development`, loaded in M1.
+
+**Check: can an agent look at the frog on the real screen?** It failed in M1. It now works for Frog Dev, once the owner allows it, and they did. The cause was that the tool leaves out apps without a Dock icon. Details: [screen-control.md](../evidence/milestone-2/screen-control.md). So R7 can be done by the app evaluator as planned.
+
+**Check: scan for conflicts in Tasks 4 and 5 (coordinator).**
+
+| Looked at | Found |
+|---|---|
+| Task 4's positions and timings against `frog-poses.html` | All agree. The heart's fade becomes a hard cut halfway through, which the plan chose. |
+| Task 4's jump heights and redraw count against its own formula | Agree: 0, 13, 28, 30, 28, 13, 0 cells, and 37 redraws |
+| Task 4 against itself | Two gaps: which piece is drawn on top, and how the heart rises. See decisions 1 and 2. |
+| Task 5 against itself | Two gaps: a held jump ends after 3.2 s, and nothing would ever blink or croak in M2. See decisions 3 and 4. |
+| Tasks 4 and 5 share `Animator`, `Scene`, `Launcher` | Consistent |
+| Tasks 2 and 5 share `FrogPanel` | Known problem from M1's review: drawing also brings the window to the front (MR-M1). See decision 5. |
+| Tasks 3 and 5 share `AppParts`, `FrogMenu` | Known problem from M1's review: Frog Dev offers the startup setting (MR-M5). See decision 6. |
+
+**Decisions by the coordinator**
+
+1. *Drawing order.* In sleep, the upper part goes over the lower part, as in the reference. On the laptop, the order is body, throat puff, laptop, hands. Why: the reference never shows a croak at the laptop, and hands belong in front of a throat. If wrong: a one-line change.
+2. *The heart rises evenly* from 3 pixels low at 0.77 s into place at 1.09 s, in whole cells. Why: the plan gives only the two ends. If wrong: a small change, and the owner approves the look.
+3. *`--show-pose jumping` repeats the jump*, with 1 second of sitting between. Why: otherwise there are only 3 seconds to see it. If wrong: it affects development only.
+4. *While `--show-pose` holds sitting or the laptop, the frog blinks every 4 seconds and croaks every 10.* Why: the routine that decides this arrives in M3, but the owner is asked to approve the look now. If wrong: it affects development only, and M3's real timings are separate.
+5. *A hidden frog stays hidden, whatever is being played.* This part of Task 11 moves up to Task 5. Why: from Task 5 on, the next redraw would undo Hide. If wrong: Task 11 has less left to do.
+6. *In Frog Dev, "Open When Mac Starts" is greyed out and can't be chosen.* Why: choosing it would give the owner two frogs at login. If wrong: a small change.
+
+**Left over from M1, and where each goes**
+
+| Finding | Goes to |
+|---|---|
+| T2-M1, the color test misses extra colors | Task 4 |
+| T1-M5, no tests for options that aren't built | Task 4 |
+| MR-M2, `--speed` and `--log` do nothing | Task 4 refuses both; Task 5 makes `--log` work; `--speed` waits for Task 8 |
+| T1-M6, an option's name is accepted as a value | Task 5 |
+| MR-M1, a redraw would undo Hide | Task 5 |
+| MR-M5, the startup setting in Frog Dev | Task 5 |
+| T3-M5 and RR-M1, tests flash a frog on the screen | Moved from Task 5 to Task 10, which lets tests supply their own screens, so a test's frog can be placed out of sight. Harmless until then. |
+| MR-M3, T1-M3, T1-M8, T3-M4, installer and startup gaps | Before M3's install |
