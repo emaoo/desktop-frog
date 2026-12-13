@@ -128,3 +128,18 @@ The coordinator looked at the rendered picture: the approved sitting frog, right
 **Found along the way: leftover registrations.** macOS's app registry still listed seven deleted temporary copies of Frog, from the install tests, plus two build copies, all with the installed app's identity. That could have confused the startup test. They were unregistered, leaving the installed Frog and Frog Dev.
 
 **Agent started: app evaluator** (Sonnet). Assignment: R1 in full, and the parts of R2 that can be measured without seeing the screen. It was given the checks and the app, not the builders' reports.
+
+**Agent returned: app evaluator.** Evidence: [R1](../evidence/milestone-1/r1-signing.md), [R2](../evidence/milestone-1/r2-running.md).
+
+| Check | Result |
+|---|---|
+| R1, signing | **Passed** on the saved copy and the installed app. A copy with one extra byte was rejected. |
+| R2, measured parts | **Passed.** On screen in 0.315 s; exactly 40 points from the right edge with its feet on top of the Dock; in front of the Dock and below the menu bar; no Dock icon; a second open left one frog; 225 location checks with no misses. |
+| R2, by eye | **Not tested.** Needs the owner, because of R3. |
+| R3, screen-control tool | **Failed**, as recorded above |
+
+One oddity, allowed by the design: opening Frog a second time brought it to the front for a few seconds, and the first time didn't. The misses seen during Task 2's review didn't come back, and were never explained.
+
+**Skill loaded: `superpowers:requesting-code-review`.** Why: the main skill uses its template for the whole-branch review.
+
+**Agent started: milestone reviewer** (Opus). Assignment: review the whole branch against the plan and design, read-only, and decide which deferred Minor findings must be fixed before merging. Why this model: the plan asks for the most capable one at this step.
