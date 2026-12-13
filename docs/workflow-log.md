@@ -75,8 +75,135 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | # | When | Role | Model | Assignment | Result | Uses | Tokens | Minutes |
 |---|---|---|---|---|---|---|---|---|
 | 12 | 23:20 | Builder, Task 4 | Sonnet | All the artwork and animation | Done, with concerns | 39 | 164,000 | 14 |
-| | 23:39 | woken for fix round 1 | | Five findings | Working | | | |
+| | 23:39 | woken for fix round 1 | | Five findings | Done, says all five are fixed | 17 | 207,000 | 6 |
 | 13 | 23:34 | Reviewer, Task 4 | Opus | Check against plan, then quality | **Approved:** 10 Minor | 11 | 125,000 | 4 |
+| 14 | 23:45 | Re-reviewer, Task 4 | Sonnet | Only the five fixes, repeating the breaks | Working | | | |
+
+## Each subagent, explained
+
+The tables above are a summary. This section says what each agent was asked, what it did, what it found, and what happened next.
+
+**Words used here**
+
+- **Critical, Important, Minor:** how serious a review finding is. Critical and Important must be fixed before moving on. Minor ones may wait, but are written down.
+- **Fix round:** the builder fixes the findings, then a *different* agent checks the fixes. Five rounds at most.
+- **Deliberate break:** damaging the code on purpose to see whether a test notices. If nothing fails, the test isn't protecting anything.
+- **Done, with concerns:** the builder finished, but listed doubts for the coordinator to consider.
+
+**The transcript links open only on the owner's Mac.** The transcripts aren't uploaded to GitHub, because they hold raw command output that may include personal details. Each shows the assignment, everything the agent said, every command, and what came back. Very long output is cut short there, with a complete copy in `.superpowers/transcripts/raw/`. To add new agents, put them in the list in `.superpowers/transcripts/make.py` and run `python3 .superpowers/transcripts/make.py`.
+
+### Planning
+
+#### Design reader
+
+- **Asked to:** read the design as if about to build it, and report questions that would change the plan.
+- **Found:** two. Should the frog stand in front of the Dock, on top of it, or beside it? And how involved did the owner want to be, given that learning was the main goal?
+- **What came of it:** the final design answers both. The frog's feet rest level with the top of the Dock, and Claude works alone within a milestone but waits for the owner between milestones.
+- **Why it mattered:** it had none of the planning conversation's memory, so it saw only what was really written down.
+- [Read the full transcript](../.superpowers/transcripts/00-design-reader.md)
+
+### Milestone 1
+
+#### 1. Task 1 builder
+
+- **Asked to:** set up the app project, and write the scripts that build it, sign it (prove who made it), check it and install it.
+- **Did:** built all of it. Running a check for real exposed a bug in its own script, which it fixed.
+- **Doubt:** its "failing first" test run was made by moving finished code away, so it didn't show that the tests came first. Later builders got a stricter instruction.
+- **Woken once, to fix four findings** from agent 2. It reproduced each problem before fixing it.
+- [Read the full transcript](../.superpowers/transcripts/01-task-1-builder.md)
+
+#### 2. Task 1 reviewer
+
+- **Asked to:** compare the work with the plan, then judge its quality, without changing anything.
+- **Found two Important problems.** The check that the right app is running could pass while an *old* copy was running. And the installer deleted the working app before knowing that the new one was good.
+- **How:** it tried situations the builder hadn't, in a temporary folder.
+- **Why it mattered:** every later check of the real app relies on these scripts.
+- [Read the full transcript](../.superpowers/transcripts/02-task-1-reviewer.md)
+
+#### 3. Task 1 re-reviewer
+
+- **Asked to:** judge only the four fixes, and whether they broke anything.
+- **Found:** all four fixed, plus one new Minor point.
+- **Weakness:** it only read the code and ran nothing, so the coordinator also read the installer before using it. The next re-reviewer was told to test for itself.
+- [Read the full transcript](../.superpowers/transcripts/03-task-1-re-reviewer.md)
+
+#### 4. Task 2 builder
+
+- **Asked to:** draw the sitting frog from the approved artwork and show it in a see-through window above the Dock.
+- **Did:** wrote the tests first, then proved that the artwork test works by changing one pixel and then one color. The test caught both.
+- **Couldn't do:** see the real screen, and it said so.
+- [Read the full transcript](../.superpowers/transcripts/04-task-2-builder.md)
+
+#### 5. Task 2 reviewer
+
+- **Asked to:** the same two-part review, with attention to how macOS windows really behave.
+- **Found:** nothing serious, so the task was **approved the first time**. It tested on its own copy that the frog stays out of full-screen apps, doesn't take the keyboard, and doesn't shift when its window changes size.
+- **Left open:** two early click tests missed the window, and it couldn't say why. That was passed to agent 9.
+- [Read the full transcript](../.superpowers/transcripts/05-task-2-reviewer.md)
+
+#### 6. Task 3 builder
+
+- **Asked to:** add the menu bar icon, Hide, Quit, and "Open When Mac Starts". It had to test with a stand-in for macOS's startup service, because turning on the real one is the owner's choice.
+- **Did:** built it, and made seven deliberate breaks. The tests caught them all.
+- **Woken twice.** First to fix three findings from agent 7, then to write the missing Hide test that agent 10 asked for.
+- [Read the full transcript](../.superpowers/transcripts/06-task-3-builder.md)
+
+#### 7. Task 3 reviewer
+
+- **Asked to:** the same two-part review, and a verdict on the builder's doubts.
+- **Found one Important problem.** It disconnected the startup setting completely, and every test still passed. The app was right, but nothing would have noticed if it broke.
+- **Why it mattered:** the builder's seven breaks hadn't included this one. Deliberate breaks prove only what someone thought to break.
+- [Read the full transcript](../.superpowers/transcripts/07-task-3-reviewer.md)
+
+#### 8. Task 3 re-reviewer
+
+- **Asked to:** check the three fixes by repeating the breaks itself.
+- **Found:** each break now makes a test fail, so all three fixes hold.
+- [Read the full transcript](../.superpowers/transcripts/08-task-3-re-reviewer.md)
+
+#### 9. App evaluator
+
+- **Asked to:** test the real, built app and judge only what it observed. It was told not to read the builders' or reviewers' reports, so their claims couldn't sway it.
+- **Found:** the signature is valid, and a tampered copy is rejected. The frog appears in 0.3 seconds, exactly where the design says. In 225 location checks there were no misses, so the problem agent 5 saw didn't return.
+- **Couldn't do:** look at the screen, so the owner checked the frog by eye.
+- [Read the full transcript](../.superpowers/transcripts/09-app-evaluator.md)
+
+#### 10. Milestone 1 reviewer
+
+- **Asked to:** review all of M1 together, including whether the records claimed more than the evidence showed.
+- **Found one Important problem,** partly the coordinator's mistake. Nothing tested that Hide really removes the frog. The record said agent 9 would check it, but the coordinator never put it on agent 9's list.
+- **Why it mattered:** no reviewer of a single task could have seen this. It showed up only by comparing what the records promised with what was done.
+- **A good one to read first.**
+- [Read the full transcript](../.superpowers/transcripts/10-milestone-1-reviewer.md)
+
+#### 11. Milestone 1 re-reviewer
+
+- **Asked to:** check the new Hide test and the coordinator's corrected records.
+- **Found:** the test works. But one record the coordinator had marked "Corrected" still made a claim without evidence. The coordinator then produced that evidence.
+- **Why it mattered:** the coordinator's work gets checked too.
+- [Read the full transcript](../.superpowers/transcripts/11-milestone-1-re-reviewer.md)
+
+### Milestone 2
+
+#### 12. Task 4 builder
+
+- **Asked to:** draw and animate every pose, and make one picture showing them all.
+- **Did:** built it, with 45 tests passing and about 50 deliberate breaks. Two breaks went unnoticed at first, so it strengthened those tests. One of them had read its expected number from the code it was testing, so it could never fail.
+- **Woken once, to fix five findings** from agent 13. It added three missing pictures to the sheet, redrew unclear letters, and wrote tests that compare whole layers instead of only their height. It also corrected a claim in its first report that wasn't true.
+- [Read the full transcript](../.superpowers/transcripts/12-task-4-builder.md)
+
+#### 13. Task 4 reviewer
+
+- **Asked to:** the same two-part review, and to try breaks that weren't on the builder's list.
+- **Found:** the artwork and timing are right, so the task was **approved**. But 17 of its own 19 breaks went unnoticed by the tests.
+- **What came of it:** five of its ten Minor findings were sent back to agent 12. Two affect the picture the owner will approve the look from, and one protects the rule that the frog's body never shifts.
+- [Read the full transcript](../.superpowers/transcripts/13-task-4-reviewer.md)
+
+#### 14. Task 4 re-reviewer
+
+- **Asked to:** judge only the five fixes, by repeating the breaks on its own copy and by reading the picture's labels as someone who has never seen it.
+- **Found:** still working.
+- [Read the full transcript](../.superpowers/transcripts/14-task-4-re-reviewer.md)
 
 ## Tools
 
@@ -105,4 +232,4 @@ Nearly everything went through terminal commands: 152 of 168 uses in M1. The res
 
 ## Keeping this up to date
 
-The coordinator adds a row when an agent starts, fills in the result when it returns, adds each skill when it loads, and recounts the tools at the end of each milestone.
+The coordinator adds a row when an agent starts, fills in the result when it returns, explains it in plain language under "Each subagent, explained" with a link to its transcript, adds each skill when it loads, and recounts the tools at the end of each milestone.

@@ -68,3 +68,9 @@ The coordinator looked at the pose sheet: every pose matches the reference, with
 **Decision by the coordinator:** five of the Minor findings are fixed now, although the task is approved. Why: the owner will judge the look from the pose sheet, so it should be complete and readable, and "the body must never shift" is a rule of the project. If wrong: one small extra round. The rest are deferred, each to a named place.
 
 **Fix round 1 of 5 started for Task 4.** The same builder was resumed with the five findings word for word.
+
+**Builder returned from Task 4 fix round 1.** Commit `62a92c8`, tests and the pose sheet only. Claimed: 49 of 49 tests pass from a clean build with no warnings; each of the reviewer's breaks now makes a test fail, and so do sideways moves of 23 layers; the sheet has all 30 frames and readable labels. It corrected its earlier claim about takeoff and landing.
+
+**The workflow log was extended in a side chat.** The owner asked there for more explanation and a link to each agent's transcript. The coordinator found the uncommitted change, traced it to the side chat before keeping it, and will write every new agent up the same way. Transcripts stay on the owner's Mac.
+
+**Agent started: Task 4 re-reviewer** (Sonnet). Assignment: judge only T4-M1 to T4-M5, repeating the breaks on its own copy. Why this model: the change is small and the questions are specific.
