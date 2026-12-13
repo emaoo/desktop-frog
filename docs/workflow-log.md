@@ -97,7 +97,7 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | | 06:08 | woken for fix round 1 | | Six findings | Done, says all six are fixed | 9 | 128,000 | 4 |
 | 22 | 06:04 | Reviewer, Task 6 | Opus | Check against plan, then quality | **Needs fixes:** 1 Important, 5 Minor | 9 | 99,000 | 4 |
 | 23 | 06:13 | Re-reviewer, Task 6 | Sonnet | Only the six fixes, repeating the breaks | All fixed, after being sent back | 9 | 87,000 | 3 |
-| | 06:17 | woken to finish | | Four breaks it hadn't run | Each is noticed | U23 | T23 | N23 |
+| | 06:16 | woken to finish | | Four breaks it hadn't run | Each is noticed | 3 | 92,000 | 1 |
 | 24 | 06:18 | Builder, Task 7 | Sonnet | Priorities, naps, away sleep | *Working* | | | |
 
 ## Each subagent, explained
