@@ -1,4 +1,5 @@
 import AppKit
+import FrogArt
 
 public enum Launcher {
     /// Runs the program. `arguments` includes the program's own name first.
@@ -11,14 +12,21 @@ public enum Launcher {
             printError("\(error)")
             return 2
         }
-        // Built in later tasks; refuse rather than silently start the app.
-        if options.poseSheet != nil {
-            printError("--pose-sheet is not available yet")
-            return 2
-        }
+        // Built in later tasks; refuse rather than silently start the app without them.
         if options.checkLog != nil {
             printError("--check-log is not available yet")
             return 2
+        }
+        if options.log != nil {
+            printError("--log is not available yet")
+            return 2
+        }
+        if options.speed != 1 {
+            printError("--speed is not available yet; only 1 works")
+            return 2
+        }
+        if let path = options.poseSheet {
+            return writePoseSheet(to: path)
         }
 
         let parts: AppParts
@@ -35,6 +43,22 @@ public enum Launcher {
         app.setActivationPolicy(.accessory)
         app.run()
         withExtendedLifetime(controller) {}
+        return 0
+    }
+
+    /// Writes the picture of every pose to `path` and returns, without opening the app.
+    private static func writePoseSheet(to path: String) -> Int32 {
+        let image = PoseSheet.png(scale: 4)
+        guard !image.isEmpty else {
+            printError("could not draw the pose sheet")
+            return 1
+        }
+        do {
+            try image.write(to: URL(fileURLWithPath: path))
+        } catch {
+            printError("could not write \(path): \(error.localizedDescription)")
+            return 1
+        }
         return 0
     }
 
