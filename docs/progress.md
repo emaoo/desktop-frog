@@ -9,7 +9,7 @@ States: `not started`, `building`, `in review`, `fixing`, `waiting for owner`, `
 | Task 2: A still frog in the corner | `m1-on-screen` | done | `edc2a9e` | `a1ceea4` | 0 | Task 1 | – |
 | Task 3: Menu and opening at startup | `m1-on-screen` | done | `4099841` | `39417e8` | 1 | Task 2 | – |
 | M1 step 1: app commit and builds | `m1-on-screen` | done | – | `1dd277c` | – | Tasks 1–3 | App commit is `1dd277c` |
-| M1 step 2: app evaluation, R1–R3 | `m1-on-screen` | waiting for owner | `1dd277c` | – | 0 | M1 step 1 | Owner allows the screen-control tool |
+| M1 step 2: app evaluation, R1–R3 | `m1-on-screen` | in review | `1dd277c` | – | 0 | M1 step 1 | Evaluator is on R1 and R2. R3 failed; the owner checks by eye. |
 | M1 step 3: milestone review | `m1-on-screen` | not started | – | – | 0 | M1 step 2 | – |
 | M1 steps 4–6: evidence, pull request, tell the owner | `m1-on-screen` | not started | – | – | – | M1 step 3 | – |
 | M1 startup checks, R4–R6 | `m1-on-screen` | not started | – | – | – | M1 pull request | Needs the owner |

@@ -1,0 +1,21 @@
+# Installing the M1 build
+Sat Dec 12 15:59:31 PST 2026
+ls: /Applications/Frog.app: No such file or directory
+$ scripts/install.sh build/milestones/M1/Frog.app
+PASS: signature is valid and sealed
+PASS: signed by an Apple Development authority
+PASS: has a team and is not ad hoc
+PASS: app settings are valid
+PASS: signature is valid and sealed
+PASS: signed by an Apple Development authority
+PASS: has a team and is not ad hoc
+PASS: app settings are valid
+exit 0
+$ scripts/check-app.sh /Applications/Frog.app 1dd277c31524a43b9cae13e355b413d5ca0ece93
+PASS: signature is valid and sealed
+PASS: signed by an Apple Development authority
+PASS: has a team and is not ad hoc
+PASS: app settings are valid
+PASS: built from commit 1dd277c31524a43b9cae13e355b413d5ca0ece93
+exit 0
+Frog.app

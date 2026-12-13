@@ -118,3 +118,13 @@ The coordinator looked at the rendered picture: the approved sitting frog, right
 **Check: milestone step 1 passed.** App commit `1dd277c31524a43b9cae13e355b413d5ca0ece93`. 20 of 20 tests pass with no warnings. Frog, Frog Dev and the saved M1 copy each pass all five lines of `check-app.sh` against that commit. Output: [step-1-build.txt](../evidence/milestone-1/step-1-build.txt).
 
 **Skill loaded: `anthropic-skills:computer-use`.** Why: checks R2 and R3 use the real screen. It sets how to ask for access and says to work in the background unless a step can't be done that way.
+
+**M1 build installed.** `scripts/install.sh build/milestones/M1/Frog.app`, the first run against the real Applications folder, where no Frog existed before. The installed copy passes `check-app.sh` against the app commit. Output: [install.txt](../evidence/milestone-1/install.txt).
+
+**Check R3: failed.** The screen-control tool can't find Frog or Frog Dev under any name, so the owner was never asked to allow them. Details: [r3-screen-control.md](../evidence/milestone-1/r3-screen-control.md). This was one of the things M1 was meant to prove early.
+
+**Decision by the coordinator:** use the plan's fallback. The owner checks by eye, and the evaluator measures what it can without seeing the screen. Capturing the whole screen from the command line was ruled out, because it would skip the app-by-app approval the owner was told about. If wrong: a few extra minutes of the owner's time.
+
+**Found along the way: leftover registrations.** macOS's app registry still listed seven deleted temporary copies of Frog, from the install tests, plus two build copies, all with the installed app's identity. That could have confused the startup test. They were unregistered, leaving the installed Frog and Frog Dev.
+
+**Agent started: app evaluator** (Sonnet). Assignment: R1 in full, and the parts of R2 that can be measured without seeing the screen. It was given the checks and the app, not the builders' reports.
