@@ -9,6 +9,11 @@ import FrogBody
     private var statusItem: NSStatusItem?     // held here, or the icon disappears
     private var frogMenu: FrogMenu?           // held here: a menu's delegate is weak
     public private(set) var isHidden = false  // never remembered between launches
+    /// The screen the frog's starting corner is on: the main one, which has the menu bar and is
+    /// listed first. A property only so tests can supply another.
+    public var startingScreen: () -> ScreenInfo? = {
+        NSScreen.screens.first.map { ScreenInfo(frame: $0.frame, visible: $0.visibleFrame) }
+    }
     private var anchor: CGPoint?              // where the frog's feet are; set when the app opens
     private var loggedWindow: CGRect?
     private var demo: PoseDemo?               // held here: --show-pose keeps running it
@@ -42,8 +47,9 @@ import FrogBody
     @objc private func didBecomeActive(_ note: Notification) { parts.log.write("becameActive", [:]) }
 
     /// Opening the app again while it runs shows a hidden frog. There is still one frog.
+    /// A frog that has been waiting for a screen since the app opened is shown too.
     public func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        if isHidden { toggleHidden() }
+        if isHidden { toggleHidden() } else if player.isPaused { showFrog() }
         return false
     }
 
@@ -53,22 +59,31 @@ import FrogBody
             player.isPaused = true
             panel.orderOut(nil)
         } else {
-            player.isPaused = false              // draws the current picture once
-            panel.orderFrontRegardless()
+            showFrog()
         }
     }
 
+    /// Finds the starting corner of the screens there are now, draws the current picture once and
+    /// puts the window on screen. With no screen there is nothing to do yet; the frog waits.
+    /// (Task 10 replaces the corner with a remembered position.) While the frog is visible
+    /// nothing looks at the screens again.
+    private func showFrog() {
+        guard let screen = startingScreen() else { return }
+        anchor = Placement.start(on: screen)
+        player.isPaused = false                  // draws the current picture once, at the new corner
+        panel.orderFrontRegardless()
+    }
+
     private func startPlaying() {
-        // The main screen is the one with the menu bar, which is listed first.
-        guard let screen = NSScreen.screens.first else { return }
-        anchor = Placement.start(on: ScreenInfo(frame: screen.frame, visible: screen.visibleFrame))
+        anchor = startingScreen().map(Placement.start(on:))
+        if anchor == nil { player.isPaused = true }     // no screen yet: play on, drawing nothing, until one is there
         if let pose = parts.showPose {
             demo = PoseDemo(pose: pose, player: player, schedule: parts.schedule)
             demo?.start()
         } else {
             player.play(.sitting)                // opened normally: sitting, which looks still for now
         }
-        panel.orderFrontRegardless()
+        if anchor != nil { panel.orderFrontRegardless() }
     }
 
     /// Called by the player for each new picture.

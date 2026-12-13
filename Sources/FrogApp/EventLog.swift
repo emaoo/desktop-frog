@@ -7,6 +7,12 @@ import Foundation
     private let handle: FileHandle?
     private let clock: () -> TimeInterval
 
+    /// Why a log file could not be opened, in words the owner can read.
+    public struct OpenFailure: Error, LocalizedError {
+        public let path, reason: String
+        public var errorDescription: String? { "\(path): \(reason)" }
+    }
+
     public var isOn: Bool { handle != nil }
 
     /// `nil` turns the log off. Otherwise the file is created if missing and never
@@ -16,12 +22,11 @@ import Foundation
         guard let path else { handle = nil; return }
         var isFolder: ObjCBool = false
         if FileManager.default.fileExists(atPath: path, isDirectory: &isFolder), isFolder.boolValue {
-            throw CocoaError(.fileWriteFileExists, userInfo: [NSFilePathErrorKey: path])
+            throw OpenFailure(path: path, reason: "it is a folder, not a file")
         }
         let fd = open(path, O_WRONLY | O_APPEND | O_CREAT, 0o644)
         guard fd >= 0 else {
-            throw CocoaError(.fileWriteUnknown, userInfo: [NSFilePathErrorKey: path,
-                                                           NSLocalizedFailureReasonErrorKey: String(cString: strerror(errno))])
+            throw OpenFailure(path: path, reason: String(cString: strerror(errno)))
         }
         handle = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
     }

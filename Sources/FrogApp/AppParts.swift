@@ -20,9 +20,12 @@ import FrogBody
     public static let liveClock: () -> TimeInterval = { ProcessInfo.processInfo.systemUptime }
 
     /// One-shot timer, exact enough for redraws 1/30 s apart and still running while a menu is open.
-    /// A run loop timer is not exact enough on this Mac (it lands 1/24 s apart, not 1/30), so
-    /// the wait is done by a strict dispatch timer without leeway. Its action then runs on the
-    /// main run loop in every common mode, which includes the menu's.
+    /// A run loop `Timer` is too loose for that. Measured on this Mac with 60 chained 1/30 s waits:
+    /// in a plain program it lands 41.7 ms apart (1/24 s) and, inside a running NSApplication like
+    /// this one, 35.4 ms apart at the median, about 2 ms late each time with 6 to 9 ms worst cases.
+    /// So the wait is done by a strict dispatch timer without leeway, which was about 0.1 ms late
+    /// (33.4 ms median). Its action then runs on the main run loop in every common mode, which
+    /// includes the menu's.
     public static let liveSchedule: Schedule = { after, action in
         let token = Token()
         let timer = startTimer(after: after) {

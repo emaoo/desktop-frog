@@ -12,17 +12,32 @@ import FrogBody
     #expect(c.isHidden == false)
 }
 
+/// A screen a test can change (or take away) while the app runs.
+@MainActor final class ScreenBox {
+    var screen: ScreenInfo?
+    init(_ screen: ScreenInfo?) { self.screen = screen }
+}
+private let bigScreen = ScreenInfo(frame: CGRect(x: 0, y: 0, width: 1000, height: 800),
+                                   visible: CGRect(x: 0, y: 30, width: 1000, height: 770))
+private let smallScreen = ScreenInfo(frame: CGRect(x: 0, y: 0, width: 600, height: 500),
+                                     visible: CGRect(x: 0, y: 0, width: 600, height: 480))
+// The frog's feet are 40 points in from the right edge of the visible area and 80 wide; the window
+// reaches 4 points further left for the throat's puff.
+private let bigWindow = CGRect(x: 876, y: 30, width: 84, height: 56)
+private let smallWindow = CGRect(x: 476, y: 0, width: 84, height: 56)
+
 @MainActor private func panels() -> [FrogPanel] { NSApplication.shared.windows.compactMap { $0 as? FrogPanel } }
 
 /// Launches a controller the way the app does and finds its own window, not one
 /// left by another test. Closes the window afterwards; the menu bar icon goes
 /// when the controller is released.
 @MainActor private func withLaunchedFrog(login: FakeLogin = FakeLogin(), time: FakeTime = FakeTime(),
-                                         logPath: String? = nil, showPose: Pose? = nil,
+                                         logPath: String? = nil, showPose: Pose? = nil, screens: ScreenBox? = nil,
                                          _ body: (AppController, FrogPanel) -> Void) {
     _ = NSApplication.shared
     let before = Set(panels().map(ObjectIdentifier.init))
     let controller = AppController(parts: .fake(login: login, time: time, logPath: logPath, showPose: showPose))
+    if let screens { controller.startingScreen = { screens.screen } }
     controller.applicationDidFinishLaunching(Notification(name: NSApplication.didFinishLaunchingNotification))
     let mine = panels().filter { !before.contains(ObjectIdentifier($0)) }
     #expect(mine.count == 1)
@@ -181,5 +196,73 @@ private func events(_ path: String) throws -> [String] { try readLog(path).map {
         #expect(controller.player.pose == .sitting)
         time.advance(to: 100)
         #expect(panel.isVisible && time.pending.isEmpty)        // looks still: nothing scheduled
+    }
+}
+
+@MainActor @Test(arguments: [false, true]) func showingAgainFindsTheStartingCornerOfTheScreensThatAreThereNow(reopen: Bool) throws {
+    let screens = ScreenBox(bigScreen)
+    withLaunchedFrog(screens: screens) { controller, panel in
+        #expect(panel.frame == bigWindow)
+        controller.toggleHidden()
+        screens.screen = smallScreen            // the monitor was unplugged, or the resolution changed
+        #expect(panel.frame == bigWindow)       // nothing moves while hidden
+        if reopen {
+            _ = controller.applicationShouldHandleReopen(NSApplication.shared, hasVisibleWindows: false)
+        } else {
+            controller.toggleHidden()           // Show Frog
+        }
+        #expect(!controller.isHidden && panel.isVisible)
+        #expect(panel.frame == smallWindow)
+    }
+}
+
+@MainActor @Test func aVisibleFrogIsNotMovedWhenTheScreenChanges() {
+    let screens = ScreenBox(bigScreen)
+    let time = FakeTime()
+    withLaunchedFrog(time: time, showPose: .laptop, screens: screens) { controller, panel in
+        let before = panel.frame
+        screens.screen = smallScreen
+        time.advance(to: 12)                    // pictures change; the corner is not looked up again
+        _ = controller.applicationShouldHandleReopen(NSApplication.shared, hasVisibleWindows: true)
+        #expect(panel.frame.origin == before.origin)
+    }
+}
+
+@MainActor @Test(arguments: [false, true]) func aFrogOpenedWithNoScreenAppearsOnceThereIsOne(hideFirst: Bool) throws {
+    let folder = try tempFolder()
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let path = folder.appendingPathComponent("a.log").path
+    let screens = ScreenBox(nil)
+    withLaunchedFrog(logPath: path, screens: screens) { controller, panel in
+        #expect(!panel.isVisible)               // no screen: no empty window on screen
+        #expect(((try? readLog(path)) ?? []).isEmpty)
+        screens.screen = bigScreen
+        if hideFirst {
+            controller.toggleHidden()           // Hide Frog, then Show Frog
+            #expect(!panel.isVisible)
+            controller.toggleHidden()
+        } else {
+            _ = controller.applicationShouldHandleReopen(NSApplication.shared, hasVisibleWindows: false)
+        }
+        #expect(panel.isVisible)
+        #expect(panel.frame == bigWindow)       // a real frog, in its place
+        #expect(((try? events(path)) ?? []) == ["window", "drew"])
+    }
+}
+
+@MainActor @Test func theDemoKeepsRunningPastItsFirstStep() throws {
+    // A jump is 3.2 s, then 1 s of sitting, then another jump: this only happens if the app keeps the demo.
+    let folder = try tempFolder()
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let path = folder.appendingPathComponent("a.log").path
+    let time = FakeTime()
+    withLaunchedFrog(time: time, logPath: path, showPose: .jumping) { _, _ in
+        time.advance(to: 9)
+        var poses: [String] = []
+        for case let line in (try? readLog(path)) ?? [] where line["event"] as? String == "drew" {
+            let pose = line["pose"] as? String ?? "?"
+            if poses.last != pose { poses.append(pose) }
+        }
+        #expect(poses == ["jumping", "sitting", "jumping", "sitting", "jumping"], "\(poses)")
     }
 }

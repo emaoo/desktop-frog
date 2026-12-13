@@ -57,3 +57,24 @@ import FrogApp
     let median = gaps[gaps.count / 2]
     #expect(median >= beat && median < beat + 0.003, "median gap \(median), all \(gaps)")
 }
+
+@MainActor @Test func anActionAlreadyQueuedWhenItIsCancelledNeverRuns() {
+    _ = NSApplication.shared
+    var fired = 0
+    let cancel = AppParts.liveSchedule(0.02) { fired += 1 }
+    Thread.sleep(forTimeInterval: 0.15)         // the timer has gone off and its action is waiting in the run loop
+    cancel()
+    spin(.default, for: 0.2)
+    #expect(fired == 0)
+}
+
+@MainActor @Test func theLiveAppWiresTheDevelopmentCopyOutOfTheStartupSetting() throws {
+    // Under swift test the bundle is not the real app, so the real startup service must not be used.
+    #expect(try AppParts.live(try LaunchOptions([])).login.status == .unavailable)
+}
+
+@MainActor @Test func theLiveAppPassesShowPoseOn() throws {
+    #expect(try AppParts.live(try LaunchOptions([])).showPose == nil)
+    #expect(try AppParts.live(try LaunchOptions(["--show-pose", "laptop"])).showPose == .laptop)
+    #expect(try AppParts.live(try LaunchOptions(["--show-pose", "dangling"])).showPose == .dangling)
+}
