@@ -276,13 +276,13 @@ func awayDriver(seed: UInt64) -> BrainDriver {
         }
     }
 
-    @Test func nothingInterruptsAJump() {
+    @Test func nothingInterruptsAJump() throws {
         // A click lands one tick before the routine's end; the jump must not inherit that end.
         for target in [Activity.sitting, .laptop, .nap] {
             for _ in 0..<1 {
                 guard var d = driverJustBeforeEnd(of: target) else { Issue.record("no \(target)"); continue }
                 #expect(activityChanges(d.hand { $0.clicked(now: $1) }) == [change(target, .jumping, .clicked)])
-                let end = d.brain.jumpEndsAt!
+                let end = try #require(d.brain.jumpEndsAt, "no jump end after a click in \(target)")
                 for _ in 1...3 { #expect(activityChanges(d.step(input: true)).isEmpty) }
                 #expect(activityChanges(d.brain.tick(now: end, secondsSinceInput: 1)) == [change(.jumping, .sitting, .jumpEnded)])
             }

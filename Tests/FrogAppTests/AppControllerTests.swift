@@ -6,10 +6,18 @@ import FrogBody
 
 @MainActor @Test func reopeningShowsAHiddenFrog() {
     let c = AppController(parts: .fake())
+    c.startingScreen = { farScreen }            // far from every real screen: nothing flashes
+    defer { if !c.isHidden { c.toggleHidden() } }
     c.toggleHidden()
     #expect(c.isHidden)
     _ = c.applicationShouldHandleReopen(NSApplication.shared, hasVisibleWindows: false)
     #expect(c.isHidden == false)
+}
+
+@MainActor @Test func theAppsOwnStartingScreenIsTheMainScreen() {
+    // Looks at the default without launching anything, so no window is shown.
+    let main = NSScreen.screens.first.map { ScreenInfo(frame: $0.frame, visible: $0.visibleFrame) }
+    #expect(AppController(parts: .fake()).startingScreen() == main)
 }
 
 /// A screen a test can change (or take away) while the app runs.
@@ -17,33 +25,45 @@ import FrogBody
     var screen: ScreenInfo?
     init(_ screen: ScreenInfo?) { self.screen = screen }
 }
-private let bigScreen = ScreenInfo(frame: CGRect(x: 0, y: 0, width: 1000, height: 800),
-                                   visible: CGRect(x: 0, y: 30, width: 1000, height: 770))
-private let smallScreen = ScreenInfo(frame: CGRect(x: 0, y: 0, width: 600, height: 500),
-                                     visible: CGRect(x: 0, y: 0, width: 600, height: 480))
+// Every screen a test makes up lies 40 000 points from the origin, far outside any real screen.
+private let far: CGFloat = 40_000
+private let bigScreen = ScreenInfo(frame: CGRect(x: far, y: far, width: 1000, height: 800),
+                                   visible: CGRect(x: far, y: far + 30, width: 1000, height: 770))
+private let smallScreen = ScreenInfo(frame: CGRect(x: far, y: far, width: 600, height: 500),
+                                     visible: CGRect(x: far, y: far, width: 600, height: 480))
+private let farScreen = bigScreen
 // The frog's feet are 40 points in from the right edge of the visible area and 80 wide; the window
 // reaches 4 points further left for the throat's puff.
-private let bigWindow = CGRect(x: 876, y: 30, width: 84, height: 56)
-private let smallWindow = CGRect(x: 476, y: 0, width: 84, height: 56)
+private let bigWindow = CGRect(x: far + 876, y: far + 30, width: 84, height: 56)
+private let smallWindow = CGRect(x: far + 476, y: far, width: 84, height: 56)
 
 @MainActor private func panels() -> [FrogPanel] { NSApplication.shared.windows.compactMap { $0 as? FrogPanel } }
 
+/// True if any part of `frame` is on a real screen.
+@MainActor private func touchesARealScreen(_ frame: CGRect) -> Bool {
+    !frame.isEmpty && NSScreen.screens.contains { $0.frame.intersects(frame) }
+}
+
 /// Launches a controller the way the app does and finds its own window, not one
-/// left by another test. Closes the window afterwards; the menu bar icon goes
-/// when the controller is released.
+/// left by another test. The frog starts on a made-up screen far from every real one, and the
+/// test fails if its window is ever on a real screen. Closes the window afterwards; the menu bar
+/// icon goes when the controller is released.
 @MainActor private func withLaunchedFrog(login: FakeLogin = FakeLogin(), time: FakeTime = FakeTime(),
                                          logPath: String? = nil, showPose: Pose? = nil, screens: ScreenBox? = nil,
                                          _ body: (AppController, FrogPanel) -> Void) {
     _ = NSApplication.shared
     let before = Set(panels().map(ObjectIdentifier.init))
     let controller = AppController(parts: .fake(login: login, time: time, logPath: logPath, showPose: showPose))
-    if let screens { controller.startingScreen = { screens.screen } }
+    let box = screens ?? ScreenBox(farScreen)
+    controller.startingScreen = { box.screen }
     controller.applicationDidFinishLaunching(Notification(name: NSApplication.didFinishLaunchingNotification))
     let mine = panels().filter { !before.contains(ObjectIdentifier($0)) }
     #expect(mine.count == 1)
     guard let panel = mine.first else { return }
     defer { panel.orderOut(nil); panel.close() }
+    #expect(!touchesARealScreen(panel.frame), "the frog's window is on a real screen: \(panel.frame)")
     body(controller, panel)
+    #expect(!touchesARealScreen(panel.frame), "the frog's window ended on a real screen: \(panel.frame)")
 }
 
 @MainActor @Test func launchShowsHidingRemovesAndReopeningRestoresTheWindow() {
@@ -75,7 +95,9 @@ private let smallWindow = CGRect(x: 476, y: 0, width: 84, height: 56)
         let before = login.statusReads
         for button in buttons where login.statusReads == before {
             // Menu tracking blocks until it ends, so end it from a timer that also runs while tracking.
-            let escape = Timer(timeInterval: 0.2, repeats: false) { _ in MainActor.assumeIsolated {
+            // It repeats until the click returns, and the `defer` stops it however the test goes,
+            // so no menu is left open on the owner's screen.
+            let escape = Timer(timeInterval: 0.2, repeats: true) { _ in MainActor.assumeIsolated {
                 guard let e = NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: [],
                                                timestamp: ProcessInfo.processInfo.systemUptime,
                                                windowNumber: 0, context: nil, characters: "\u{1b}",
@@ -84,8 +106,8 @@ private let smallWindow = CGRect(x: 476, y: 0, width: 84, height: 56)
                 NSApplication.shared.postEvent(e, atStart: true)
             } }
             RunLoop.main.add(escape, forMode: .common)
+            defer { escape.invalidate() }
             button.performClick(nil)
-            escape.invalidate()
         }
         #expect(login.statusReads > before)         // the open menu asked the system for the real setting
     }
@@ -142,8 +164,7 @@ private func events(_ path: String) throws -> [String] { try readLog(path).map {
                             width: Double(w["w"] as? String ?? "") ?? -1, height: Double(w["h"] as? String ?? "") ?? -1)
         #expect(logged == panel.frame)
         // 84 x 56 points: the 80-point frog plus 4 for the throat's puff. The frog's feet stay at the starting corner.
-        let screen = try! #require(NSScreen.screens.first)
-        let start = Placement.start(on: ScreenInfo(frame: screen.frame, visible: screen.visibleFrame))
+        let start = Placement.start(on: farScreen)
         #expect(logged == CGRect(x: start.x - 4, y: start.y, width: 84, height: 56))
 
         time.now = 5

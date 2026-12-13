@@ -46,31 +46,37 @@ private func scratchFolder() throws -> URL {
 // Options that are not built yet must be refused, and so must invalid ones: the launch stops with
 // an error and a message instead of starting the app.
 @MainActor @Test(arguments: [
-    ["--check-log", "x.log"],
+    ["--check-log", "{tmp}/x.log"],
     ["--speed", "60"],
     ["--speed", "0.5"],
     ["--speed", "fast"],
     ["--speed", "0"],
     ["--speed"],
     ["--speed", "--log"],
-    ["--speed", "2", "--pose-sheet", "unused.png"],
+    ["--speed", "2", "--pose-sheet", "{tmp}/unused.png"],
     ["--log", "--check-log"],
-    ["--log", "--check-log", "x.log"],
+    ["--log", "--check-log", "{tmp}/x.log"],
     ["--log"],
     ["--show-pose", "nap"],
     ["--show-pose", "awaySleep"],
     ["--show-pose"],
     ["--show-pose", "--log"],
     ["--show-pose", "sitting", "--speed", "60"],
-    ["--show-pose", "nap", "--pose-sheet", "unused.png"],
+    ["--show-pose", "nap", "--pose-sheet", "{tmp}/unused.png"],
     ["--what"],
     ["--pose-sheet"],
 ])
-func invalidOrNotBuiltOptionsAreRefused(_ options: [String]) {
+func invalidOrNotBuiltOptionsAreRefused(_ template: [String]) throws {
+    // Every file name lives in a folder of our own, so a refusal that has been broken can leave
+    // nothing in the project folder; the folder is removed even then.
+    let folder = try scratchFolder()
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let options = template.map { $0.replacingOccurrences(of: "{tmp}", with: folder.path) }
     let result = refusal(options)
-    #expect(result != nil, "started the app for \(options)")
+    #expect(result != nil, "started the app for \(template)")
     #expect((result?.code ?? 0) != 0 && !(result?.message.isEmpty ?? true))
-    #expect(!FileManager.default.fileExists(atPath: "unused.png"))
+    let left = (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []
+    #expect(left.isEmpty, "a refused launch left \(left)")
 }
 
 @MainActor @Test func aLogThatCannotBeOpenedStopsTheLaunchWithAReadableMessage() throws {
