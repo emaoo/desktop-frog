@@ -23,7 +23,7 @@ That can mean someone deliberately stopped it, so it wasn't tried again and no o
 
 For the owner: [side-by-side.png](side-by-side.png). Its app side is the app's own drawing, **not** photos of the screen.
 
-*Added by the coordinator:* after the interrupt, at 00:30:38, no more captures were made. But Frog Dev stayed on the screen until about 00:34, and was opened four more times (laptop, sleeping, dangling, jumping) for the measurements in parts 3 and 4.
+*Added by the coordinator:* after the interrupt, at about 00:30:35, no more captures were made. But Frog Dev stayed on the screen until about 00:34, and was opened four more times (laptop, sleeping, dangling, jumping) for the measurements in parts 3 and 4.
 
 ## Every visible difference from the reference
 
@@ -36,7 +36,7 @@ For the owner: [side-by-side.png](side-by-side.png). Its app side is the app's o
    | 1.22 s, the top | 15 | 15.00 | 0 |
    | 1.50 s | 11.5 | 13.27 | 1.8 (7 points) |
 
-   Only these moments are on the sheet, so the largest difference may be at another moment.
+   Only these moments are on the sheet, so the largest difference may be at another moment. *Added by the coordinator: the milestone reviewer worked out the whole path. The app is about 3.5 art pixels lower at most on the way up, at 0.73 s, and about 3 on the way down, at 1.66 s.*
 2. **The heart doesn't fade.** In the reference it fades in from 0.77 to 1.09 s and out from 2.30 to 2.82 s, drifting up as it goes. On the app's sheet it is already solid at 0.80 s, when the reference's is 9% visible. The app's only late redraw is at 2.56 s, so it seems to vanish at once there.
 3. **The jump moves in small steps**, about 29 a second and in half art pixels on the sheet. A browser moves the reference smoothly.
 4. **Dangling height.** The reference draws the dangling frog 5 art pixels above the ground. Held in place by this test, the app's has its feet at ground level.

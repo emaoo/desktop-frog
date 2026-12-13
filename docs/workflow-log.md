@@ -23,7 +23,7 @@ Counts come from the saved session files, with duplicate entries removed. Tokens
 | Dec 12, 15:58 | `anthropic-skills:computer-use` | Coordinator | Checks on the real screen | Ask for each app; work in the background |
 | Dec 12, 16:05 | `superpowers:requesting-code-review` | Coordinator | Whole-branch review of M1 | Supplied the reviewer's instructions |
 | Dec 12, 18:08 | `superpowers:verification-before-completion` | Coordinator | Before opening M1's pull request | Every claim was checked again with a fresh run |
-| Dec 13, 00:28 | `anthropic-skills:computer-use` | Agent 18, the M2 app evaluator | Looking at Frog Dev on the real screen | The same rules the coordinator had: one app at a time, in the background |
+| Dec 13, 00:28 | `anthropic-skills:computer-use` | Agent 18, the M2 app evaluator | Looking at Frog Dev on the real screen | It worked in the background, with the one app the owner had allowed |
 
 **Only one subagent has loaded a skill:** agent 18. All the others got their rules in their assignments, mostly from the templates in `subagent-driven-development`. *This page first said that no subagent had. That was true when it was written, but it wasn't updated when agent 18 loaded one.*
 
@@ -86,7 +86,7 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 18 | 00:28 | App evaluator, M2 | Opus | Look at the real app, without the builders' claims | R1, R2 passed; **R7 blocked** partway | 38 | 175,000 | 9 |
 | 19 | 00:37 | Milestone reviewer, M2 | Opus | The whole branch together | Cut off partway | | | |
 | | 03:12 | woken to finish | | Continue the same review | **Ready with fixes:** 2 Important, 10 Minor | 12 | 270,000 | 3 |
-| 20 | 03:16 | Re-checker, M2 records | Sonnet | Only the corrected records and the owner's checklist | Working | | | |
+| 20 | 03:16 | Re-checker, M2 records | Sonnet | Only the corrected records and the owner's checklist | All corrections right; 7 small wording points | USE20 |
 
 ## Each subagent, explained
 
@@ -243,8 +243,8 @@ The tables above are a summary. This section says what each agent was asked, wha
 
 - **Asked to:** run the real test app and look at every pose on the owner's screen, comparing it with the approved artwork. It had to work out the expected pixels for itself instead of trusting the builders, and make a side-by-side picture for the owner.
 - **Found:** every drawing matches the approved file exactly. It also found that the jump follows a different curve, which everyone before it had missed, the coordinator included.
-- **Blocked:** it saw only the still sitting frog on the real screen. At 00:30:38 the tool reported "user interrupt", which can mean that the owner stopped it. It made no more captures, and said so in its report.
-- **What it did next:** it carried on with the checks that don't need captures. For about three and a half minutes it kept Frog Dev on the owner's screen, and opened it four more times: laptop, sleeping, dangling and jumping. Its assignment allowed opening the app. But if the owner had meant "stop everything", it didn't.
+- **Blocked:** it saw only the still sitting frog on the real screen. At about 00:30:35 the tool reported "user interrupt", which can mean that the owner stopped it. It made no more captures, and said so in its report.
+- **What it did next:** it carried on with the checks that don't need captures. For about three minutes it kept Frog Dev on the owner's screen, and opened it four more times: laptop, sleeping, dangling and jumping. Its assignment allowed opening the app. But if the owner had meant "stop everything", it didn't.
 - **Lesson for the coordinator:** the assignment said what to do if the *tool* refused, and not what to do if the *owner* might have stepped in. From now on, a possible stop from the owner means: close the app, and ask.
 - **Skill it loaded:** `anthropic-skills:computer-use`.
 - [Read the full transcript](../.superpowers/transcripts/18-m2-app-evaluator.md)
@@ -260,7 +260,7 @@ The tables above are a summary. This section says what each agent was asked, wha
 #### 20. M2 records re-checker
 
 - **Asked to:** check the coordinator's corrections against the transcripts, the commits and the code, and check that the owner's checklist would really work.
-- **Found:** still working.
+- **Found:** the corrections are right, and the checklist would work. It also found seven small wording mistakes in the corrections themselves, such as "three and a half minutes" for what was about three. The coordinator fixed those; no other agent has checked that last round of wording.
 - [Read the full transcript](../.superpowers/transcripts/20-m2-records-re-checker.md)
 
 ## Tools

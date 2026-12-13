@@ -60,8 +60,8 @@ No Critical or Important problem in the code. Both Important findings are in the
 
 | ID | Where | Finding | State |
 |---|---|---|---|
-| M2R-I1 | `workflow-log.md` | It said no subagent had loaded a skill. Agent 18 had. | Corrected, fix round 1 |
-| M2R-I2 | `workflow-log.md`, the record, R7 | They said the evaluator stopped after the "user interrupt". It stopped capturing, but kept opening Frog Dev on the owner's screen for about three and a half minutes. | Corrected, fix round 1 |
+| M2R-I1 | `workflow-log.md` | It said no subagent had loaded a skill. Agent 18 had. | **Corrected**, confirmed by a new agent |
+| M2R-I2 | `workflow-log.md`, the record, R7 | They said the evaluator stopped after the "user interrupt". It stopped capturing, but kept opening Frog Dev on the owner's screen for about three minutes. | **Corrected**, confirmed by a new agent |
 | M2R-M1 | The record | The jump's difference was only half described: it also comes down sooner. The cause is the plan's formula. | Corrected; the owner chooses |
 | M2R-M2 | The record | "Opening the app again" moves the frog to the right corner only if it was hidden | Corrected |
 | M2R-M3 | Both review files | Some findings were settled but still read as open | Corrected |

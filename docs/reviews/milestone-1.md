@@ -67,6 +67,8 @@ No new findings. The re-reviewer repeated the breaks on its own copy: turning on
 
 ### Its verdict on every deferred finding
 
+*As it stood at the end of M1. The State columns above are the current ones.*
+
 | ID | Verdict | Do it by |
 |---|---|---|
 | T3-M2 | **Fix before merge** | Now, as MR-I1 |

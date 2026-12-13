@@ -18,7 +18,7 @@ App commit `531c78f6bba5144e049ccf480d135b6675cb215d`, as `build/Frog Dev.app`. 
 | A4 | Dangling | `pkill -x FrogDev; sleep 1; open "build/Frog Dev.app" --args --show-pose dangling` | Wide eyes, swinging legs | not tested |
 | A5 | Jumping | `pkill -x FrogDev; sleep 1; open "build/Frog Dev.app" --args --show-pose jumping` | Is it smooth? Any flicker just before or after a jump? | not tested |
 
-The real blinks are every 4 to 7 seconds and croaks every 5 to 10 **minutes**. These are sped up so that you can see them.
+From M3 on, it will blink every 4 to 7 seconds while sitting and every 7 to 12 at the laptop, and croak every 5 to 10 **minutes**. These are sped up so that you can see them.
 
 ## Part B. The menu (about one minute)
 
@@ -36,7 +36,7 @@ Then choose **Quit Frog** in that menu, and **Show Frog** in your own.
 
 | # | Question | Keep it | Change it |
 |---|---|---|---|
-| C1 | The jump isn't quite the mockup's. It rises more slowly and comes down sooner, so it hangs in the air for less time. | Nothing to do | Match the mockup. A small change, and easier now than after M4. |
+| C1 | The jump isn't quite the mockup's. It rises more slowly and comes down sooner, so it spends less time near the top. The whole jump takes just as long. | Nothing to do | Match the mockup. A small change, and easier now than after M4. |
 | C2 | The heart appears and disappears at once. In the mockup it faded. | Nothing to do | Possible. Hard edges are part of the pixel art look, so a fade would be the only soft edge. |
 | C3 | The crouching frog's right eye looks like a wink. The approved drawing has it too. | Nothing to do | Redraw that eye |
 

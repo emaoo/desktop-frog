@@ -2,13 +2,11 @@
 
 ## Right now
 
-*Updated Dec 13, 03:16*
+*Updated Dec 13, 03:20*
 
-**Working on:** Milestone 2, correcting my records. The milestone review found the code sound, and two mistakes in what I had written. A different agent then checks the corrections. [See the app beside the approved artwork](evidence/milestone-2/side-by-side.png).
+**Working on:** Milestone 2, opening the pull request. [See the app beside the approved artwork](evidence/milestone-2/side-by-side.png).
 
-**Time left:** about 10 minutes until the M2 pull request, if the reviews find nothing big. This is an estimate from how long M1's steps took.
-
-**Needs you:** one answer. The screen-control tool was interrupted while an agent was looking at Frog Dev. Did you stop it, and may it go on? Until then, seeing the poses on your real screen is ⛔ blocked.
+**Needs you:** look at the moving poses, with the [M2 checklist](evidence/milestone-2/owner-checks.md), or say that an agent may go on capturing Frog Dev's window. The screen tool reported a "user interrupt" at about 00:30:35, which may have been you. No more captures were made, but the test frog stayed on your screen for about three more minutes.
 
 ### Milestone 2: Alive
 
@@ -21,8 +19,8 @@
 | ✅ | · Build the M2 app from one exact commit | Done, 105 tests pass |
 | ⛔ | · App evaluator looks at each pose on your real screen | Only the sitting frog so far; waiting for your answer |
 | ✅ | Review of the whole milestone | The code is sound. Two mistakes in my records. |
-| 🔨 | · **Records corrected, then checked by another agent** | Corrected; *being checked* |
-| ⬜ | Pull request | **Your turn:** approve the look, then merge |
+| ✅ | · Records corrected, then checked by another agent | Done |
+| 🔨 | **Pull request** | **Your turn:** approve the look, then merge |
 
 ### The whole project
 
@@ -57,8 +55,8 @@ States: `not started`, `building`, `in review`, `fixing`, `waiting for owner`, `
 | Task 5: The frog moves on the screen | `m2-artwork` | done | `45f71df` | `a94b05a` | 1 | Task 4 | – |
 | M2 step 1: app commit and builds | `m2-artwork` | done | – | `531c78f` | – | Tasks 4–5 | App commit is `531c78f` |
 | M2 step 2: app evaluation, R1, R2, R7 | `m2-artwork` | waiting for owner | `531c78f` | `531c78f` | 0 | M2 step 1 | R1 and R2 passed. R7 blocked: the capture tool reported a user interrupt. Ask the owner before capturing again. |
-| M2 step 3: milestone review | `m2-artwork` | fixing | `0548cb4` | `b7f8023` | 1 | M2 step 1 | Documents corrected; a new agent checks them |
-| M2 steps 4–6: evidence, pull request, tell the owner | `m2-artwork` | not started | – | – | – | M2 step 3 | – |
+| M2 step 3: milestone review | `m2-artwork` | done | `0548cb4` | `a7f0b69` | 1 | M2 step 1 | – |
+| M2 steps 4–6: evidence, pull request, tell the owner | `m2-artwork` | building | – | – | – | M2 step 3 | Opens as a draft, because R7 is blocked |
 | M2 step 7: owner's approval of the look, and merge | `m2-artwork` | not started | – | – | – | M2 pull request | Needs the owner |
 | Task 6: The routine | `m3-routine` | not started | – | – | 0 | M2 merged | – |
 | Task 7: Priorities, naps and away sleep | `m3-routine` | not started | – | – | 0 | Task 6 | – |
