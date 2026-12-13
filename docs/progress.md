@@ -2,9 +2,9 @@
 
 ## Right now
 
-*Updated Dec 13, 10:26*
+*Updated Dec 13, 10:50*
 
-**Working on:** milestone 3, "A life of its own". Task 8 is built and reviewed. The frog behaves, but the test command could report success after stopping early, and the log checker could be fooled. The builder says both are fixed, and all 335 tests pass in a complete run. A new reviewer is checking the fixes. No earlier result is undone.
+**Working on:** milestone 3, "A life of its own". All three building tasks are done: the frog now lives by itself. Next come the gaps in the installer and the startup setting, so that installing can't lose your old Frog.
 
 **Needs you:** nothing yet. Near the end I'll ask before using your screen and before installing anything.
 
@@ -15,8 +15,8 @@
 | ✅ | Start the branch, record the M2 merge, assign leftover work | Gaps in the plan found and decided before building |
 | ✅ | Task 6: the routine | The frog chooses between sitting, working and napping. Built, reviewed, fixed and checked. |
 | ✅ | Task 7: priorities and the two sleeps | It notices when you leave, and moving the mouse doesn't end a nap. Built, reviewed, fixed and checked. |
-| 🔨 | **Task 8: connect it to the real frog** | You can watch it live its day, sped up if you like |
-| ⬜ | Installer and startup gaps | Safe to install |
+| ✅ | Task 8: connect it to the real frog | You can watch it live its day, sped up if you like. Built, reviewed, fixed and checked. |
+| 🔨 | **Installer and startup gaps** | Safe to install |
 | ⬜ | Checks on the real app | Routine (R8), signing (R1), it runs (R2), never steals your keyboard (R10) |
 | ⬜ | Review of the whole milestone | |
 | ⬜ | Pull request 3 | Yours to review and merge |
@@ -60,8 +60,8 @@ States: `not started`, `building`, `in review`, `fixing`, `waiting for owner`, `
 | M2 step 7: owner's approval of the look, and merge | `m2-artwork` | done | – | – | – | R7 | Look approved; jump, heart and wink kept. Merged by the owner as `12e1635` |
 | Task 6: The routine | `m3-routine` | done | `877dec5` | `e10e21f` | 1 | M2 merged | – |
 | Task 7: Priorities, naps and away sleep | `m3-routine` | done | `07fd35c` | `ca59529` | 1 | Task 6 | – |
-| Task 8: Connect the brain to the frog | `m3-routine` | in review | `95e56be` | `0aef665` | 1 | Task 7 | Re-review of `b8f5371..37bcd29` is running. If all is fixed, Task 8 is done. Run tests with `scripts/test.sh`. |
-| Installer and startup gaps | `m3-routine` | not started | – | – | 0 | Task 8 | T1-M3, T1-M8, MR-M3 and T3-M4; decisions 25 and 26. Must be done and reviewed before asking the owner to install. Never touch the owner's installed Frog while testing. |
+| Task 8: Connect the brain to the frog | `m3-routine` | done | `95e56be` | `37bcd29` | 1 | Task 7 | – |
+| Installer and startup gaps | `m3-routine` | building | `37bcd29` | – | 0 | Task 8 | Builder is working; then an independent review. Run tests with `scripts/test.sh`. Covers T8R-M1 to M5, T1-M3, T1-M8, MR-M3 and T3-M4; decisions 25 and 26. Must be done and reviewed before asking the owner to install. Never touch the owner's installed Frog while testing. |
 | M3 end steps 1–7 | `m3-routine` | not started | – | – | 0 | Tasks 6–8, installer and startup gaps | **Ask in chat** before capturing or controlling the screen (R8, R10), and separately before installing or starting R9. M3's pull request repeats: if a monitor is unplugged and the frog is lost, choose Hide, then Show. Any agent using the screen: if the owner may have stopped it, close the app and ask (decision 9). |
 | Task 9: Clicking and dragging | `m4-touch` | not started | – | – | 0 | M3 merged | **Include in its brief:** a way to move the window without a new picture (M2R-M6); test a window that changes while the picture doesn't (T5-M6); test lifts below 0 and the window's height at low lifts (T4-M8); even with no lift the jump window is 88 points tall, because of the heart; connect `AppController.clicked()`; decide what a drag that begins during a jump does (M3 decision 16) |
 | Task 10: Remembering its place | `m4-touch` | not started | – | – | 0 | Task 9 | **Include in its brief:** a Mac with no screen at launch, and what the menu says then (T5-M12); `screens` replaces `startingScreen` (M2R-M7); say what replaces `aVisibleFrogIsNotMovedWhenTheScreenChanges` (M2R-M8) |

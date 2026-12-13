@@ -107,7 +107,8 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | | 08:11 | woken to continue | | The same task, from where it stopped | Done, with concerns | 33 | 292,000 | 19 |
 | | 09:14 | woken for fix round 1 | | Twenty findings | Done, says all twenty are fixed | 90 | 488,000 | 70 |
 | 28 | 08:40 | Reviewer, Task 8 | Opus | Check against plan, then quality | **Needs fixes:** 5 Important, 15 Minor | 36 | 210,000 | 30 |
-| 29 | 10:25 | Re-reviewer, Task 8 | Sonnet | Only the twenty fixes, repeating every break | *Working* | | | |
+| 29 | 10:25 | Re-reviewer, Task 8 | Sonnet | Only the twenty fixes, repeating every break | All fixed, 5 new Minor | 42 | 174,000 | 22 |
+| 30 | 10:50 | Builder, installer and startup gaps | Sonnet | Four gaps from M1, and five leftovers from Task 8 | *Working* | | | |
 
 ## Each subagent, explained
 
@@ -362,8 +363,17 @@ The tables above are a summary. This section says what each agent was asked, wha
 
 - **Asked to:** judge only the twenty fixes, by repeating each failure on its own copy. It must also switch off each new checker rule to see a test fail, run the whole test suite five times, and look for honest logs that the stricter checker would call bad.
 - **Why a new agent:** neither the builder nor the first reviewer should judge whether the fixes are good enough.
-- *Working.*
+- **Found:** all twenty are fixed and nothing new is broken. It switched off each new checker rule, and a test failed every time. That makes up for the builder writing the code first.
+- **Honest about its limits:** it says which five small fixes it checked only by reading.
+- **What it added:** some long silences in a log can be an honest stall or a real fault, and the log can't tell which. So the report will now show them, for a person to judge.
 - [Read the full transcript](../.superpowers/transcripts/29-task-8-re-reviewer.md)
+
+#### 30. Installer and startup builder
+
+- **Asked to:** make installing safe. If anything goes wrong or is interrupted, your old Frog must come back, or the script must say exactly where it is. Also make the menu say so when macOS refuses a startup change. First it fixes five small leftovers from Task 8.
+- **Its strictest limit:** it may never touch your own Frog in Applications. It tests with small made-up apps in a temporary folder.
+- *Working.*
+- [Read the full transcript](../.superpowers/transcripts/30-installer-builder.md)
 
 ## Tools
 

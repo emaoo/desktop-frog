@@ -145,3 +145,13 @@ Both lessons are now in the rules every later reviewer gets.
 **Check (coordinator):** `scripts/test.sh` on `37bcd29` gave exit code 0 and "Test run with 335 tests passed", with nothing uncommitted and nothing left running. The builder's transcript shows that it did load the debugging skill.
 
 **Agent started: Task 8 re-reviewer** (Sonnet), at 10:25. Assignment: judge only the twenty fixes, repeating every break. Because the checker's code came before its tests, it must also switch off each new rule and see a test fail.
+
+**Agent returned: Task 8 re-reviewer,** at 10:47. Result: all 20 fixed, nothing new broken, five new Minor notes (T8R-M1 to M5). It switched off each new checker rule, and a named test failed each time. It ran the full suite six times; all were complete. It saw the project's latest commit change during its work: that was the coordinator saving these records, not code.
+
+**Task 8 done**, after one fix round. Reviewed up to `37bcd29`.
+
+**Decision by the coordinator**
+
+29. *A silence the log can't explain is shown, not judged.* A stall of hours that the app reports, or a silence at the very end, can be honest or a fault. The log report will print the longest late check and how quiet the end was. For the owner's session, anything over about a minute is looked into before R9 is called passed. Why: calling it a violation would fail honest logs; saying nothing would hide it. If wrong: one extra question after the session.
+
+**Agent started: installer and startup builder** (Sonnet), at 10:50. Assignment: T1-M3, T1-M8, MR-M3 and T3-M4, and first the five notes above in a commit of their own. Why a new agent: the work has little to do with Task 8, whose builder had already done three long stretches. It may never run the installer in a way that could reach the owner's own Frog. Before it started, the owner's Frog was noted: build `1dd277c`, not running.
