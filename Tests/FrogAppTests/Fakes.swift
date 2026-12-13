@@ -1,12 +1,15 @@
 import FrogApp
 
 @MainActor final class FakeLogin: LoginService {
-    var status: LoginStatus
+    private var current: LoginStatus
+    /// How many times the app asked for the real status (it asks each time the menu opens).
+    private(set) var statusReads = 0
+    var status: LoginStatus { get { statusReads += 1; return current } set { current = newValue } }
     var failOnTurnOn = false
     var turnedOn = 0, turnedOff = 0, settingsOpened = 0
     var turnOnAttempts = 0
     struct Refused: Error {}
-    init(_ status: LoginStatus = .off) { self.status = status }
+    init(_ status: LoginStatus = .off) { current = status }
     func turnOn() throws {
         turnOnAttempts += 1
         if failOnTurnOn { throw Refused() }
