@@ -171,3 +171,7 @@ One oddity, allowed by the design: opening Frog a second time brought it to the 
 **Decision by the coordinator:** *the pull request isn't a draft, although R3 failed.* R3 asks whether the tool works, and the plan says what to do if it doesn't. No requirement of the app failed. The failure is listed first in the pull request's results. If wrong: the owner can ask for it to be marked blocked.
 
 **Milestone review done**, after one fix round.
+
+**Pull request opened:** <https://github.com/emaoo/desktop-frog/pull/1>, with the milestone reviewer's findings as a comment. Checked just before: 22 of 22 tests pass, the app commit still stands, the installed Frog passes `check-app.sh`, and the repository is private.
+
+**Waiting for the owner.** Not tested yet: R2 by eye, and R4–R6. Nothing from M2 starts until they have approved and merged M1.
