@@ -175,3 +175,15 @@ One oddity, allowed by the design: opening Frog a second time brought it to the 
 **Pull request opened:** <https://github.com/emaoo/desktop-frog/pull/1>, with the milestone reviewer's findings as a comment. Checked just before: 22 of 22 tests pass, the app commit still stands, the installed Frog passes `check-app.sh`, and the repository is private.
 
 **Waiting for the owner.** Not tested yet: R2 by eye, and R4–R6. Nothing from M2 starts until they have approved and merged M1.
+
+**Resumed after the owner's logout and restart**, in the same conversation. Frog's start time was read first, before anything touched it.
+
+**Owner's checks, part A: passed.** The owner reported that all six by-eye steps work, so R2 is now **passed** as a whole.
+
+**Checks R4 and R5: passed.** The owner did the steps, and macOS's log confirms them: no Frog for 3 min 30 s after a login with the setting off, and Frog opened by macOS 2 seconds after a login with it on. Evidence: [r4-r5-startup.md](../evidence/milestone-1/r4-r5-startup.md).
+
+**The owner's question: is the "Login Item Added" popup expected?** Yes. macOS shows it when an app is added to the login items. It came twice because the setting was turned on twice. This was settled from the log rather than assumed, because a popup with the setting *off* would have meant R4 was not a fair test. The checklist should have warned about it, which was the coordinator's oversight.
+
+**A failed attempt along the way.** The first three searches of macOS's log came back empty. In this shell, `log` is a different built-in command, and its error message was being hidden. Taking "no output" to mean "nothing happened" would have been wrong.
+
+**R6 is still not tested.** The owner's report that part B worked could be read as covering it, but the log shows no change to the setting since the restart.
