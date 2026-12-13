@@ -49,3 +49,7 @@ In date order. Every entry is something that happened: an agent started or retur
 | T1-M3, T1-M8, MR-M3 installer; T3-M4 startup setting | Installer and startup gaps |
 | What to do if a monitor is unplugged and the frog is lost: choose Hide, then Show | M3's pull request |
 | Decision 9: if the owner may have stopped something, close the app and ask | Every assignment that opens the app |
+
+**Agent started: Task 6 builder** (Sonnet), at 05:57. Assignment: the routine, in a new library that knows nothing about screens or real clocks. Why this model: the plan gives every number and test, and Sonnet handled tasks like this well in M1 and M2.
+
+**The owner went to bed** and asked for the date and time on every chat message. The app was asked to keep the Mac awake while the work runs. Anything that needs their screen or Applications folder waits until morning.

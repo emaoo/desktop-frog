@@ -24,6 +24,7 @@ Counts come from the saved session files, with duplicate entries removed. Tokens
 | Dec 12, 16:05 | `superpowers:requesting-code-review` | Coordinator | Whole-branch review of M1 | Supplied the reviewer's instructions |
 | Dec 12, 18:08 | `superpowers:verification-before-completion` | Coordinator | Before opening M1's pull request | Every claim was checked again with a fresh run |
 | Dec 13, 00:28 | `anthropic-skills:computer-use` | Agent 18, the M2 app evaluator | Looking at Frog Dev on the real screen | It worked in the background, with the one app the owner had allowed |
+| Dec 13, 05:51 | `superpowers:subagent-driven-development` | Coordinator, in a new conversation | The owner named it for M3, and the plan is built around it | The same loop as before. New this time: the standing rules for builders and reviewers are in two shared files, so every agent gets identical ones. |
 
 **Only one subagent has loaded a skill:** agent 18. All the others got their rules in their assignments, mostly from the templates in `subagent-driven-development`. *This page first said that no subagent had. That was true when it was written, but it wasn't updated when agent 18 loaded one.*
 
@@ -87,6 +88,12 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 19 | 00:37 | Milestone reviewer, M2 | Opus | The whole branch together | Cut off partway | 27 | | |
 | | 03:12 | woken to finish | | Continue the same review | **Ready with fixes:** 2 Important, 10 Minor | 12 | 270,000 | 3 |
 | 20 | 03:16 | Re-checker, M2 records | Sonnet | Only the corrected records and the owner's checklist | All corrections right; 7 small wording points | 38 | 140,000 | 3 |
+
+### Milestone 3
+
+| # | When | Role | Model | Assignment | Result | Uses | Tokens | Minutes |
+|---|---|---|---|---|---|---|---|---|
+| 21 | 05:57 | Builder, Task 6 | Sonnet | The routine: what the frog does next, and when | *Working* | | | |
 
 ## Each subagent, explained
 
@@ -262,6 +269,14 @@ The tables above are a summary. This section says what each agent was asked, wha
 - **Asked to:** check the coordinator's corrections against the transcripts, the commits and the code, and check that the owner's checklist would really work.
 - **Found:** the corrections are right, and the checklist would work. It also found seven small wording mistakes in the corrections themselves, such as "three and a half minutes" for what was about three. The coordinator fixed those; no other agent has checked that last round of wording.
 - [Read the full transcript](../.superpowers/transcripts/20-m2-records-re-checker.md)
+
+### Milestone 3
+
+#### 21. Task 6 builder
+
+- **Asked to:** build the part of the frog that decides what it does next: sitting, working on its laptop or napping, how long for, and when it blinks and croaks. It works with a made-up clock, so a test can run thousands of hours in seconds.
+- *Still working.*
+- [Read the full transcript](../.superpowers/transcripts/21-task-6-builder.md)
 
 ## Tools
 

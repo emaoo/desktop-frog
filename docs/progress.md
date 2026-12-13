@@ -58,7 +58,7 @@ States: `not started`, `building`, `in review`, `fixing`, `waiting for owner`, `
 | M2 step 3: milestone review | `m2-artwork` | done | `0548cb4` | `a7f0b69` | 1 | M2 step 1 | – |
 | M2 steps 4–6: evidence, pull request, tell the owner | `m2-artwork` | done | – | – | – | M2 step 3 | [Pull request 2](https://github.com/emaoo/desktop-frog/pull/2) |
 | M2 step 7: owner's approval of the look, and merge | `m2-artwork` | done | – | – | – | R7 | Look approved; jump, heart and wink kept. Merged by the owner as `12e1635` |
-| Task 6: The routine | `m3-routine` | building | `BASE6` | – | 0 | M2 merged | Builder working. Decision 12. |
+| Task 6: The routine | `m3-routine` | building | `caf3d88` | – | 0 | M2 merged | Builder working. Decision 12. |
 | Task 7: Priorities, naps and away sleep | `m3-routine` | not started | – | – | 0 | Task 6 | Include decisions 13 to 16 |
 | Task 8: Connect the brain to the frog | `m3-routine` | not started | – | – | 0 | Task 7 | **Include in its brief:** let long waits be loose so the Mac can save power, which changes `Schedule` (T5-M4); the log checker starts at the last `started` (decision 7), survives a damaged line (T5-M9), and needs proof that the log was still being written (M2R-M10); make `--speed` and `--check-log` real; move test frogs out of sight (T3-M5, RR-M1, M2R-M9); tests must not leave stray files (T5-M13); say what replaces `normalLaunchPlaysSittingWithNoLog` and `aHiddenFrogStaysHiddenWhateverIsPlayed` (M2R-M8). Also decisions 17 to 24. |
 | Installer and startup gaps | `m3-routine` | not started | – | – | 0 | Task 8 | T1-M3, T1-M8, MR-M3 and T3-M4; decisions 25 and 26. Must be done and reviewed before asking the owner to install. Never touch the owner's installed Frog while testing. |
