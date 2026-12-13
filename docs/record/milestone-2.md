@@ -110,3 +110,5 @@ The coordinator looked at the pose sheet: every pose matches the reference, with
 **Builder returned from Task 5 fix round 1.** Commit `a94b05a`. Claimed: 105 of 105 tests pass from a clean build, with no warnings or stray messages, and each of 15 breaks is caught. It saw the lost-frog fault fail in a test first. Hide then Show, or opening the app again, now finds the corner of the current screen. A frog opened with no screen attached appears once there is one. It added the timer measurement it had left out, and said so.
 
 **Agent started: Task 5 re-reviewer** (Sonnet). Assignment: judge only the seven fixes, repeat the breaks on its own copy, and trace every combination of hiding, showing and missing screens.
+
+**Task 5's builder was stopped by the coordinator** after its work was committed. Reminders it had set for itself kept waking it, and it sent the same report three more times. Nothing was lost. Because a stopped agent misses the app's automatic safety check, the coordinator read its whole last change: only the fixes asked for, with no network use, no other programs started, and nothing touching the startup setting.
