@@ -107,7 +107,7 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | | 08:11 | woken to continue | | The same task, from where it stopped | Done, with concerns | 33 | 292,000 | 19 |
 | | 09:14 | woken for fix round 1 | | Twenty findings | Done, says all twenty are fixed | 90 | 488,000 | 70 |
 | 28 | 08:40 | Reviewer, Task 8 | Opus | Check against plan, then quality | **Needs fixes:** 5 Important, 15 Minor | 36 | 210,000 | 30 |
-| 29 | 10:27 | Re-reviewer, Task 8 | Sonnet | Only the twenty fixes, repeating every break | *Working* | | | |
+| 29 | 10:25 | Re-reviewer, Task 8 | Sonnet | Only the twenty fixes, repeating every break | *Working* | | | |
 
 ## Each subagent, explained
 

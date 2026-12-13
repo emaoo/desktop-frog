@@ -2,7 +2,7 @@
 
 ## Right now
 
-*Updated Dec 13, 10:28*
+*Updated Dec 13, 10:26*
 
 **Working on:** milestone 3, "A life of its own". Task 8 is built and reviewed. The frog behaves, but the test command could report success after stopping early, and the log checker could be fooled. The builder says both are fixed, and all 335 tests pass in a complete run. A new reviewer is checking the fixes. No earlier result is undone.
 

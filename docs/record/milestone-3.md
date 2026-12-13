@@ -144,4 +144,4 @@ Both lessons are now in the rules every later reviewer gets.
 
 **Check (coordinator):** `scripts/test.sh` on `37bcd29` gave exit code 0 and "Test run with 335 tests passed", with nothing uncommitted and nothing left running. The builder's transcript shows that it did load the debugging skill.
 
-**Agent started: Task 8 re-reviewer** (Sonnet), at 10:27. Assignment: judge only the twenty fixes, repeating every break. Because the checker's code came before its tests, it must also switch off each new rule and see a test fail.
+**Agent started: Task 8 re-reviewer** (Sonnet), at 10:25. Assignment: judge only the twenty fixes, repeating every break. Because the checker's code came before its tests, it must also switch off each new rule and see a test fail.
