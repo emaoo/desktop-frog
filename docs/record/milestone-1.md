@@ -115,7 +115,7 @@ The coordinator looked at the rendered picture: the approved sitting frog, right
 
 **Milestone step 1 started:** run the tests, then build both apps from the commit that contains this entry.
 
-**Check: milestone step 1 passed.** App commit `1dd277c31524a43b9cae13e355b413d5ca0ece93`. 20 of 20 tests pass with no warnings. Frog, Frog Dev and the saved M1 copy each pass all five lines of `check-app.sh` against that commit. Output: [step-1-build.txt](../evidence/milestone-1/step-1-build.txt).
+**Check: milestone step 1 passed.** App commit `1dd277c31524a43b9cae13e355b413d5ca0ece93`. 20 of 20 tests pass with no warnings. Frog, Frog Dev and the saved M1 copy each pass all five lines of `check-app.sh` against that commit. Output: [step-1-build.txt](../evidence/milestone-1/step-1-build.txt), which keeps only the passing lines. *Added later: the complete output of a clean build and test run of the same commit is in [app-commit-clean-build-and-tests.txt](../evidence/milestone-1/app-commit-clean-build-and-tests.txt). It shows 20 of 20 tests and no warnings.*
 
 **Skill loaded: `anthropic-skills:computer-use`.** Why: checks R2 and R3 use the real screen. It sets how to ask for access and says to work in the background unless a step can't be done that way.
 
@@ -161,3 +161,13 @@ One oddity, allowed by the design: opening Frog a second time brought it to the 
 **Resumed at 18:06**, in the same conversation, when the owner said "resume the frog build". Everything in `progress.md` matched the commits: the finished tasks have their commits and reviews, 22 of 22 tests pass, the app commit still stands, the installed Frog passes `check-app.sh`, and no pull request was open. Next task: check the fix for MR-I1, because no one but its builder has looked at it.
 
 **Agent started: milestone re-reviewer** (Sonnet). Assignment: judge MR-I1 by repeating the breaks on its own copy, judge the record corrections for MR-M2 and MR-M4, and look for anything the fix broke.
+
+**Agent returned: milestone re-reviewer.** Result: **MR-I1 is fixed**. It repeated the four breaks on its own copy, and each made a new test fail. The tests' Escape key goes only to the test's own process, never to another app. MR-M2's record is right. MR-M4 was **not** fully fixed: the coordinator had marked it "Corrected", but the "no warnings" claim for the app commit still had no evidence.
+
+**MR-M4 fixed by the coordinator.** The app commit was extracted into an empty folder, then built and tested cleanly, and the complete output was saved. It's a record fix for a Minor finding, so no other agent has checked it. It also noted one slip in the builder's report: breaking the reopen made one test fail, not two.
+
+**Skill loaded: `superpowers:verification-before-completion`.** Why: it applies before opening a pull request. It requires a fresh run of every check that is claimed.
+
+**Decision by the coordinator:** *the pull request isn't a draft, although R3 failed.* R3 asks whether the tool works, and the plan says what to do if it doesn't. No requirement of the app failed. The failure is listed first in the pull request's results. If wrong: the owner can ask for it to be marked blocked.
+
+**Milestone review done**, after one fix round.

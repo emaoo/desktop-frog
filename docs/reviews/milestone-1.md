@@ -58,11 +58,11 @@ No new findings. The re-reviewer repeated the breaks on its own copy: turning on
 
 | ID | Where | Finding | State |
 |---|---|---|---|
-| MR-I1 | `AppControllerTests`, this file | No test shows that hiding removes the frog, or that opening the app again brings it back. The reviewer disconnected hiding and the test still passed. The record also said the evaluator would check this, and it never did. The app itself behaves correctly. | Fix round 1 |
+| MR-I1 | `AppControllerTests`, this file | No test shows that hiding removes the frog, or that opening the app again brings it back. The reviewer disconnected hiding and the test still passed. The record also said the evaluator would check this, and it never did. The app itself behaves correctly. | **Fixed** in `157662b`, confirmed by a new reviewer |
 | MR-M1 | `FrogPanel` | Drawing the frog also brings it to the front, so any redraw would undo Hide. Harmless in M1, which draws only when showing. From Task 5 on, the next blink could bring a hidden frog back. | Must go in Task 5's brief |
 | MR-M2 | `Launcher`, `AppParts` | `--speed` and `--log` are accepted and do nothing, though decision 3 says an unbuilt option gives an error | Record corrected; code in the next app change |
 | MR-M3 | `install.sh` | If interrupted in the instant between moving the old app aside and putting the new one in, it leaves no Frog in Applications. The old app survives in a hidden folder. A failed first install also says "the old app was restored" when there wasn't one. | Deferred; must be fixed before M3's install, with T1-M8 |
-| MR-M4 | Records | Some claims had no saved evidence | Corrected |
+| MR-M4 | Records | Some claims had no saved evidence | Fixed. It was first marked "Corrected" too early: the re-reviewer found one claim still without evidence, which was then produced. |
 | MR-M5 | `LoginItem` | Frog Dev also offers "Open When Mac Starts". Choosing it there would give two frogs at login. | Must be fixed before the owner is shown M2 |
 
 ### Its verdict on every deferred finding
@@ -90,3 +90,11 @@ No new findings. The re-reviewer repeated the breaks on its own copy: turning on
 | The menu bar icon is filled, not an outline | The owner decides, in the checklist |
 | The unexplained missed clicks in Task 2's review | R11–R13 in M4 use real clicks |
 | Whether the startup setting survives replacing the app | Check the menu after M3's install |
+
+## Milestone re-review (`661b385..157662b`, and the record corrections in `661b385`)
+
+MR-I1 fixed, MR-M2's record fixed, MR-M4 fixed except for one claim, which the coordinator then settled. No new Critical or Important findings.
+
+| ID | Where | Finding | State |
+|---|---|---|---|
+| RR-M1 | `AppControllerTests` | If the menu test failed partway, an icon or open menu might stay until the test process ends. Not verified. | Deferred to Task 5, with T3-M5 |

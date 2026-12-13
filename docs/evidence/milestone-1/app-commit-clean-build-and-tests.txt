@@ -1,0 +1,104 @@
+# Clean build and tests of the app commit, complete and unfiltered
+Commit: 1dd277c31524a43b9cae13e355b413d5ca0ece93, extracted with git archive into an empty folder
+Sat Dec 12 18:08:49 PST 2026
+
+$ swift build --build-tests
+Building for debugging...
+[0/16] /private/tmp/claude-501/s/554197337642/scratchpad/appcommit/.build/arm64-apple-macosx/debug/FrogPackageTests.derived/runner.swift
+[1/16] Write sources
+[6/16] Write Frog-entitlement.plist
+[6/16] Write sources
+[10/16] Write swift-version--1AB21518FC5DEDBE.txt
+[12/19] Compiling FrogArt Frame.swift
+[13/19] Compiling FrogArt Sprites.swift
+[14/19] Emitting module FrogArt
+[15/25] Emitting module FrogArtTests
+[16/25] Compiling FrogArtTests SpritesTests.swift
+[17/25] Compiling FrogBody Placement.swift
+[18/25] Emitting module FrogBody
+[19/25] Compiling FrogBody FrogView.swift
+[20/25] Compiling FrogBody FrogPanel.swift
+[21/35] Emitting module FrogApp
+[22/35] Compiling FrogApp LoginItem.swift
+[23/35] Compiling FrogApp AppParts.swift
+[24/35] Emitting module FrogBodyTests
+[25/35] Compiling FrogBodyTests FrogViewTests.swift
+[26/35] Compiling FrogBodyTests PlacementTests.swift
+[27/35] Compiling FrogApp FrogMenu.swift
+[28/35] Compiling FrogApp Launcher.swift
+[29/35] Compiling FrogApp AppController.swift
+[30/35] Compiling FrogApp LaunchOptions.swift
+[31/42] Compiling Frog main.swift
+[32/42] Emitting module Frog
+[32/42] Write Objects.LinkFileList
+[34/42] Compiling FrogAppTests Fakes.swift
+[35/42] Compiling FrogAppTests AppControllerTests.swift
+[36/42] Emitting module FrogAppTests
+[36/42] Linking Frog
+[37/42] Applying Frog
+[39/42] Compiling FrogAppTests FrogMenuTests.swift
+[40/42] Compiling FrogAppTests LaunchOptionsTests.swift
+[41/44] Emitting module FrogPackageTests
+[42/44] Compiling FrogPackageTests runner.swift
+[42/44] Write Objects.LinkFileList
+[43/44] Linking FrogPackageTests
+Build complete! (27.45s)
+exit 0
+
+$ swift test
+[0/1] Planning build
+Building for debugging...
+[0/4] Write swift-version--1AB21518FC5DEDBE.txt
+Build complete! (0.14s)
+◇ Test run started.
+↳ Testing Library Version: 124.4
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test windowMovesButTheBodyDoesNot() started.
+◇ Test idleSpriteIsTwentyByFourteen() started.
+◇ Test startsOnTheBottomEdgeWithALeftOrHiddenDock() started.
+◇ Test startsAboveABottomDock() started.
+◇ Test drawsEveryArtPixelRightWayUpAndSharp(scale:) started.
+◇ Test rejectsBadOptions(_:) started.
+◇ Test menuHasThreeItemsInOrder() started.
+◇ Test frameBoundsCoverEveryLayer() started.
+◇ Test readsSpeedAndLog() started.
+◇ Test startsBesideARightDock() started.
+◇ Test iconCoversExactlyTheArtRows() started.
+◇ Test artMatchesTheApprovedReference() started.
+◇ Test needsApprovalOpensSettings() started.
+◇ Test normalLaunchHasNoDevelopmentOptions() started.
+◇ Test reopeningShowsAHiddenFrog() started.
+◇ Test checkmarkFollowsTheRealSetting() started.
+◇ Test failureLeavesItOff() started.
+◇ Test choosingTurnsTheSettingOnThenOff() started.
+◇ Test hideBecomesShow() started.
+◇ Test hideAndQuitItemsCallTheirOwnClosures() started.
+◇ Passing 1 argument scale → 1 to drawsEveryArtPixelRightWayUpAndSharp(scale:)
+◇ Passing 1 argument a → ["--speed", "-1"] to rejectsBadOptions(_:)
+◇ Passing 1 argument a → ["--speed"] to rejectsBadOptions(_:)
+◇ Passing 1 argument scale → 2 to drawsEveryArtPixelRightWayUpAndSharp(scale:)
+◇ Passing 1 argument a → ["--speed", "fast"] to rejectsBadOptions(_:)
+◇ Passing 1 argument a → ["--what"] to rejectsBadOptions(_:)
+✔ Test idleSpriteIsTwentyByFourteen() passed after 0.001 seconds.
+◇ Passing 1 argument a → ["--speed", "0"] to rejectsBadOptions(_:)
+✔ Test startsOnTheBottomEdgeWithALeftOrHiddenDock() passed after 0.001 seconds.
+✔ Test startsAboveABottomDock() passed after 0.001 seconds.
+✔ Test windowMovesButTheBodyDoesNot() passed after 0.001 seconds.
+✔ Test readsSpeedAndLog() passed after 0.001 seconds.
+✔ Test startsBesideARightDock() passed after 0.001 seconds.
+✔ Test frameBoundsCoverEveryLayer() passed after 0.001 seconds.
+✔ Test normalLaunchHasNoDevelopmentOptions() passed after 0.001 seconds.
+✔ Test rejectsBadOptions(_:) passed after 0.001 seconds.
+✔ Test artMatchesTheApprovedReference() passed after 0.002 seconds.
+✔ Test menuHasThreeItemsInOrder() passed after 0.054 seconds.
+✔ Test iconCoversExactlyTheArtRows() passed after 0.056 seconds.
+✔ Test needsApprovalOpensSettings() passed after 0.063 seconds.
+✔ Test reopeningShowsAHiddenFrog() passed after 0.085 seconds.
+✔ Test checkmarkFollowsTheRealSetting() passed after 0.085 seconds.
+✔ Test drawsEveryArtPixelRightWayUpAndSharp(scale:) passed after 0.115 seconds.
+✔ Test failureLeavesItOff() passed after 0.146 seconds.
+✔ Test choosingTurnsTheSettingOnThenOff() passed after 0.265 seconds.
+✔ Test hideBecomesShow() passed after 0.265 seconds.
+✔ Test hideAndQuitItemsCallTheirOwnClosures() passed after 0.379 seconds.
+✔ Test run with 20 tests passed after 0.379 seconds.
+exit 0
