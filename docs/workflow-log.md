@@ -103,7 +103,7 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 25 | 06:34 | Reviewer, Task 7 | Opus | Check against plan, then quality | **Needs fixes:** 2 Important, 5 Minor | 13 | 145,000 | 10 |
 | 26 | 06:52 | Re-reviewer, Task 7 | Sonnet | Only the seven fixes, running every break | All fixed | 18 | 94,000 | 5 |
 | 27 | 06:57 | Builder, Task 8 | Sonnet | Connect the brain to the app; log checker; leftovers | Cut off by the usage limit | 34 | | 12 |
-| | 08:11 | woken to continue | | The same task, from where it stopped | Done, with concerns | U27 | T27 | N27 |
+| | 08:11 | woken to continue | | The same task, from where it stopped | Done, with concerns | 33 | 292,000 | 19 |
 | 28 | 08:40 | Reviewer, Task 8 | Opus | Check against plan, then quality | *Working* | | | |
 
 ## Each subagent, explained
