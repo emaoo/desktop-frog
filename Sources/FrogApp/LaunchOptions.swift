@@ -3,6 +3,8 @@ import FrogArt
 
 public struct LaunchOptions: Equatable, Sendable {
     public var speed: Double
+    /// Whether `--speed` was written at all, even as 1.
+    public var speedGiven = false
     public var log, poseSheet, checkLog: String?
     public var showPose: Pose?
 
@@ -32,6 +34,7 @@ public struct LaunchOptions: Equatable, Sendable {
                     throw Failure(description: "--speed needs a number above 0, not \"\(text)\"")
                 }
                 speed = s
+                speedGiven = true
             case "--log": log = try value(for: name)
             case "--pose-sheet": poseSheet = try value(for: name)
             case "--check-log": checkLog = try value(for: name)

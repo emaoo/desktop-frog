@@ -1,10 +1,13 @@
 import AppKit
 import FrogArt
+import FrogBrain
 
 public enum Launcher {
     /// What to do with the command line: stop (with an exit code and the message to print) or start the app.
     public enum Outcome {
         case exit(Int32, message: String?)
+        /// Print `text` on standard output and exit with the code; for `--check-log`.
+        case report(Int32, text: String)
         case start(AppParts)
     }
 
@@ -14,6 +17,9 @@ public enum Launcher {
         switch prepare(arguments) {
         case .exit(let code, let message):
             if let message { printError(message) }
+            return code
+        case .report(let code, let text):
+            print(text)
             return code
         case .start(let parts):
             let app = NSApplication.shared
@@ -35,12 +41,14 @@ public enum Launcher {
         } catch {
             return .exit(2, message: "\(error)")
         }
-        // Built in later tasks; refuse rather than silently start the app without them.
-        if options.checkLog != nil {
-            return .exit(2, message: "--check-log is not available yet")
+        if options.checkLog != nil, options.log != nil || options.poseSheet != nil || options.showPose != nil {
+            return .exit(2, message: "--check-log only reads a log; it cannot be combined with --log, --pose-sheet or --show-pose")
         }
-        if options.speed != 1 {
-            return .exit(2, message: "--speed is not available yet; only 1 works")
+        if let path = options.checkLog {
+            return checkLog(path, speed: options.speed)
+        }
+        if options.speedGiven, options.poseSheet != nil || options.showPose != nil {
+            return .exit(2, message: "--speed does nothing with --pose-sheet or --show-pose")
         }
         if let path = options.poseSheet {
             return writePoseSheet(to: path)
@@ -50,6 +58,28 @@ public enum Launcher {
         } catch {
             return .exit(1, message: "could not open the log: \(error.localizedDescription)")
         }
+    }
+
+    /// Reads a log and says whether the frog kept its rules. Never starts the app, never changes the file.
+    private static func checkLog(_ path: String, speed: Double) -> Outcome {
+        var isFolder: ObjCBool = false
+        if FileManager.default.fileExists(atPath: path, isDirectory: &isFolder), isFolder.boolValue {
+            return .exit(2, message: "could not read \(path): it is a folder, not a file")
+        }
+        let data: Data
+        do {
+            data = try Data(contentsOf: URL(fileURLWithPath: path))
+        } catch {
+            let reason = (error as NSError).userInfo[NSUnderlyingErrorKey].flatMap { ($0 as? NSError).map { String(cString: strerror(Int32($0.code))) } }
+                ?? error.localizedDescription
+            return .exit(2, message: "could not read \(path): \(reason)")
+        }
+        // Damaged bytes become replacement characters, which the checker reports as unreadable lines.
+        let text = String(decoding: data, as: UTF8.self)
+        var lines = text.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
+        if lines.last == "" { lines.removeLast() }
+        let result = LogChecker.check(lines, timings: Timings.standard.spedUp(by: speed))
+        return .report(result.violations.isEmpty ? 0 : 1, text: result.summary)
     }
 
     /// Writes the picture of every pose to `path` and returns, without opening the app.

@@ -3,6 +3,7 @@ import Foundation
 import FrogArt
 import FrogBody
 import FrogApp
+import FrogBrain
 
 @MainActor final class FakeLogin: LoginService {
     private var current: LoginStatus
@@ -56,10 +57,12 @@ import FrogApp
 extension AppParts {
     /// Updated with each new field of AppParts. The log, if any, reads the same fake clock.
     @MainActor static func fake(login: LoginService = FakeLogin(), time: FakeTime = FakeTime(),
-                                logPath: String? = nil, showPose: Pose? = nil) -> AppParts {
+                                logPath: String? = nil, showPose: Pose? = nil,
+                                input: InputReading? = nil, timings: Timings = .standard, seed: UInt64 = 1) -> AppParts {
         // Unwrapped: a path the test made itself that cannot be opened is the test's own mistake.
         let log = try! EventLog(path: logPath, clock: { time.now })
-        return AppParts(login: login, clock: { time.now }, schedule: time.schedule, log: log, showPose: showPose)
+        return AppParts(login: login, clock: { time.now }, schedule: time.schedule, log: log,
+                        input: input ?? FakeInput(time), timings: timings, seed: seed, showPose: showPose)
     }
 }
 
@@ -76,4 +79,16 @@ func readLog(_ path: String) throws -> [[String: Any]] {
     return try text.split(separator: "\n", omittingEmptySubsequences: true).map { line in
         try #require(try JSONSerialization.jsonObject(with: Data(line.utf8)) as? [String: Any])
     }
+}
+
+/// A made-up owner: the seconds since the last input, from the made-up clock.
+@MainActor final class FakeInput: InputReading {
+    private let time: FakeTime
+    /// When the owner last did something. Nil: never, so a very long time ago.
+    var lastInput: TimeInterval?
+    private(set) var reads = 0
+    init(_ time: FakeTime, lastInput: TimeInterval? = 0) { self.time = time; self.lastInput = lastInput }
+    func secondsSinceInput() -> TimeInterval { reads += 1; return lastInput.map { time.now - $0 } ?? 1e9 }
+    /// The owner types now, or `ago` seconds ago.
+    func touch(ago: TimeInterval = 0) { lastInput = time.now - ago }
 }

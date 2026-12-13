@@ -97,3 +97,98 @@ import FrogApp
     _ = try AppParts.live(try LaunchOptions(["--log", path]))
     #expect(try readLog(path).map { $0["event"] as? String } == ["started", "later", "started"])
 }
+
+// MARK: Task 8
+
+@MainActor @Test func numbersReadBackAsTheSameNumber() throws {
+    let folder = try tempFolder()
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let path = folder.appendingPathComponent("a.log").path
+    let times: [Double] = [0.1 + 0.2, 1e-7, 123_456.789_012_345_678, 4_503_599_627_370_496.5, 7.000_000_000_000_001, 1.0 / 3, 86_400.123_456_789]
+    var now = 0.0
+    let log = try EventLog(path: path, clock: { now })
+    for t in times { now = t; log.write("x", [:]) }
+    let back = try readLog(path).map { $0["t"] as? Double }
+    #expect(back == times.map { Optional($0) })
+}
+
+@MainActor @Test func numbersInDetailsReadBackAsTheSameNumberToo() {
+    for v in [0.1 + 0.2, 300.000_000_000_000_06, 1.0 / 3, 1e-9, 12_345.678_901_234_567] {
+        #expect(Double(EventLog.number(v)) == v, "\(v) was written as \(EventLog.number(v))")
+    }
+    #expect(EventLog.number(.infinity) == "0" && EventLog.number(.nan) == "0" && EventLog.number(-.infinity) == "0")
+}
+
+private final class Sink: @unchecked Sendable {
+    var bytes = Data()
+    var failures: [Int] = []        // 0-based write numbers that fail, after taking this many bytes (see `keep`)
+    var keep = 0                    // bytes a failing write still manages to add
+    private var writes = 0
+    struct Full: Error {}
+    func callAsFunction(_ data: Data) throws {
+        defer { writes += 1 }
+        if failures.contains(writes) { bytes.append(data.prefix(keep)); throw Full() }
+        bytes.append(data)
+    }
+    var lines: [String] { String(decoding: bytes, as: UTF8.self).split(separator: "\n", omittingEmptySubsequences: false).map(String.init) }
+}
+
+@MainActor @Test(arguments: [0, 5, 1000]) func aWriteThatFailsOrIsCutShortDoesNotSpoilTheNextLine(keep: Int) {
+    let sink = Sink()
+    sink.failures = [1]; sink.keep = keep
+    let log = EventLog(sink: { try sink($0) }, clock: { 1 })
+    log.write("a", [:])
+    log.write("b", [:])                 // fails after `keep` bytes
+    log.write("c", [:])
+    log.write("d", [:])
+    let events = sink.lines.compactMap { line -> String? in
+        guard let o = try? JSONSerialization.jsonObject(with: Data(line.utf8)) as? [String: Any] else { return nil }
+        return o["event"] as? String
+    }
+    // c and d are whole lines of their own, whatever was left of b, and no line holds two events
+    #expect(events.suffix(2) == ["c", "d"], "\(sink.lines)")
+    #expect(events.first == "a")
+    #expect(sink.lines.filter { $0.contains("\"event\"") }.allSatisfy { $0.components(separatedBy: "\"event\"").count == 2 })
+    // a failure that only happens once costs one newline, not one per line
+    #expect(sink.lines.filter { $0.isEmpty }.count <= 2, "\(sink.lines)")
+}
+
+@MainActor @Test func aLineStartsOnItsOwnLineAfterAFileThatEndedMidLine() throws {
+    let folder = try tempFolder()
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let path = folder.appendingPathComponent("a.log").path
+    try "{\"t\":1,\"event\":\"older\"}\n{\"t\":2,\"eve".write(toFile: path, atomically: true, encoding: .utf8)
+    let log = try EventLog(path: path, clock: { 3 })
+    log.write("new", [:])
+    log.write("newer", [:])
+    let lines = try String(contentsOfFile: path, encoding: .utf8).split(separator: "\n").map(String.init)
+    #expect(lines.count == 4, "\(lines)")
+    #expect(lines[1] == "{\"t\":2,\"eve")
+    #expect(lines.suffix(2).allSatisfy { (try? JSONSerialization.jsonObject(with: Data($0.utf8))) != nil })
+    // an empty file, and one that ends properly, get no extra blank line
+    let clean = folder.appendingPathComponent("b.log").path
+    let l2 = try EventLog(path: clean, clock: { 1 })
+    l2.write("x", [:])
+    #expect(try String(contentsOfFile: clean, encoding: .utf8).hasPrefix("{"))
+    let l3 = try EventLog(path: clean, clock: { 2 })
+    l3.write("y", [:])
+    #expect(try String(contentsOfFile: clean, encoding: .utf8).split(separator: "\n", omittingEmptySubsequences: false).count == 3)
+}
+
+@MainActor @Test func aPinnedTimeStampsEveryLineInsideAndNothingAfter() throws {
+    let folder = try tempFolder()
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let path = folder.appendingPathComponent("a.log").path
+    var now = 10.0
+    let log = try EventLog(path: path, clock: { now })
+    let result: Int = log.pinned(to: 5) {
+        now = 11
+        log.write("in", [:])
+        now = 12
+        log.write("also", [:])
+        return 42
+    }
+    log.write("out", [:])
+    #expect(result == 42)
+    #expect(try readLog(path).map { $0["t"] as? Double } == [5, 5, 12])
+}

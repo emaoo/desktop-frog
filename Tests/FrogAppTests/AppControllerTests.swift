@@ -3,6 +3,7 @@ import Testing
 import FrogApp
 import FrogArt
 import FrogBody
+import FrogBrain
 
 @MainActor @Test func reopeningShowsAHiddenFrog() {
     let c = AppController(parts: .fake())
@@ -26,18 +27,18 @@ import FrogBody
     init(_ screen: ScreenInfo?) { self.screen = screen }
 }
 // Every screen a test makes up lies 40 000 points from the origin, far outside any real screen.
-private let far: CGFloat = 40_000
-private let bigScreen = ScreenInfo(frame: CGRect(x: far, y: far, width: 1000, height: 800),
+let far: CGFloat = 40_000
+let bigScreen = ScreenInfo(frame: CGRect(x: far, y: far, width: 1000, height: 800),
                                    visible: CGRect(x: far, y: far + 30, width: 1000, height: 770))
-private let smallScreen = ScreenInfo(frame: CGRect(x: far, y: far, width: 600, height: 500),
+let smallScreen = ScreenInfo(frame: CGRect(x: far, y: far, width: 600, height: 500),
                                      visible: CGRect(x: far, y: far, width: 600, height: 480))
-private let farScreen = bigScreen
+let farScreen = bigScreen
 // The frog's feet are 40 points in from the right edge of the visible area and 80 wide; the window
 // reaches 4 points further left for the throat's puff.
 private let bigWindow = CGRect(x: far + 876, y: far + 30, width: 84, height: 56)
 private let smallWindow = CGRect(x: far + 476, y: far, width: 84, height: 56)
 
-@MainActor private func panels() -> [FrogPanel] { NSApplication.shared.windows.compactMap { $0 as? FrogPanel } }
+@MainActor func panels() -> [FrogPanel] { NSApplication.shared.windows.compactMap { $0 as? FrogPanel } }
 
 /// True if any part of `frame` is on a real screen.
 @MainActor private func touchesARealScreen(_ frame: CGRect) -> Bool {
@@ -48,12 +49,15 @@ private let smallWindow = CGRect(x: far + 476, y: far, width: 84, height: 56)
 /// left by another test. The frog starts on a made-up screen far from every real one, and the
 /// test fails if its window is ever on a real screen. Closes the window afterwards; the menu bar
 /// icon goes when the controller is released.
-@MainActor private func withLaunchedFrog(login: FakeLogin = FakeLogin(), time: FakeTime = FakeTime(),
-                                         logPath: String? = nil, showPose: Pose? = nil, screens: ScreenBox? = nil,
-                                         _ body: (AppController, FrogPanel) -> Void) {
+@MainActor func withLaunchedFrog(login: FakeLogin = FakeLogin(), time: FakeTime = FakeTime(),
+                                 logPath: String? = nil, showPose: Pose? = nil, screens: ScreenBox? = nil,
+                                 input: InputReading? = nil, timings: Timings = .standard, seed: UInt64 = 1,
+                                 parts: AppParts? = nil,
+                                 _ body: (AppController, FrogPanel) -> Void) {
     _ = NSApplication.shared
     let before = Set(panels().map(ObjectIdentifier.init))
-    let controller = AppController(parts: .fake(login: login, time: time, logPath: logPath, showPose: showPose))
+    let controller = AppController(parts: parts ?? .fake(login: login, time: time, logPath: logPath, showPose: showPose,
+                                                          input: input, timings: timings, seed: seed))
     let box = screens ?? ScreenBox(farScreen)
     controller.startingScreen = { box.screen }
     controller.applicationDidFinishLaunching(Notification(name: NSApplication.didFinishLaunchingNotification))
@@ -116,11 +120,14 @@ private let smallWindow = CGRect(x: far + 476, y: far, width: 84, height: 56)
 private func events(_ path: String) throws -> [String] { try readLog(path).map { $0["event"] as? String ?? "?" } }
 
 @MainActor @Test func aHiddenFrogStaysHiddenWhateverIsPlayed() throws {
+    // The brain keeps running while hidden (Task 11 changes that), so the routine changes activity
+    // several times. None of it may be drawn or bring the window back.
     let folder = try tempFolder()
     defer { try? FileManager.default.removeItem(at: folder) }
     let path = folder.appendingPathComponent("a.log").path
     let time = FakeTime()
-    withLaunchedFrog(time: time, logPath: path) { controller, panel in
+    let input = FakeInput(time)
+    withLaunchedFrog(time: time, logPath: path, input: input, timings: Timings.standard.spedUp(by: 60)) { controller, panel in
         #expect(panel.isVisible)
         controller.toggleHidden()
         #expect(!panel.isVisible)
@@ -131,20 +138,24 @@ private func events(_ path: String) throws -> [String] { try readLog(path).map {
         time.advance(to: 3)
         player.play(.jumping)
         time.advance(to: 8)
-        player.play(.sleeping)
-        time.advance(to: 20)
         player.still = true; player.still = false
         player.refresh()
+        for k in 8..<400 {                      // an owner who types all the time, over 6 minutes of routine at speed 60
+            time.advance(to: Double(k) + 0.5); input.touch(); time.advance(to: Double(k + 1))
+        }
+        controller.clicked()                    // even a jump, hidden
+        time.advance(to: 410)
         #expect(!panel.isVisible, "the window came back by itself")
-        #expect((try? readLog(path).count) == linesWhenHidden, "something was drawn while hidden")
-        #expect(time.pending.isEmpty)
+        let hidden = Array(((try? events(path)) ?? []).dropFirst(linesWhenHidden))
+        #expect(hidden.filter { $0 == "changed" }.count >= 5, "the routine hardly ran: \(hidden)")
+        #expect(!hidden.contains("drew") && !hidden.contains("window"), "something was drawn while hidden")
+        let before = (try? readLog(path).count) ?? 0
         controller.toggleHidden()                           // Show Frog
         #expect(panel.isVisible)
-        let shown = (try? events(path)) ?? []
-        // The current picture, once. It is the sleeping frog, whose window differs from the sitting
-        // frog's, so its window frame is logged just before it.
-        #expect(Array(shown.dropFirst(linesWhenHidden)) == ["window", "drew"], "\(shown)")
-        time.advance(to: 30)
+        let shown = Array(((try? events(path)) ?? []).dropFirst(before))
+        // The current picture, once, with its window if that changed.
+        #expect(shown == ["window", "drew"] || shown == ["drew"], "\(shown)")
+        time.advance(to: 430)
         #expect(panel.isVisible)
     }
 }
@@ -155,7 +166,9 @@ private func events(_ path: String) throws -> [String] { try readLog(path).map {
     let path = folder.appendingPathComponent("a.log").path
     let time = FakeTime()
     withLaunchedFrog(time: time, logPath: path) { controller, panel in
-        let first = (try? readLog(path)) ?? []
+        let all = (try? readLog(path)) ?? []
+        let first = all.filter { ["window", "drew"].contains($0["event"] as? String ?? "") }
+        #expect(all.map { $0["event"] as? String } == ["began", "window", "drew"])
         #expect(first.map { $0["event"] as? String } == ["window", "drew"])
         #expect(first[1]["pose"] as? String == "sitting")           // opened normally: sitting
         // the window's frame, as logged, is where the panel really is
@@ -169,7 +182,7 @@ private func events(_ path: String) throws -> [String] { try readLog(path).map {
 
         time.now = 5
         controller.player.play(.dangling)
-        let more = (try? readLog(path)) ?? []
+        let more = ((try? readLog(path)) ?? []).filter { ["window", "drew"].contains($0["event"] as? String ?? "") }
         #expect(more.map { $0["event"] as? String } == ["window", "drew", "window", "drew"])
         #expect(more[3]["pose"] as? String == "dangling" && more[3]["t"] as? Double == 5)
         #expect(more[2]["x"] as? String != nil && more[2]["w"] as? String != more[0]["w"] as? String
@@ -178,10 +191,11 @@ private func events(_ path: String) throws -> [String] { try readLog(path).map {
         // the same frame again is not logged again
         controller.player.play(.dangling)
         controller.player.refresh()
-        #expect(((try? readLog(path)) ?? []).count == 4)
+        let pictures = { ((try? events(path)) ?? []).filter { $0 == "window" || $0 == "drew" } }
+        #expect(pictures().count == 4)
         // the same window with another picture (the legs swap 0.45 s in): a drew and no window
         time.advance(to: 5.5)
-        #expect(((try? events(path)) ?? []) == ["window", "drew", "window", "drew", "drew"])
+        #expect(pictures() == ["window", "drew", "window", "drew", "drew"])
     }
 }
 
@@ -211,12 +225,20 @@ private func events(_ path: String) throws -> [String] { try readLog(path).map {
     }
 }
 
-@MainActor @Test func normalLaunchPlaysSittingWithNoLog() {
+@MainActor @Test func normalLaunchSitsShowsItsWindowAndOnlyWaitsForTheNextCheck() {
     let time = FakeTime()
-    withLaunchedFrog(time: time) { controller, panel in
-        #expect(controller.player.pose == .sitting)
-        time.advance(to: 100)
-        #expect(panel.isVisible && time.pending.isEmpty)        // looks still: nothing scheduled
+    let input = FakeInput(time)
+    withLaunchedFrog(time: time, input: input) { controller, panel in
+        #expect(controller.player.pose == .sitting && panel.isVisible)
+        // Sitting with nothing to animate: the one-second check is the only thing waiting, and it is loose by 0.1 s.
+        #expect(time.pending.count == 1)
+        #expect(time.pending.first?.due == 1 && time.pending.first?.tolerance == 0.1)
+        for k in 1...100 {
+            time.advance(to: Double(k) + 0.5); input.touch(); time.advance(to: Double(k + 1))
+            // never more than the check and the player's one timer, and a hair-thin window never shows another
+            #expect(time.pending.count <= 2, "\(time.pending.count) waits at \(k)")
+        }
+        #expect(panel.isVisible)
     }
 }
 
@@ -256,7 +278,7 @@ private func events(_ path: String) throws -> [String] { try readLog(path).map {
     let screens = ScreenBox(nil)
     withLaunchedFrog(logPath: path, screens: screens) { controller, panel in
         #expect(!panel.isVisible)               // no screen: no empty window on screen
-        #expect(((try? readLog(path)) ?? []).isEmpty)
+        #expect(((try? events(path)) ?? []) == ["began"])       // the routine began; nothing was drawn
         screens.screen = bigScreen
         if hideFirst {
             controller.toggleHidden()           // Hide Frog, then Show Frog
@@ -267,7 +289,7 @@ private func events(_ path: String) throws -> [String] { try readLog(path).map {
         }
         #expect(panel.isVisible)
         #expect(panel.frame == bigWindow)       // a real frog, in its place
-        #expect(((try? events(path)) ?? []) == ["window", "drew"])
+        #expect(((try? events(path)) ?? []) == ["began", "window", "drew"])
     }
 }
 

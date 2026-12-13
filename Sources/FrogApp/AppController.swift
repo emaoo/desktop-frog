@@ -1,6 +1,7 @@
 import AppKit
 import FrogArt
 import FrogBody
+import FrogBrain
 
 /// Connects the frog's window, the menu bar icon and the menu.
 @MainActor public final class AppController: NSObject, NSApplicationDelegate {
@@ -17,6 +18,7 @@ import FrogBody
     private var anchor: CGPoint?              // where the frog's feet are; set when the app opens
     private var loggedWindow: CGRect?
     private var demo: PoseDemo?               // held here: --show-pose keeps running it
+    private var routine: Routine?             // held here: the frog's life; none with --show-pose
 
     /// Plays the frog's poses in the window. A hidden frog's player is paused, so
     /// nothing is drawn and the window is never brought back by a redraw.
@@ -41,8 +43,18 @@ import FrogBody
         statusItem = item
         NotificationCenter.default.addObserver(self, selector: #selector(didBecomeActive),
                                                name: NSApplication.didBecomeActiveNotification, object: nil)
+        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(macDidWake),
+                                                          name: NSWorkspace.didWakeNotification, object: nil)
         startPlaying()
     }
+
+    @objc private func macDidWake(_ note: Notification) { macWoke() }
+
+    /// The owner clicked the frog. Nothing in the app calls this until Task 9.
+    public func clicked() { routine?.clicked() }
+
+    /// The Mac woke from sleep.
+    public func macWoke() { routine?.macWoke() }
 
     @objc private func didBecomeActive(_ note: Notification) { parts.log.write("becameActive", [:]) }
 
@@ -81,7 +93,9 @@ import FrogBody
             demo = PoseDemo(pose: pose, player: player, schedule: parts.schedule)
             demo?.start()
         } else {
-            player.play(.sitting)                // opened normally: sitting, which looks still for now
+            let routine = Routine(parts: parts, player: player)
+            self.routine = routine
+            routine.start()                      // opened normally: sitting, then the brain takes over
         }
         if anchor != nil { panel.orderFrontRegardless() }
     }

@@ -6,6 +6,8 @@ public struct Brain: Sendable {
     public private(set) var activity: Activity = .sitting
     /// When the current jump ends, so the app can check then. Nil except during a jump.
     public private(set) var jumpEndsAt: TimeInterval?
+    /// Whether the last check counted as input: the same rule the activity meter records.
+    public private(set) var lastTickHadInput = false
 
     private let timings: Timings
     private var random: SeededRandom
@@ -81,7 +83,8 @@ public struct Brain: Sendable {
     private mutating func noteOwner(at now: TimeInterval, secondsSinceInput: TimeInterval?, sinceTick: TimeInterval) {
         guard let raw = secondsSinceInput else { lastSign = max(lastSign ?? now, now); return }
         lastSign = max(lastSign ?? now - raw, now - raw)
-        meter.record(hadInput: raw <= sinceTick, at: now)
+        lastTickHadInput = raw <= sinceTick
+        meter.record(hadInput: lastTickHadInput, at: now)
     }
 
     /// A jump that is over.

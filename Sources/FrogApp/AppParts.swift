@@ -1,6 +1,7 @@
 import Foundation
 import FrogArt
 import FrogBody
+import FrogBrain
 
 /// Everything the app gets from outside, so tests can replace it.
 @MainActor public struct AppParts {
@@ -9,12 +10,19 @@ import FrogBody
     public var clock: () -> TimeInterval
     public var schedule: Schedule
     public var log: EventLog
+    /// How long ago the owner last used the keyboard or mouse.
+    public var input: InputReading
+    /// The brain's numbers: the standard ones, shrunk by `--speed`.
+    public var timings: Timings
+    /// Starts the brain's random choices. Written to the log so a run could be repeated.
+    public var seed: UInt64
     /// `--show-pose`: hold this pose instead of the frog's own behavior.
     public var showPose: Pose?
 
     public init(login: LoginService, clock: @escaping () -> TimeInterval, schedule: @escaping Schedule,
-                log: EventLog, showPose: Pose? = nil) {
-        self.login = login; self.clock = clock; self.schedule = schedule; self.log = log; self.showPose = showPose
+                log: EventLog, input: InputReading, timings: Timings, seed: UInt64, showPose: Pose? = nil) {
+        self.login = login; self.clock = clock; self.schedule = schedule; self.log = log
+        self.input = input; self.timings = timings; self.seed = seed; self.showPose = showPose
     }
 
     public static let liveClock: () -> TimeInterval = { ProcessInfo.processInfo.systemUptime }
@@ -67,8 +75,10 @@ import FrogBody
     public static func live(_ options: LaunchOptions) throws -> AppParts {
         let log = try EventLog(path: options.log, clock: liveClock)
         let commit = Bundle.main.object(forInfoDictionaryKey: "FrogBuildCommit") as? String ?? "unknown"
-        log.write("started", ["commit": commit])
-        return AppParts(login: SystemLoginService(), clock: liveClock, schedule: liveSchedule,
-                        log: log, showPose: options.showPose)
+        let seed = UInt64.random(in: .min ... .max)
+        log.write("started", ["commit": commit, "speed": EventLog.number(options.speed), "seed": "\(seed)"])
+        return AppParts(login: SystemLoginService(), clock: liveClock, schedule: liveSchedule, log: log,
+                        input: SystemInputReader(), timings: Timings.standard.spedUp(by: options.speed),
+                        seed: seed, showPose: options.showPose)
     }
 }

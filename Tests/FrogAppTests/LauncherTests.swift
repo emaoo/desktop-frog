@@ -2,6 +2,7 @@ import Foundation
 import ImageIO
 import Testing
 import FrogApp
+import FrogBrain
 
 /// A folder of our own for files these tests write.
 private func scratchFolder() throws -> URL {
@@ -39,21 +40,26 @@ private func scratchFolder() throws -> URL {
 @MainActor private func refusal(_ options: [String]) -> (code: Int32, message: String)? {
     switch Launcher.prepare(["Frog"] + options) {
     case .exit(let code, let message): return (code, message ?? "")
+    case .report(let code, let text): return (code, text)
     case .start: return nil
     }
 }
 
-// Options that are not built yet must be refused, and so must invalid ones: the launch stops with
+// Invalid options, and combinations that would silently do nothing, must be refused: the launch stops with
 // an error and a message instead of starting the app.
 @MainActor @Test(arguments: [
     ["--check-log", "{tmp}/x.log"],
-    ["--speed", "60"],
-    ["--speed", "0.5"],
     ["--speed", "fast"],
     ["--speed", "0"],
     ["--speed"],
     ["--speed", "--log"],
     ["--speed", "2", "--pose-sheet", "{tmp}/unused.png"],
+    ["--speed", "1", "--pose-sheet", "{tmp}/unused.png"],
+    ["--speed", "1", "--show-pose", "sitting"],
+    ["--show-pose", "sitting", "--speed", "1"],
+    ["--check-log", "{tmp}/x.log", "--log", "{tmp}/y.log"],
+    ["--check-log", "{tmp}/x.log", "--show-pose", "sitting"],
+    ["--check-log", "{tmp}/x.log", "--pose-sheet", "{tmp}/unused.png"],
     ["--log", "--check-log"],
     ["--log", "--check-log", "{tmp}/x.log"],
     ["--log"],
@@ -107,4 +113,121 @@ func invalidOrNotBuiltOptionsAreRefused(_ template: [String]) throws {
     let path = folder.appendingPathComponent("a.log").path
     guard case .start(let logged) = Launcher.prepare(["Frog", "--log", path, "--speed", "1"]) else { Issue.record("--log did not start"); return }
     #expect(logged.log.isOn && FileManager.default.fileExists(atPath: path))
+}
+
+
+@MainActor @Test func aSpeedStartsTheAppWithShrunkTimings() throws {
+    guard case .start(let fast) = Launcher.prepare(["Frog", "--speed", "60"]) else { Issue.record("--speed 60 did not start"); return }
+    #expect(fast.timings == Timings.standard.spedUp(by: 60))
+    #expect(fast.timings.awayAfter == 5 && fast.timings.activityLength == 5.0...10.0 && fast.timings.checkAllowance == 2)
+    guard case .start(let slow) = Launcher.prepare(["Frog", "--speed", "0.5"]) else { Issue.record("--speed 0.5 did not start"); return }
+    #expect(slow.timings.awayAfter == 600)
+    guard case .start(let plain) = Launcher.prepare(["Frog"]) else { Issue.record("no options did not start"); return }
+    #expect(plain.timings == .standard)
+}
+
+@MainActor @Test func theStartedLineSaysTheSpeedAndTheSeed() throws {
+    let folder = try scratchFolder()
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let path = folder.appendingPathComponent("a.log").path
+    guard case .start(let parts) = Launcher.prepare(["Frog", "--log", path, "--speed", "60"]) else { Issue.record("did not start"); return }
+    let line = try #require(try JSONSerialization.jsonObject(with: Data(try String(contentsOfFile: path, encoding: .utf8).utf8)) as? [String: Any])
+    #expect(line["event"] as? String == "started" && line["speed"] as? String == "60.0")
+    #expect(line["seed"] as? String == "\(parts.seed)")
+    // two runs do not share a seed
+    guard case .start(let other) = Launcher.prepare(["Frog"]) else { return }
+    #expect(other.seed != parts.seed)
+}
+
+// MARK: --check-log
+
+/// The outcome of `--check-log` on a file with this content, the folder made for it, never the app.
+@MainActor private func checkLog(_ content: Data?, _ extra: [String] = []) throws -> (code: Int32, text: String) {
+    let folder = try scratchFolder()
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let path = folder.appendingPathComponent("a.log").path
+    if let content { try content.write(to: URL(fileURLWithPath: path)) }
+    switch Launcher.prepare(["Frog", "--check-log", path] + extra) {
+    case .report(let code, let text): return (code, text)
+    case .exit(let code, let message): return (code, message ?? "")
+    case .start: Issue.record("--check-log started the app"); return (-1, "")
+    }
+}
+
+private func goodLog(activityEnd: Double = 400) -> String {
+    """
+    {"t":0,"event":"started","commit":"abc123","speed":"1.0","seed":"5"}
+    {"t":0,"event":"began","activity":"sitting"}
+    {"t":60,"event":"alive"}
+    {"t":120,"event":"alive"}
+    {"t":180,"event":"alive"}
+    {"t":240,"event":"alive"}
+    {"t":300,"event":"alive"}
+    {"t":360,"event":"alive"}
+    {"t":\(activityEnd),"event":"changed","from":"sitting","to":"laptop","reason":"timeUp","idle":3.5}
+
+    """
+}
+
+@MainActor @Test func checkLogOnAGoodLogExitsZeroAndSaysWhatItSaw() throws {
+    let r = try checkLog(Data(goodLog().utf8))
+    #expect(r.code == 0)
+    #expect(r.text.contains("abc123") && r.text.contains("No rule broken"), "\(r.text)")
+    #expect(r.text.contains("400"), "how long it lasted: \(r.text)")
+    #expect(r.text.contains("Naps with input: 0") && r.text.contains("Away sleeps: 0") && r.text.contains("Late checks: 0"), "\(r.text)")
+}
+
+@MainActor @Test func checkLogOnABadLogExitsOneAndNamesTheLine() throws {
+    let r = try checkLog(Data(goodLog(activityEnd: 250).utf8))
+    #expect(r.code == 1)
+    #expect(r.text.contains("line 9") && !r.text.contains("No rule broken"), "\(r.text)")
+}
+
+@MainActor @Test func checkLogOnDamagedEmptyAndCutOffFilesNeverCrashes() throws {
+    #expect(try checkLog(Data()).code == 1)                                           // empty: nothing was shown
+    #expect(try checkLog(Data([0xFF, 0xFE, 0x00, 0x80, 0x0A, 0xC3])).code == 1)     // not text at all
+    let cut = String(goodLog().dropLast(30))
+    let r = try checkLog(Data(cut.utf8))
+    #expect(r.code == 1 && r.text.contains("line 9"), "\(r.text)")
+    let invalidUTF8 = Data(goodLog().utf8) + Data([0xC3, 0x28, 0x0A])
+    #expect(try checkLog(invalidUTF8).code == 1)
+}
+
+@MainActor @Test func checkLogOnAContinuedLogLooksOnlyAtTheLastRun() throws {
+    let text = "{\"t\":1,\"event\":\"started\",\"commit\":\"old\"}\ngarbage\n" + goodLog()
+    let r = try checkLog(Data(text.utf8))
+    #expect(r.code == 0 && r.text.contains("abc123") && !r.text.contains("old"), "\(r.text)")
+}
+
+@MainActor @Test func checkLogUsesTheSpeedToScaleItsLimits() throws {
+    let fast = """
+    {"t":0,"event":"started","commit":"c","speed":"60.0","seed":"1"}
+    {"t":0,"event":"began","activity":"sitting"}
+    {"t":11.9,"event":"changed","from":"sitting","to":"laptop","reason":"timeUp","idle":1}
+
+    """
+    #expect(try checkLog(Data(fast.utf8), ["--speed", "60"]).code == 0)
+    #expect(try checkLog(Data(fast.utf8)).code == 1)                                   // at speed 1 that is far too short
+    #expect(try checkLog(Data(fast.replacingOccurrences(of: "11.9", with: "12.1").utf8), ["--speed", "60"]).code == 1)
+}
+
+@MainActor @Test func checkLogOnAFileItCannotReadExitsTwoWithAReadableMessage() throws {
+    let missing = try checkLog(nil)
+    #expect(missing.code == 2 && missing.text.contains("No such file"), "\(missing.text)")
+    #expect(!missing.text.contains("NSCocoa") && !missing.text.contains("Error Domain"))
+    let folder = try scratchFolder()
+    defer { try? FileManager.default.removeItem(at: folder) }
+    guard case .exit(let code, let message) = Launcher.prepare(["Frog", "--check-log", folder.path]) else { Issue.record("not an exit"); return }
+    #expect(code == 2 && (message ?? "").contains("folder"), "\(message ?? "")")
+}
+
+@MainActor @Test func checkLogNeverTouchesTheFile() throws {
+    let folder = try scratchFolder()
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let path = folder.appendingPathComponent("a.log").path
+    let bytes = Data(goodLog().utf8)
+    try bytes.write(to: URL(fileURLWithPath: path))
+    _ = Launcher.prepare(["Frog", "--check-log", path])
+    #expect(try Data(contentsOf: URL(fileURLWithPath: path)) == bytes)
+    #expect(try FileManager.default.contentsOfDirectory(atPath: folder.path) == ["a.log"])
 }
