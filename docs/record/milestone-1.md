@@ -157,3 +157,7 @@ One oddity, allowed by the design: opening Frog a second time brought it to the 
 **Builder returned from milestone fix round 1**, after the pause was requested. Commit `157662b`, tests only. One new test checks the frog's real window after launching, hiding and reopening. Another clicks the real menu bar button and checks that the menu opens. Builder's claim: each of four deliberate breaks made a test fail, and 22 of 22 tests pass, 20 runs in a row. Full output of a clean build and test run: [clean-build-and-tests.txt](../evidence/milestone-1/clean-build-and-tests.txt). Its concern: a frog, an icon and an open menu flash on the screen while the tests run.
 
 **Not yet re-checked by another agent.** That is the first thing to do when the owner returns.
+
+**Resumed at 18:06**, in the same conversation, when the owner said "resume the frog build". Everything in `progress.md` matched the commits: the finished tasks have their commits and reviews, 22 of 22 tests pass, the app commit still stands, the installed Frog passes `check-app.sh`, and no pull request was open. Next task: check the fix for MR-I1, because no one but its builder has looked at it.
+
+**Agent started: milestone re-reviewer** (Sonnet). Assignment: judge MR-I1 by repeating the breaks on its own copy, judge the record corrections for MR-M2 and MR-M4, and look for anything the fix broke.
