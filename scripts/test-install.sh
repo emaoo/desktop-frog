@@ -1,0 +1,546 @@
+#!/bin/bash
+# Usage: scripts/test-install.sh
+# Tests scripts/install.sh on small signed test apps in a temporary folder. One PASS or FAIL
+# line per case; exit 1 if any case fails. It leaves nothing behind and no process running.
+#
+# SAFETY. /Applications/Frog.app is the owner's. This script never runs install.sh without
+# FROG_TEST_DEST set to a Frog.app inside its own temporary folder (guard_dest, below, aborts
+# otherwise), and at the end checks that /Applications/Frog.app is unchanged.
+# Tests that need things to go wrong put "shims" for mv, rm, ditto and codesign first in PATH:
+# each can fail on purpose, or send a real signal to install.sh just before or after it runs.
+# A signal sent to a script that is waiting for a command is handled right after that command
+# returns, so the moment is exact, not a matter of sleeping.
+set -u
+cd "$(dirname "$0")/.."
+ROOT="$(pwd -P)"
+. scripts/frog-dest.sh
+OWNER=/Applications/Frog.app
+INSTALL_SH="${INSTALL_SH:-$ROOT/scripts/install.sh}"
+
+die() { echo "ABORT: $*" >&2; exit 2; }
+
+# --- the owner's app: noted now, compared at the end -----------------------------------------
+owner_state() {
+    local ino commit procs
+    ino="$(ls -di "$OWNER" 2>/dev/null | awk '{print $1}')"
+    commit="$(/usr/libexec/PlistBuddy -c "Print :FrogBuildCommit" "$OWNER/Contents/Info.plist" 2>/dev/null)"
+    procs="$(ps -axo pid=,comm= | awk -v p="$OWNER/Contents/MacOS/Frog" '{ pid=$1; $1=""; sub(/^ /,""); if ($0==p) print pid }' | tr '\n' ' ')"
+    echo "inode=$ino commit=$commit processes=[$procs]"
+}
+BEFORE="$(owner_state)"
+
+# --- a temporary folder of our own ------------------------------------------------------------
+T="$(mktemp -d "${TMPDIR:-/tmp}/frog-install-test.XXXXXX")" || die "no temporary folder"
+T="$(cd "$T" && pwd -P)"
+case "$T" in
+    /private/tmp/frog-install-test.*|/private/var/folders/*/*/T/frog-install-test.*) ;;
+    *) rm -rf "$T"; die "the temporary folder $T is not where expected" ;;
+esac
+
+stop_ours() { # kill only processes whose program lies inside $T
+    local pid comm
+    ps -axo pid=,comm= | while read -r pid comm; do
+        case "$comm" in "$T"/*) kill -KILL "$pid" 2>/dev/null ;; esac
+    done
+    return 0
+}
+cleanup() {
+    stop_ours
+    case "$T" in
+        /private/tmp/frog-install-test.*|/private/var/folders/*/*/T/frog-install-test.*) rm -rf "$T" ;;
+    esac
+}
+trap cleanup EXIT
+trap 'exit 130' INT TERM HUP
+
+# --- test apps: a harmless program that just sleeps, in place of the frog ---------------------
+mkdir -p "$T/src" "$T/shims"
+printf '#include <unistd.h>\nint main(void){ for(;;) sleep(60); }\n' > "$T/sleeper.c"
+cc -o "$T/sleeper" "$T/sleeper.c" || die "cannot compile the stand-in program"
+
+make_app() { # path commit [bundle id]
+    local app="$1" commit="$2" id="${3:-}"
+    mkdir -p "$app/Contents/MacOS"
+    cp "$T/sleeper" "$app/Contents/MacOS/Frog"
+    cp App/Info.plist "$app/Contents/Info.plist"
+    /usr/libexec/PlistBuddy -c "Add :FrogBuildCommit string $commit" "$app/Contents/Info.plist"
+    [ -z "$id" ] || /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $id" "$app/Contents/Info.plist"
+    # A password prompt would wait for the owner for ever: give up instead (and never type one).
+    codesign --force --timestamp=none --sign "Apple Development" "$app" >/dev/null 2>&1 &
+    local pid=$! n=0
+    while kill -0 "$pid" 2>/dev/null; do
+        sleep 0.2; n=$((n + 1))
+        if [ "$n" -gt 150 ]; then kill -KILL "$pid" 2>/dev/null; echo "BLOCKED: signing a test app did not finish (a password prompt?)" >&2; exit 3; fi
+    done
+    wait "$pid" || { echo "BLOCKED: could not sign a test app with \"Apple Development\"" >&2; exit 3; }
+}
+make_app "$T/src/old.app" OLD
+make_app "$T/src/new.app" NEW
+
+# --- the shims --------------------------------------------------------------------------------
+cat > "$T/shims/shim" <<'SHIM'
+#!/bin/bash
+# Rules, one per line in $SHIM_RULES:  tool|glob on "$*"|nth call that matches (or all)|action
+# action: fail | before:SIGNAL | after:SIGNAL (sent to the install.sh whose pid is in $SHIM_PIDFILE)
+tool="${0##*/}"
+case "$tool" in
+    mv) real=/bin/mv ;; rm) real=/bin/rm ;; ditto) real=/usr/bin/ditto ;; codesign) real=/usr/bin/codesign ;;
+    *) exit 99 ;;
+esac
+after=""
+if [ -f "${SHIM_RULES:-/nonexistent}" ]; then
+    i=0
+    while IFS='|' read -r rtool glob nth act; do
+        i=$((i + 1))
+        [ "$rtool" = "$tool" ] || continue
+        case "$*" in $glob) ;; *) continue ;; esac
+        n=$(( $(cat "$SHIM_DIR/$i" 2>/dev/null || echo 0) + 1 )); echo "$n" > "$SHIM_DIR/$i"
+        [ "$nth" = all ] || [ "$nth" = "$n" ] || continue
+        case "$act" in
+            fail) echo "shim: $tool fails on purpose" >&2; exit 1 ;;
+            before:*) kill -"${act#before:}" "$(cat "$SHIM_PIDFILE")" ;;
+            after:*) after="$after ${act#after:}" ;;
+        esac
+    done < "$SHIM_RULES"
+fi
+"$real" "$@"; rc=$?
+for s in $after; do kill -"$s" "$(cat "$SHIM_PIDFILE")"; done
+exit $rc
+SHIM
+chmod +x "$T/shims/shim"
+for tool in mv rm ditto codesign; do ln -s shim "$T/shims/$tool"; done
+
+# --- running install.sh, only ever on a test folder -------------------------------------------
+# The test script's own guard: refuse unless the variable is a Frog.app inside our folder.
+guard_dest() {
+    local rest mid
+    [ -n "$1" ] && [ "$1" != "$OWNER" ] || return 1
+    case "$1" in "$T"/c[0-9]*/apps/Frog.app) ;; *) return 1 ;; esac
+    rest="${1#"$T"/}"; mid="${rest%/apps/Frog.app}"
+    case "$mid" in */*|*..*|"") return 1 ;; esac      # one case folder, no tricks with / or ..
+    return 0
+}
+OUT=""; RC=0
+run_install() { # case-dir source-app   (rules, if any, are in <case-dir>/rules)
+    local dir="$1" src="$2" dest="$1/apps/Frog.app"
+    guard_dest "$dest" || die "refusing to run install.sh with FROG_TEST_DEST=$dest"
+    mkdir -p "$dir/shimstate"
+    rm -f "$dir/shimstate"/*
+    # SIGINT is ignored by a script started in the background, and cannot be trapped then: start it with it reset.
+    { FROG_TEST_DEST="$dest" PATH="$T/shims:$PATH" SHIM_RULES="$dir/rules" SHIM_DIR="$dir/shimstate" SHIM_PIDFILE="$dir/pid" \
+        python3 -I -c 'import os, signal, sys
+signal.signal(signal.SIGINT, signal.SIG_DFL)
+open(sys.argv[1], "w").write(str(os.getpid()))
+os.execv(sys.argv[2], sys.argv[2:])' "$dir/pid" "$INSTALL_SH" "$src" > "$dir/out" 2>&1; } 2>/dev/null
+    RC=$?
+    OUT="$(cat "$dir/out")"
+}
+# Same, for a FROG_TEST_DEST that must be refused. Only harmless values (never a real app's place).
+run_install_bad() { # value
+    case "$1" in
+        ""|/Applications*|/System*|/Library*|/Users*) die "run_install_bad was given a risky value: $1" ;;
+    esac
+    FROG_TEST_DEST="$1" PATH="$T/shims:$PATH" python3 -I -c 'import os, signal, sys
+signal.signal(signal.SIGINT, signal.SIG_DFL)
+os.execv(sys.argv[1], sys.argv[1:])' "$INSTALL_SH" "$T/src/new.app" > "$T/bad.out" 2>&1
+    RC=$?
+    OUT="$(cat "$T/bad.out")"
+}
+
+# --- cases -------------------------------------------------------------------------------------
+CASES=0; FAILED=0; WHY=""; CASE=""; DIR=""
+begin() { # name
+    CASE="$1"; WHY=""; CASES=$((CASES + 1)); DIR="$T/c$CASES"
+    mkdir -p "$DIR/apps"; : > "$DIR/rules"
+}
+finish_case() {
+    if [ -z "$WHY" ]; then
+        echo "PASS: $CASE"
+        # VERBOSE=1 shows what install.sh said, to read the messages themselves
+        [ -z "${VERBOSE:-}" ] || printf '%s\n' "$OUT" | grep -v '^PASS: \|^$' | sed 's/^/      | /'
+    else
+        FAILED=$((FAILED + 1)); echo "FAIL: $CASE"
+        printf '%b' "$WHY" | sed 's/^/    /'
+        [ -z "${OUT:-}" ] || printf '    install.sh printed (exit %s):\n%s\n' "$RC" "$(printf '%s\n' "$OUT" | sed 's/^/      | /')"
+    fi
+    OUT=""
+}
+bad() { WHY="$WHY$1\n"; }
+rule() { echo "$1" >> "$DIR/rules"; }
+dest() { echo "$DIR/apps/Frog.app"; }
+commit_of() { [ -f "$1/Contents/Info.plist" ] && /usr/libexec/PlistBuddy -c "Print :FrogBuildCommit" "$1/Contents/Info.plist" 2>/dev/null; return 0; }
+expect_commit() { # app, want, what
+    local have; have="$(commit_of "$1")"
+    [ "$have" = "$2" ] || bad "$3: expected commit '$2' at ${1#$T/}, found '${have:-nothing}'"
+}
+expect_rc() { [ "$RC" = "$1" ] || bad "expected exit code $1, got $RC"; }
+expect_rc_not0() { [ "$RC" != 0 ] || bad "expected a failure, got exit code 0"; }
+expect_says() { case "$OUT" in *"$1"*) ;; *) bad "expected the output to say: $1" ;; esac; }
+expect_not_says() { case "$OUT" in *"$1"*) bad "the output must not say: $1" ;; esac; }
+junk() { ls -A "$DIR/apps" | grep -v '^Frog.app$' | tr '\n' ' '; }
+expect_no_junk() { local j; j="$(junk)"; [ -z "$j" ] || bad "left behind: $j"; }
+expect_empty_folder() { local j; j="$(ls -A "$DIR/apps" | tr '\n' ' ')"; [ -z "$j" ] || bad "expected nothing left behind, found: $j"; }
+expect_checks_pass() { scripts/check-app.sh "$1" >/dev/null 2>&1 || bad "${1#$T/} does not pass check-app.sh"; }
+LASTPID=""
+start_prog() { # app   (the program is run from that very path)
+    local exe="$1/Contents/MacOS/Frog" n=0
+    ( exec "$exe" ) >/dev/null 2>&1 &
+    LASTPID=$!
+    disown "$LASTPID" 2>/dev/null
+    while [ "$(ps -p "$LASTPID" -o comm= 2>/dev/null)" != "$exe" ]; do
+        sleep 0.1; n=$((n + 1)); [ "$n" -lt 50 ] || { bad "could not start the test program"; return; }
+    done
+}
+alive() { local s; s="$(ps -p "$1" -o stat= 2>/dev/null)"; [ -n "$s" ] && [ "${s#Z}" = "$s" ]; }
+expect_dead() { ! alive "$1" || bad "process $1 is still running"; }
+expect_alive() { alive "$1" || bad "$2 (process $1) was stopped; it is not running from DEST"; }
+install_old() { ditto "$T/src/old.app" "$(dest)"; }
+
+echo "Testing scripts/install.sh in $T (never touching $OWNER)"
+
+begin "the test folder guard accepts only a Frog.app inside this script's own folder"
+( guard_dest "$T/c1/apps/Frog.app" ) || bad "a good place was refused"
+for v in "" "$OWNER" "$T/c1/apps/Other.app" "$T/x/Frog.app" "/private/tmp/c1/apps/Frog.app" "$T/c1/apps/../../../Frog.app" \
+         "$T/c/../../apps/Frog.app" "$T/c1/x/apps/Frog.app" "$T/c1/../c2/apps/Frog.app" "$T/c1/apps/Frog.app/" "Frog.app"; do
+    ( guard_dest "$v" ) && bad "guard_dest accepted: '$v'"
+done
+finish_case
+
+begin "the destination check alone allows only a Frog.app inside a temporary folder"
+mkdir -p "$DIR/apps/sub" "$DIR/link-parent"
+ln -s /private/var/empty "$DIR/link-parent/linked"
+ln -s "$DIR/apps" "$DIR/apps-link"
+ln -s /nonexistent-target "$DIR/apps/sub/Frog.app"
+got="$(frog_test_dest "$DIR/apps/Frog.app")"; [ "$got" = "$DIR/apps/Frog.app" ] || bad "a good place gave '$got'"
+got="$(frog_test_dest "$DIR/apps/sub/../Frog.app")"; [ "$got" = "$DIR/apps/Frog.app" ] || bad "a place spelled with .. gave '$got'"
+got="$(frog_test_dest "$DIR/apps-link/Frog.app")"; [ "$got" = "$DIR/apps/Frog.app" ] || bad "a place through a symlink to a good place gave '$got'"
+for v in "" "Frog.app" "apps/Frog.app" "$OWNER" "/Applications/Frog.app/" "/Applications/../Applications/Frog.app" \
+         "/Applications/sub/Frog.app" "/Users/Frog.app" "/Frog.app" "/private/tmp/Frog.app" "/tmp/Frog.app" \
+         "$(dirname "$T")/Frog.app" "$DIR/apps/Other.app" "$DIR/apps/Frog.app/" "$DIR/apps/sub/Frog.apps" "$DIR/apps/sub/Frog.app" \
+         "$DIR/link-parent/linked/Frog.app" "$DIR/apps/nonexistent/Frog.app" "/private/var/empty/Frog.app" \
+         "$DIR/apps/sub/../../../../Frog.app" "/private/var/folders/Frog.app" "/private/var/folders/aa/bb/Frog.app"; do
+    got="$(frog_test_dest "$v" 2>/dev/null)" && bad "frog_test_dest accepted '$v' as '$got'"
+done
+finish_case
+
+begin "the test variable pointing somewhere not allowed is refused and nothing happens"
+mkdir -p "$DIR/linked-parent" "$DIR/sub"; ln -s /private/var/empty "$DIR/linked-parent/via"
+for v in "$DIR/apps/Other.app" "/private/var/empty/Frog.app" "$DIR/linked-parent/via/Frog.app" "$DIR/sub/../../../../../../../../../private/var/empty/Frog.app" "$(dirname "$T")/Frog.app"; do
+    run_install_bad "$v"
+    expect_rc 1
+    expect_says "FROG_TEST_DEST"
+    expect_says "nothing was changed"
+done
+expect_empty_folder
+[ ! -e "$(dirname "$T")/Frog.app" ] || bad "an app appeared in the temporary folder itself"
+finish_case
+
+begin "first install"
+run_install "$DIR" "$T/src/new.app"
+expect_rc 0
+expect_commit "$(dest)" NEW "the new app"
+expect_checks_pass "$(dest)"
+expect_no_junk
+expect_not_says "restored"
+finish_case
+
+begin "replacing an older app"
+install_old
+run_install "$DIR" "$T/src/new.app"
+expect_rc 0
+expect_commit "$(dest)" NEW "the new app"
+expect_checks_pass "$(dest)"
+expect_no_junk
+expect_not_says "Stopping"
+finish_case
+
+begin "replacing an older app while it runs"
+install_old; start_prog "$(dest)"; P=$LASTPID
+run_install "$DIR" "$T/src/new.app"
+expect_rc 0
+expect_says "Stopping running Frog"
+expect_dead "$P"
+expect_commit "$(dest)" NEW "the new app"
+expect_no_junk
+finish_case
+
+begin "running but deleted from disk"
+install_old; start_prog "$(dest)"; P=$LASTPID
+sleep 0.7                           # let it settle: macOS kills a program whose file goes before it has loaded
+rm -rf "$(dest)"
+sleep 1.0
+alive "$P" || bad "setup: the program stopped when its app was deleted"
+run_install "$DIR" "$T/src/new.app"
+expect_rc 0
+expect_says "Stopping running Frog"
+expect_dead "$P"
+expect_commit "$(dest)" NEW "the new app"
+expect_no_junk
+finish_case
+
+begin "a stranger's program is left alone"
+install_old; start_prog "$(dest)"; P=$LASTPID
+mkdir -p "$DIR/other1" "$DIR/other2" "$DIR/other3"
+make_app "$DIR/other1/Frog.app" OLD                        # this project's identifier, readable, but not running from DEST
+make_app "$DIR/other2/Frog.app" OLD "com.example.stranger" # another program's identifier
+make_app "$DIR/other3/Frog.app" OLD                        # this project's identifier, but deleted while running
+start_prog "$DIR/other1/Frog.app"; S1=$LASTPID
+start_prog "$DIR/other2/Frog.app"; S2=$LASTPID
+start_prog "$DIR/other3/Frog.app"; S3=$LASTPID
+sleep 0.7
+rm -rf "$DIR/other3/Frog.app"
+sleep 1.0
+alive "$S3" || bad "setup: the program stopped when its app was deleted"
+run_install "$DIR" "$T/src/new.app"
+expect_rc 0
+expect_dead "$P"
+expect_alive "$S1" "the program with this project's identifier at another path"
+expect_alive "$S2" "the program with another identifier"
+expect_alive "$S3" "the program with this project's identifier whose app was deleted"
+expect_commit "$(dest)" NEW "the new app"
+kill -KILL "$S1" "$S2" "$S3" 2>/dev/null
+finish_case
+
+begin "the new app fails its check once installed: the old app comes back"
+install_old
+rule "codesign|--verify --strict */apps/Frog.app|1|fail"
+run_install "$DIR" "$T/src/new.app"
+expect_rc_not0
+expect_says "the installed app did not pass check-app.sh; the old app was restored"
+expect_commit "$(dest)" OLD "the old app"
+expect_checks_pass "$(dest)"
+expect_no_junk
+finish_case
+
+begin "the swap fails: the old app comes back"
+install_old
+rule "mv|*/.Frog-new-*.app */apps/Frog.app|1|fail"
+run_install "$DIR" "$T/src/new.app"
+expect_rc_not0
+expect_says "could not put the new app in place; the old app was restored"
+expect_commit "$(dest)" OLD "the old app"
+expect_no_junk
+finish_case
+
+begin "moving the old app aside fails: nothing changed"
+install_old
+rule "mv|*/apps/Frog.app */.Frog-previous-*.app|1|fail"
+run_install "$DIR" "$T/src/new.app"
+expect_rc_not0
+expect_says "could not move the old app aside; nothing was changed"
+expect_not_says "restored"
+expect_commit "$(dest)" OLD "the old app"
+expect_no_junk
+finish_case
+
+begin "putting the old app back fails: it says where the old app is, and never says restored"
+install_old
+rule "codesign|--verify --strict */apps/Frog.app|1|fail"
+rule "mv|*/.Frog-previous-*.app */apps/Frog.app|all|fail"
+run_install "$DIR" "$T/src/new.app"
+expect_rc_not0
+expect_says "NOT be put back"
+expect_says ".Frog-previous-"
+expect_not_says "was restored"
+prev="$(ls -d "$DIR"/apps/.Frog-previous-*.app 2>/dev/null | head -1)"
+[ -n "$prev" ] && expect_commit "$prev" OLD "the kept old app" || bad "no .Frog-previous-N.app was kept"
+case "$OUT" in *"$prev"*) ;; *) bad "the output does not give the path of the kept old app";; esac
+finish_case
+
+begin "the swap fails and putting back fails: it says where the old app is"
+install_old
+rule "mv|*/.Frog-new-*.app */apps/Frog.app|1|fail"
+rule "mv|*/.Frog-previous-*.app */apps/Frog.app|all|fail"
+run_install "$DIR" "$T/src/new.app"
+expect_rc_not0
+expect_says "NOT be put back"
+expect_not_says "was restored"
+prev="$(ls -d "$DIR"/apps/.Frog-previous-*.app 2>/dev/null | head -1)"
+[ -n "$prev" ] && expect_commit "$prev" OLD "the kept old app" || bad "no .Frog-previous-N.app was kept"
+finish_case
+
+begin "clearing the failed new app fails while putting back: one failing step does not stop the rest (set -e in the trap)"
+install_old
+rule "codesign|--verify --strict */apps/Frog.app|1|fail"
+rule "rm|-rf -- */apps/Frog.app|all|fail"
+run_install "$DIR" "$T/src/new.app"
+expect_rc_not0
+expect_says "NOT be put back"
+expect_says "FAIL: the installed app did not pass check-app.sh"
+expect_not_says "was restored"
+prev="$(ls -d "$DIR"/apps/.Frog-previous-*.app 2>/dev/null | head -1)"
+[ -n "$prev" ] && expect_commit "$prev" OLD "the kept old app" || bad "no .Frog-previous-N.app was kept"
+finish_case
+
+begin "a first install whose new app fails its check leaves nothing behind and restores nothing"
+rule "codesign|--verify --strict */apps/Frog.app|1|fail"
+run_install "$DIR" "$T/src/new.app"
+expect_rc_not0
+expect_not_says "old app was restored"
+expect_not_says "was restored"
+expect_empty_folder
+finish_case
+
+begin "a first install whose swap fails leaves nothing behind and restores nothing"
+rule "mv|*/.Frog-new-*.app */apps/Frog.app|1|fail"
+run_install "$DIR" "$T/src/new.app"
+expect_rc_not0
+expect_not_says "was restored"
+expect_empty_folder
+finish_case
+
+begin "a first install whose copy fails leaves nothing behind"
+rule "ditto|*|1|fail"
+run_install "$DIR" "$T/src/new.app"
+expect_rc_not0
+expect_says "nothing was changed"
+expect_empty_folder
+finish_case
+
+for sig in INT TERM HUP; do
+    case "$sig" in INT) code=130 ;; TERM) code=143 ;; HUP) code=129 ;; esac
+
+    begin "interrupted by $sig before the first move: nothing changed, nothing left"
+    install_old
+    rule "ditto|*|1|after:$sig"
+    run_install "$DIR" "$T/src/new.app"
+    expect_rc "$code"
+    expect_says "interrupted ($sig); nothing was changed"
+    expect_commit "$(dest)" OLD "the old app"
+    expect_no_junk
+    finish_case
+
+    begin "interrupted by $sig between the two moves: the old app is put back"
+    install_old
+    rule "mv|*/apps/Frog.app */.Frog-previous-*.app|1|after:$sig"
+    run_install "$DIR" "$T/src/new.app"
+    expect_rc "$code"
+    expect_says "interrupted ($sig); the old app was restored"
+    expect_commit "$(dest)" OLD "the old app"
+    expect_checks_pass "$(dest)"
+    expect_no_junk
+    finish_case
+
+    begin "interrupted by $sig after the second move, before the check: the old app is put back"
+    install_old
+    rule "mv|*/.Frog-new-*.app */apps/Frog.app|1|after:$sig"
+    run_install "$DIR" "$T/src/new.app"
+    expect_rc "$code"
+    expect_says "interrupted ($sig); the old app was restored"
+    expect_commit "$(dest)" OLD "the old app"
+    expect_no_junk
+    finish_case
+
+    begin "interrupted by $sig during the check of the installed app: the old app is put back"
+    install_old
+    rule "codesign|--verify --strict */apps/Frog.app|1|before:$sig"
+    run_install "$DIR" "$T/src/new.app"
+    expect_rc "$code"
+    expect_says "interrupted ($sig); the old app was restored"
+    expect_commit "$(dest)" OLD "the old app"
+    expect_no_junk
+    finish_case
+
+    begin "$sig arrives while the old app is being put back: it is still put back"
+    install_old
+    rule "codesign|--verify --strict */apps/Frog.app|1|fail"
+    rule "mv|*/.Frog-previous-*.app */apps/Frog.app|1|before:$sig"
+    run_install "$DIR" "$T/src/new.app"
+    expect_rc_not0
+    expect_says "the old app was restored"
+    expect_commit "$(dest)" OLD "the old app"
+    expect_no_junk
+    finish_case
+
+    begin "$sig during a first install's check: the new app is removed and nothing is left"
+    rule "codesign|--verify --strict */apps/Frog.app|1|before:$sig"
+    run_install "$DIR" "$T/src/new.app"
+    expect_rc "$code"
+    expect_not_says "was restored"
+    expect_says "interrupted ($sig); the new app was removed"
+    expect_empty_folder
+    finish_case
+
+    begin "$sig right after a first install's move into place: the new app is removed and nothing is left"
+    rule "mv|*/.Frog-new-*.app */apps/Frog.app|1|after:$sig"
+    run_install "$DIR" "$T/src/new.app"
+    expect_rc "$code"
+    expect_not_says "was restored"
+    expect_says "interrupted ($sig); the new app was removed"
+    expect_empty_folder
+    finish_case
+
+    begin "interrupted by $sig after a running Frog was stopped, at the first move: the old app is put back"
+    install_old; start_prog "$(dest)"; P=$LASTPID
+    rule "mv|*|1|before:$sig"
+    run_install "$DIR" "$T/src/new.app"
+    expect_rc "$code"
+    expect_says "interrupted ($sig); the old app was restored"
+    expect_dead "$P"
+    expect_commit "$(dest)" OLD "the old app"
+    expect_no_junk
+    finish_case
+done
+
+begin "a leftover from a killed run (kill -9 between the moves): the next run says what it found and keeps it"
+install_old
+rule "mv|*/apps/Frog.app */.Frog-previous-*.app|1|after:KILL"
+run_install "$DIR" "$T/src/new.app"
+expect_rc 137
+prev="$(ls -d "$DIR"/apps/.Frog-previous-*.app 2>/dev/null | head -1)"
+[ -e "$(dest)" ] && bad "setup: Frog.app should be missing after the kill"
+[ -n "$prev" ] && expect_commit "$prev" OLD "the only copy" || bad "setup: no .Frog-previous-N.app after the kill"
+: > "$DIR/rules"
+run_install "$DIR" "$T/src/new.app"
+expect_rc 0
+expect_says "Found $prev"
+expect_says "only copy"
+expect_commit "$(dest)" NEW "the new app"
+expect_checks_pass "$(dest)"
+[ -n "$prev" ] && expect_commit "$prev" OLD "the left-over copy, still there" || true
+finish_case
+
+begin "a leftover from a killed run: when the next install fails, the only copy is still there and is named"
+install_old
+rule "mv|*/apps/Frog.app */.Frog-previous-*.app|1|after:KILL"
+run_install "$DIR" "$T/src/new.app"
+prev="$(ls -d "$DIR"/apps/.Frog-previous-*.app 2>/dev/null | head -1)"
+rule "codesign|--verify --strict */apps/Frog.app|1|fail"
+run_install "$DIR" "$T/src/new.app"
+expect_rc_not0
+expect_says "Found $prev"
+expect_not_says "was restored"
+[ -n "$prev" ] && expect_commit "$prev" OLD "the only copy" || bad "the leftover is gone"
+[ -e "$(dest)" ] && bad "a failed install must leave no Frog at DEST here"
+case "$OUT" in *"still where it was"*) ;; *) bad "the failure does not say the older copy is still where it was" ;; esac
+finish_case
+
+begin "a leftover from a kill after the second move: Frog is there, the older copy is left alone"
+install_old
+rule "mv|*/.Frog-new-*.app */apps/Frog.app|1|after:KILL"
+run_install "$DIR" "$T/src/new.app"
+expect_rc 137
+prev="$(ls -d "$DIR"/apps/.Frog-previous-*.app 2>/dev/null | head -1)"
+: > "$DIR/rules"
+run_install "$DIR" "$T/src/new.app"
+expect_says "Found $prev"
+expect_says "older copy"
+expect_rc 0
+[ -n "$prev" ] && expect_commit "$prev" OLD "the left-over copy" || bad "the leftover is gone"
+finish_case
+
+# --- the owner's app must be exactly as it was ---------------------------------------------------
+begin "nothing was left running by the tests"
+stop_ours
+sleep 0.3
+left="$(ps -axo pid=,comm= | awk -v t="$T/" 'index($0, t) {print $1}' | tr '\n' ' ')"
+[ -z "$left" ] || bad "processes still running from the test folder: $left"
+finish_case
+
+begin "the owner's /Applications/Frog.app is exactly as it was"
+AFTER="$(owner_state)"
+[ "$AFTER" = "$BEFORE" ] || bad "before: $BEFORE\n    after:  $AFTER"
+finish_case
+
+echo "$((CASES - FAILED)) of $CASES cases passed"
+[ "$FAILED" = 0 ]
