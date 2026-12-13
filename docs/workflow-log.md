@@ -108,7 +108,8 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | | 09:14 | woken for fix round 1 | | Twenty findings | Done, says all twenty are fixed | 90 | 488,000 | 70 |
 | 28 | 08:40 | Reviewer, Task 8 | Opus | Check against plan, then quality | **Needs fixes:** 5 Important, 15 Minor | 36 | 210,000 | 30 |
 | 29 | 10:25 | Re-reviewer, Task 8 | Sonnet | Only the twenty fixes, repeating every break | All fixed, 5 new Minor | 42 | 174,000 | 22 |
-| 30 | 10:50 | Builder, installer and startup gaps | Sonnet | Four gaps from M1, and five leftovers from Task 8 | *Working* | | | |
+| 30 | 10:48 | Builder, installer and startup gaps | Sonnet | Four gaps from M1, and five leftovers from Task 8 | Done, with concerns | 61 | 234,000 | 23 |
+| 31 | 11:13 | Reviewer, installer and startup gaps | Opus | Check against the assignment, then quality | *Working* | | | |
 
 ## Each subagent, explained
 
@@ -372,8 +373,17 @@ The tables above are a summary. This section says what each agent was asked, wha
 
 - **Asked to:** make installing safe. If anything goes wrong or is interrupted, your old Frog must come back, or the script must say exactly where it is. Also make the menu say so when macOS refuses a startup change. First it fixes five small leftovers from Task 8.
 - **Its strictest limit:** it may never touch your own Frog in Applications. It tests with small made-up apps in a temporary folder.
-- *Working.*
+- **Did:** the installer now puts your old Frog back after any failure it can notice, also when it is interrupted. The menu now says when macOS refuses a startup change.
+- **Tests first, and it shows:** it wrote 43 installer tests and ran them against the old installer, where only 14 passed. With the new one all 46 pass, three times in a row. So you can see exactly what was unsafe before.
+- **A slip it reported itself:** while testing a deliberate break, one small test app landed just outside its own folder, still in the Mac's temporary folder. It did no harm and was removed.
 - [Read the full transcript](../.superpowers/transcripts/30-installer-builder.md)
+
+#### 31. Installer and startup reviewer
+
+- **Asked to:** check the installer as the one script that could delete something of yours. It must look at the moments the tests don't name, and compare what the script says with what really happened.
+- **Why the most capable model:** a mistake here could lose your app, and the real path can't be tried without touching it.
+- *Working.*
+- [Read the full transcript](../.superpowers/transcripts/31-installer-reviewer.md)
 
 ## Tools
 

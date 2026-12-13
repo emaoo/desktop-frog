@@ -154,4 +154,14 @@ Both lessons are now in the rules every later reviewer gets.
 
 29. *A silence the log can't explain is shown, not judged.* A stall of hours that the app reports, or a silence at the very end, can be honest or a fault. The log report will print the longest late check and how quiet the end was. For the owner's session, anything over about a minute is looked into before R9 is called passed. Why: calling it a violation would fail honest logs; saying nothing would hide it. If wrong: one extra question after the session.
 
-**Agent started: installer and startup builder** (Sonnet), at 10:50. Assignment: T1-M3, T1-M8, MR-M3 and T3-M4, and first the five notes above in a commit of their own. Why a new agent: the work has little to do with Task 8, whose builder had already done three long stretches. It may never run the installer in a way that could reach the owner's own Frog. Before it started, the owner's Frog was noted: build `1dd277c`, not running.
+**Agent started: installer and startup builder** (Sonnet), at 10:48. Assignment: T1-M3, T1-M8, MR-M3 and T3-M4, and first the five notes above in a commit of their own. Why a new agent: the work has little to do with Task 8, whose builder had already done three long stretches. It may never run the installer in a way that could reach the owner's own Frog. Before it started, the owner's Frog was noted: build `1dd277c`, not running.
+
+**Agent returned: installer and startup builder,** at 11:10. Result: done, with concerns. Commits `768ce67` (the five leftovers), `aeb3147` (the installer) and `25d4d7f` (the menu). Claimed, not yet independently reviewed:
+
+- 351 of 351 tests pass from a clean build. The new `scripts/test-install.sh` passes 46 of 46 cases, three times in a row. Against the old installer, 14 of the first 43 passed.
+- 32 deliberate breaks; five were missed at first and are now caught.
+- Its concerns: the installer's real path, to `/Applications`, has deliberately never been run. The failures in the tests are imitated. A folder left by a killed run is reported but never deleted. One deliberate break put a small test app in the Mac's temporary folder, just outside its own; it did no harm and was removed.
+
+**Check (coordinator):** `scripts/test.sh` on `25d4d7f` gave exit code 0 and "Test run with 351 tests passed". The owner's Frog is the same one as before the builder started: same folder, build `1dd277c`, not running.
+
+**Agent started: installer and startup reviewer** (Opus), at 11:13. Assignment: check `6ecdad7..25d4d7f` against the assignment, then its quality, read-only. Why the most capable model: this script could delete something of the owner's.
