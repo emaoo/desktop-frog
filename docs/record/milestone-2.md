@@ -43,3 +43,5 @@ In date order. Every entry is something that happened: an agent started or retur
 | MR-M3, T1-M3, T1-M8, T3-M4, installer and startup gaps | Before M3's install |
 
 **Agent started: Task 4 builder** (Sonnet). Assignment: every pose's artwork, the animation timing, and the pose sheet, plus the three M1 leftovers above. Why this model: the plan gives every position and timing, and it handled tasks of this kind well in M1.
+
+**The owner asked for all agent, skill and tool use to be documented.** The [workflow log](../workflow-log.md) was added, with planning and M1 filled in from the saved session files. A first count was wrong because those files hold some entries twice; it was redone by entry ID and then matched the record. Writing it showed a miss: `superpowers:systematic-debugging` fitted two problems in M1 and was never loaded. A rule was added to `CLAUDE.md` so later sessions keep the log.
