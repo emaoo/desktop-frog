@@ -349,7 +349,9 @@ private func seedWithNapBecomingAwaySleep(typingDuringNap extra: Int) -> (seed: 
         // and the animation carries on: the next change after the conversion is the nap's, not a new one's
         let after = sleepingDraws.map { t($0) - start }.filter { $0 > away.t - start + 1e-9 }
         #expect(!after.isEmpty && isOwnMoment(after[0]))
-        #expect(abs(after[0] - 8.46) < 1e-6 || abs(after[0] - 8.5) < 1e-6 || after[0] < 8.5, "first picture after the conversion at \(after[0])")
+        // 7 s into the nap the z's last vanish at 4.5 + 3.96 = 8.46 and the breath swaps at 5 x 1.7 = 8.5: a restart at the
+        // conversion would instead have drawn first at 7 + 0.54 = 7.54
+        #expect(after.count >= 2 && abs(after[0] - 8.46) < 1e-6 && abs(after[1] - 8.5) < 1e-6, "pictures after the conversion at \(after.prefix(3))")
     }
 }
 
@@ -396,4 +398,224 @@ private func seedWithNapBecomingAwaySleep(typingDuringNap extra: Int) -> (seed: 
             #expect(lines(path).allSatisfy { ($0["t"] as? Double)?.isFinite == true })
         }
     }
+}
+
+// MARK: Fix round 1
+
+@MainActor @Test func theBrainsBlinksAndCroaksReachTheFrogsPicture() throws {
+    // T8-I5: a blink is two pictures 0.18 s apart (shut, open); a croak is pictures at 0, 0.47, 0.68 and 1.26 s
+    var blinks = 0, croaksSeen = 0
+    for seed in 1...6 as ClosedRange<UInt64> {
+        let (path, folder) = try logPath()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let time = FakeTime()
+        let input = FakeInput(time)
+        withLaunchedFrog(time: time, logPath: path, input: input, timings: Timings.standard.spedUp(by: 60), seed: seed) { _, _ in
+            type(time, input, seconds: 0..<150)
+        }
+        let all = lines(path)
+        let sitting = all.filter { $0["event"] as? String == "drew" && $0["pose"] as? String == "sitting" }.map(t)
+        let changesList = changes(path)
+        func sat(_ from: Double, _ to: Double) -> Bool {
+            // sitting the whole time between `from` and `to`
+            var current = "sitting", since = 0.0
+            for c in changesList {
+                if c.t > from { break }
+                current = c.to; since = c.t
+            }
+            _ = since
+            return current == "sitting" && !changesList.contains { $0.t > from && $0.t <= to }
+        }
+        for c in all where c["event"] as? String == "croak" && sat(t(c), t(c) + 1.3) {
+            let at = t(c)
+            let expected = [0, 0.47, 0.68, 1.26].map { at + $0 }
+            let found = expected.filter { e in sitting.contains { abs($0 - e) < 1e-6 } }
+            #expect(found.count == 4, "a croak at \(at) drew pictures at \(sitting.filter { $0 >= at && $0 <= at + 1.3 })")
+            croaksSeen += 1
+        }
+        // blinks: a picture, and another 0.18 s later, while sitting and not croaking
+        let croakTimes = all.filter { $0["event"] as? String == "croak" }.map(t)
+        for s in sitting where sitting.contains(where: { abs($0 - (s + 0.18)) < 1e-6 })
+            && !croakTimes.contains(where: { s >= $0 - 1e-9 && s <= $0 + 1.3 })
+            && !changesList.contains(where: { $0.t >= s - 1e-9 && $0.t <= s + 0.2 }) { blinks += 1 }
+    }
+    #expect(croaksSeen > 0, "no croak was seen sitting: the test saw nothing")
+    #expect(blinks > 0, "no blink was seen: the test saw nothing")
+}
+
+@MainActor @Test func aClickOrAWakeAfterAStallIsPrecededByTheLateLineThatExplainsIt() throws {
+    // T8-M6: the app was stuck for 95 s, and a wake arrived before the next check
+    let (path, folder) = try logPath()
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let time = FakeTime()
+    let input = FakeInput(time)
+    withLaunchedFrog(time: time, logPath: path, input: input) { controller, _ in
+        type(time, input, seconds: 0..<5)
+        time.now = 100
+        input.touch()
+        controller.macWoke()
+        let order = lines(path).map { $0["event"] as? String ?? "?" }.filter { ["late", "changed"].contains($0) }
+        #expect(order == ["late", "changed"], "\(order)")
+        let late = lines(path).first { $0["event"] as? String == "late" }
+        #expect(late.map { number($0, "gap") } == 95 && late.map(t) == 100)
+        // the check that follows measures the whole stall again (the checker goes by the larger gap)
+        time.advance(to: 101)
+        let gaps = lines(path).filter { $0["event"] as? String == "late" }.map { number($0, "gap") }
+        #expect(gaps.count == 2 && gaps[0] == 95 && gaps[1] >= 95, "\(gaps)")
+        let report = LogChecker.check(withStarted(path), timings: .standard)
+        #expect(report.violations.isEmpty, "\(report.violations)")
+    }
+}
+
+@MainActor @Test func aFrogOpenedWithNobodyThereWhoseFirstCheckIsLateStillPasses() throws {
+    // T8-M7
+    let (path, folder) = try logPath()
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let time = FakeTime()
+    time.lateness = { _ in 4 }                                   // the first check comes at 5 s, not 1 s
+    withLaunchedFrog(time: time, logPath: path, input: FakeInput(time, lastInput: nil)) { _, _ in
+        time.advance(to: 6)
+        #expect(changes(path).first?.t == 5 && changes(path).first?.reason == "ownerAway")
+        let report = LogChecker.check(withStarted(path), timings: .standard)
+        #expect(report.violations.isEmpty, "\(report.violations)")
+        #expect(report.lateChecks == 1)
+    }
+}
+
+@MainActor @Test func everyLineFromOneClickOrWakeHasTheSameTimeEvenWhenTheClockMovesWhileItWorks() throws {
+    // T8-M14: each read of this clock is 0.001 s later than the one before
+    let (path, folder) = try logPath()
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let time = FakeTime()
+    let input = FakeInput(time)
+    var reads = 0.0
+    let moving: () -> TimeInterval = { reads += 0.001; return time.now + reads }
+    var parts = AppParts.fake(time: time, logPath: path, input: input)
+    parts.clock = moving
+    parts.log = try EventLog(path: path, clock: moving)         // the log reads the same moving clock
+    withLaunchedFrog(time: time, parts: parts) { controller, _ in
+        type(time, input, seconds: 0..<3)
+        let before = lines(path).count
+        controller.clicked()
+        let click = Array(lines(path).dropFirst(before))
+        #expect(click.map { $0["event"] as? String } == ["changed", "window", "drew"], "\(click)")
+        #expect(Set(click.map(t)).count == 1, "the lines of one click have times \(click.map(t))")
+    }
+    // a wake that brings the frog out of an away sleep: its change, its window and its picture
+    let (path2, folder2) = try logPath()
+    defer { try? FileManager.default.removeItem(at: folder2) }
+    let time2 = FakeTime()
+    var reads2 = 0.0
+    let moving2: () -> TimeInterval = { reads2 += 0.001; return time2.now + reads2 }
+    var parts2 = AppParts.fake(time: time2, logPath: path2, input: FakeInput(time2, lastInput: nil))
+    parts2.clock = moving2
+    parts2.log = try EventLog(path: path2, clock: moving2)
+    withLaunchedFrog(time: time2, parts: parts2) { controller, _ in
+        time2.advance(to: 3)                                       // asleep, nobody there
+        let before = lines(path2).count
+        controller.macWoke()
+        let wake = Array(lines(path2).dropFirst(before))
+        #expect(wake.map { $0["event"] as? String } == ["changed", "window", "drew"] || wake.map { $0["event"] as? String } == ["changed", "drew"], "\(wake)")
+        #expect(Set(wake.map(t)).count == 1, "the lines of one wake have times \(wake.map(t))")
+    }
+}
+
+// MARK: Honest lives
+
+private struct Dice {
+    var state: UInt64
+    mutating func next() -> Double {
+        state = state &* 6364136223846793005 &+ 1442695040888963407
+        return Double((state >> 11) & 0xFFFFFFFFFFFFF) / Double(1 << 52)
+    }
+    mutating func between(_ a: Double, _ b: Double) -> Double { a + next() * (b - a) }
+    mutating func chance(_ p: Double) -> Bool { next() < p }
+}
+
+/// One honest life, with irregular checks, stalls, wakes and clicks at any moment, the owner away at the start or not,
+/// and the app quit at a random moment. Returns the log's violations.
+private struct LifeStats { var lives = 0, lateLines = 0, wakes = 0, clicks = 0, away = 0, awayAtStart = 0, naps = 0, croaks = 0, aliveLines = 0, quitInStall = 0 }
+
+@MainActor private func honestLife(speed: Double, seed: UInt64, stats: inout LifeStats) throws -> [String] {
+    let folder = try tempFolder()
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let path = folder.appendingPathComponent("a.log").path
+    var dice = Dice(state: seed &* 7919 &+ 17)
+    let time = FakeTime()
+    let nobodyAtStart = dice.chance(0.3)
+    let input = FakeInput(time, lastInput: nobodyAtStart ? nil : 0)
+    let parts = AppParts.fake(time: time, logPath: path, input: input, timings: Timings.standard.spedUp(by: speed), seed: seed)
+    parts.log.write("started", ["commit": "honest", "speed": EventLog.number(speed), "seed": "\(seed)"])
+    var looseness = dice
+    time.lateness = { _ in looseness.chance(0.5) ? looseness.between(0, 0.12) : 0 }   // an ordinary loose timer
+    var quitInStall = false
+    let end = speed == 1 ? dice.between(1500, 4000) : dice.between(40, 160)
+    let scale = 1 / speed
+    withLaunchedFrog(time: time, parts: parts) { controller, _ in
+        var present = !nobodyAtStart
+        var nextFlip = nobodyAtStart ? dice.between(3, 600) * scale + 1 : dice.between(5, 300) * scale + 1
+        while time.now < end {
+            let step = dice.chance(0.1) ? dice.between(0.05, 0.3) : dice.between(0.3, 2.5)
+            var target = min(end, time.now + step)
+            if dice.chance(speed == 1 ? 0.002 : 0.02) {
+                // The whole app is stuck for a while: nothing runs, the clock goes on, and when it is free
+                // every timer that came due runs, in order. Sometimes it is quit before they all have.
+                target = time.now + dice.between(1.5, 120)
+                if dice.chance(0.15) {
+                    time.now = target
+                    time.advance(to: target, maxActions: Int(dice.between(0, 3)))
+                    quitInStall = true
+                    return
+                }
+            }
+            time.now = max(time.now, target)
+            time.advance(to: target)
+            if target >= nextFlip {
+                present.toggle()
+                nextFlip = target + (present ? dice.between(5, 300) : dice.between(10, 900)) * scale
+            }
+            if present, dice.chance(0.7) { input.touch() }
+            if dice.chance(0.004) { controller.clicked(); if present { input.touch() } else { input.touch() } }
+            if dice.chance(0.003) { controller.macWoke() }
+        }
+    }
+    let lines = try String(contentsOfFile: path, encoding: .utf8).split(separator: "\n").map(String.init)
+    let report = LogChecker.check(lines, timings: Timings.standard.spedUp(by: speed))
+    let parsed = lines.compactMap { try? JSONSerialization.jsonObject(with: Data($0.utf8)) as? [String: Any] }
+    stats.lives += 1
+    stats.quitInStall += quitInStall ? 1 : 0
+    stats.awayAtStart += nobodyAtStart ? 1 : 0
+    for line in parsed {
+        switch line["event"] as? String {
+        case "late": stats.lateLines += 1
+        case "croak": stats.croaks += 1
+        case "alive": stats.aliveLines += 1
+        case "changed":
+            switch line["reason"] as? String {
+            case "macWoke": stats.wakes += 1
+            case "clicked": stats.clicks += 1
+            case "ownerAway": stats.away += 1
+            default: break
+            }
+            if line["to"] as? String == "nap" { stats.naps += 1 }
+        default: break
+        }
+    }
+    if let dump = ProcessInfo.processInfo.environment["FROG_DUMP"], !report.violations.isEmpty {
+        try? FileManager.default.copyItem(atPath: path, toPath: "\(dump)/life-\(speed)-\(seed).log")
+    }
+    return report.violations.map { "seed \(seed) speed \(speed): \($0)" }
+}
+
+@MainActor @Test(arguments: [1.0, 60.0]) func honestLivesWithStallsAndWakesAndClicksNeverGetAViolation(speed: Double) throws {
+    // The suite keeps a few; FROG_LIVES=N runs N of each speed (the review ran 200).
+    let count = Int(ProcessInfo.processInfo.environment["FROG_LIVES"] ?? "") ?? (speed == 1 ? 12 : 24)
+    var all: [String] = []
+    var stats = LifeStats()
+    for seed in 1...UInt64(count) { all += try honestLife(speed: speed, seed: seed, stats: &stats) }
+    #expect(all.isEmpty, "\(all.count) false alarms, first: \(all.prefix(5))")
+    // never vacuous: what the lives are meant to contain, they contain
+    #expect(stats.lateLines > 0 && stats.wakes > 0 && stats.clicks > 0 && stats.away > 0 && stats.naps > 0 && stats.croaks > 0
+            && stats.aliveLines > 0 && stats.awayAtStart > 0 && stats.quitInStall > 0, "\(stats)")
+    if ProcessInfo.processInfo.environment["FROG_LIVES"] != nil { print("honest lives at speed \(speed): \(stats)") }
 }

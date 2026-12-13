@@ -13,13 +13,18 @@ public struct LogReport: Equatable, Sendable {
     public var awaySleeps: Int
     /// How many times the one-second check came late.
     public var lateChecks: Int
+    /// How many croaks the log shows.
+    public var croaks: Int
+    /// The `--speed` the last run says it had, from its `started` line.
+    public var speed: Double?
     /// Seconds from the last `started` to the last line that could be read.
     public var lasted: TimeInterval
 
     public init(commit: String? = nil, violations: [String] = [], napsWithInput: Int = 0, awaySleeps: Int = 0,
-                lateChecks: Int = 0, lasted: TimeInterval = 0) {
+                lateChecks: Int = 0, croaks: Int = 0, speed: Double? = nil, lasted: TimeInterval = 0) {
         self.commit = commit; self.violations = violations; self.napsWithInput = napsWithInput
-        self.awaySleeps = awaySleeps; self.lateChecks = lateChecks; self.lasted = lasted
+        self.awaySleeps = awaySleeps; self.lateChecks = lateChecks; self.croaks = croaks; self.speed = speed
+        self.lasted = lasted
     }
 }
 
@@ -30,7 +35,9 @@ extension LogReport {
                    "Lasted: \(String(format: "%.1f", lasted)) s",
                    "Naps with input: \(napsWithInput)",
                    "Away sleeps: \(awaySleeps)",
-                   "Late checks: \(lateChecks)"]
+                   "Late checks: \(lateChecks)",
+                   "Croaks: \(croaks)",
+                   "Speed: \(speed.map { String($0) } ?? "not given")"]
         if violations.isEmpty {
             out.append("No rule broken")
         } else {
@@ -103,6 +110,21 @@ private struct Checker {
     var beganAt = 0.0
     var firstChangeOpen = false         // nothing after `began` yet but plain lines
     var awayStartSeen = false
+    // `alive` lines: the time of `began` or the last one, nil while unjudged (after a damaged line).
+    var aliveRef: Double?
+    var aliveExtra = 0.0                // extra quiet that `late` lines allow since the last `alive`
+    var lastCheckLine = 0.0             // the last line only a check writes: began, alive or late
+    var lastHand: Double?               // the last click, drag, drop or Mac wake
+    var jumpOrDragEndedAt: Double?      // the check that ended one: the five-minute rule waits a check
+    // Croaks: awake time since the last one, which neither sleep counts.
+    var awakeSum = 0.0, moveSum = 0.0   // moveSum: the part spent in a jump or drag, when a croak must wait
+    var segStart: Double?               // when the awake stretch now going on began
+    var segMoves = false
+    var lateSinceCroak = 0.0
+    var croakLowerSkipped = false       // after a damaged line the count is not whole: its next croak is not judged
+    var croakUpperReported = false
+    var lineTimes: [Double] = []        // every readable line's time so far, for what a stall cannot have allowed
+    var lateTimes: [Double] = []
 
     /// Differences this small are the arithmetic of making and reading numbers, not the frog.
     static let epsilon = 1e-6
@@ -126,25 +148,50 @@ private struct Checker {
             return report
         }
         report.commit = started.fields["commit"] as? String
+        report.speed = number(started.fields["speed"], allowText: true)
+        lastCheckLine = started.t
         let run = Array(items[start...])
         var previous: Entry?
         var lastReadable = started
-        for (k, item) in run.enumerated() {
+        var seen: [Entry] = []
+        for item in run {
             switch item {
             case .unreadable(let line):
                 fail(line, "this line cannot be read, so what it said is not known.")
                 unsure = true
                 firstChangeOpen = false
-                previous = nil              // no judging the silence around a line whose time is lost
+                previous = nil              // no judging time around a line whose time is lost
+                lostCount()
             case .entry(let e):
-                if let p = previous { checkTime(from: p, to: e, run: run, at: k) }
+                if let p = previous { checkTime(from: p, to: e) }
+                defer { lineTimes.append(e.t) }
+                // A croak is judged before it resets the count; anything else after it is handled, because a
+                // `late` line written in the same check explains the very stretch it is judged against.
+                if e.event == "croak", sawBegan, !unsure { checkCroakUpper(at: e.t, line: e.line) }
                 handle(e)
+                if Self.writtenByACheck(e.event), e.event != "croak", sawBegan, !unsure { checkCroakUpper(at: e.t, line: e.line) }
                 previous = e
                 lastReadable = e
+                seen.append(e)
             }
         }
         if !sawBegan { violations.append("No \"began\" line follows the last \"started\": the routine never began.") }
-        stillGoingOn(lastLine: lastReadable)
+        // The end of the log is judged at its last line. The one exception: a few pictures, all written in one
+        // moment after a long silence, are what a stall leaves when the app is quit before its next check can
+        // say so, so they prove nothing about how long the frog went on. The frog's own animation going on for a
+        // while without a single check line leaves a picture every second or two, never such a silence.
+        var end = lastReadable
+        let burst = seen.reversed().prefix { lastReadable.t - $0.t < 1 }
+        if burst.count <= 5, burst.count < seen.count, !burst.contains(where: { Self.writtenByACheck($0.event) }),
+           let first = burst.last {
+            let before = seen[seen.count - burst.count - 1]
+            if first.t - before.t > 5 { end = before }
+        }
+        stillGoingOn(lastLine: end)
+        if sawBegan, !unsure { checkCroakUpper(at: end.t, line: end.line) }
+        if let ref = aliveRef, end.t - ref > silenceLimit + aliveExtra + Self.epsilon {
+            fail(end.line, "the log goes on for \(fmt(end.t - ref)) s after its last alive line (or after began) with no alive line; the longest is \(fmt(silenceLimit + aliveExtra)) s.")
+        }
         report.lasted = lastReadable.t - started.t
         report.violations = violations
         return report
@@ -152,24 +199,44 @@ private struct Checker {
 
     // MARK: Time
 
-    /// Time must not go back, and the log must not go silent for longer than `alive` lines allow,
-    /// unless a `late` line says the app itself was stuck for that long.
-    mutating func checkTime(from a: Entry, to b: Entry, run: [Item], at k: Int) {
-        if b.t < a.t {
-            fail(b.line, "time went backward, from \(fmt(a.t)) s to \(fmt(b.t)) s.")
-            return
+    /// Time must not go back.
+    mutating func checkTime(from a: Entry, to b: Entry) {
+        if b.t < a.t { fail(b.line, "time went backward, from \(fmt(a.t)) s to \(fmt(b.t)) s.") }
+    }
+
+    /// A damaged line may have been anything, so counts that depended on knowing every line start over, unjudged.
+    mutating func lostCount() {
+        aliveRef = nil
+        awakeSum = 0; moveSum = 0; segStart = nil; segMoves = false
+        lateSinceCroak = 0; croakLowerSkipped = true; croakUpperReported = false
+    }
+
+    // MARK: Croaks
+
+    private func awake(at t: Double) -> (total: Double, moves: Double) {
+        var total = awakeSum, moves = moveSum
+        if let s = segStart { total += t - s; if segMoves { moves += t - s } }
+        return (total, moves)
+    }
+
+    /// An awake stretch must not go without a croak for longer than the upper limit plus the allowance.
+    /// Time in a jump or a drag is left out: a croak that falls due then waits until it is over.
+    mutating func checkCroakUpper(at t: Double, line: Int) {
+        guard !croakUpperReported else { return }
+        let (total, moves) = awake(at: t)
+        let longest = timings.croakGap.upperBound + allowance + lateSinceCroak
+        if total - moves > longest + Self.epsilon {
+            croakUpperReported = true
+            fail(line, "the frog has been awake for \(fmt(total - moves)) s without a croak; the longest allowed is \(fmt(longest)) s.")
         }
-        guard b.t - a.t > silenceLimit + Self.epsilon else { return }
-        // The late line is this one, or the one right after it.
-        var candidates = [b]
-        if k + 1 < run.count, case .entry(let c) = run[k + 1] { candidates.append(c) }
-        let explained = candidates.contains { c in
-            guard c.event == "late", let gap = number(c.fields["gap"], allowText: true) else { return false }
-            return c.t - a.t <= gap + silenceLimit + Self.epsilon
-        }
-        if !explained {
-            fail(b.line, "nothing was logged for \(fmt(b.t - a.t)) s (from line \(a.line)); the longest quiet allowed is \(fmt(silenceLimit)) s.")
-        }
+    }
+
+    /// Closes the awake stretch that was going on at `t` and opens the one for `to`.
+    mutating func switchAwake(to a: Activity, at t: Double) {
+        if let s = segStart { awakeSum += t - s; if segMoves { moveSum += t - s } }
+        let awakeNow = a != .nap && a != .awaySleep
+        segStart = awakeNow ? t : nil
+        segMoves = a == .jumping || a == .dragging
     }
 
     // MARK: Events
@@ -180,7 +247,10 @@ private struct Checker {
         case "changed": changed(e)
         case "late": late(e)
         case "croak": croak(e)
-        default: break                      // started, alive, drew, window, becameActive
+        case "alive": alive(e)
+        case "started", "drew", "window", "becameActive": break
+        default:
+            fail(e.line, "\"\(e.event)\" is not an event the frog writes.")
         }
     }
 
@@ -191,10 +261,15 @@ private struct Checker {
             return
         }
         if sawBegan { fail(e.line, "the routine began a second time.") }
+        if a != .sitting { fail(e.line, "the routine began with the frog \(describe(a)); it always begins sitting.") }
         sawBegan = true
         beganAt = e.t
         activity = a; since = e.t; extra = 0; unsure = false
         firstChangeOpen = true
+        aliveRef = e.t; aliveExtra = 0; lastCheckLine = e.t
+        awakeSum = 0; moveSum = 0; lateSinceCroak = 0; croakLowerSkipped = false; croakUpperReported = false
+        segStart = nil
+        switchAwake(to: a, at: e.t)
     }
 
     mutating func late(_ e: Entry) {
@@ -202,13 +277,86 @@ private struct Checker {
             fail(e.line, "a \"late\" line does not say by how much.")
             return
         }
+        // A check cannot have been late by more than the time since the last line that only a check
+        // writes without being late: began or alive. (A click or wake after a stall writes a `late` line
+        // too, and the check after it another that covers the same stall: so late lines are not that reference.)
+        // A gap longer than that was never possible, and it excuses nothing.
+        let possible = e.t - lastCheckLine
+        if gap > possible + Self.epsilon {
+            fail(e.line, "this line says a check was \(fmt(gap)) s late, but only \(fmt(possible)) s have passed since the last line a check writes.")
+            return
+        }
+        // A stall stops the whole app, so its pictures stop too. Lines in the middle of a long stall mean it never was one.
+        // (Not when another late line lies inside: a click or wake that ended the stall wrote it, and the check after
+        // it measures the same stretch again. That earlier line is judged on its own.)
+        let overlapped = lateTimes.contains { $0 > e.t - gap }
+        lateTimes.append(e.t)
+        if gap > 5 * allowance, !overlapped {
+            let from = e.t - gap + 2 * allowance, to = e.t - 2 * allowance
+            if let inside = lineTimes.last(where: { $0 < to }), inside > from {
+                fail(e.line, "this line says the app was stuck for \(fmt(gap)) s, but something was written at \(fmt(inside)) s, in the middle of it.")
+                return
+            }
+        }
         report.lateChecks += 1
-        extra = max(extra, gap - allowance)
+        let more = max(0, gap - allowance)
+        extra = max(extra, more)
+        aliveExtra = max(aliveExtra, more)
+        lateSinceCroak = max(lateSinceCroak, more)
+    }
+
+    mutating func alive(_ e: Entry) {
+        guard let a = (e.fields["activity"] as? String).flatMap(Activity.init(rawValue:)),
+              let idle = number(e.fields["idle"], allowText: true), idle >= 0 else {
+            fail(e.line, "an \"alive\" line must say the frog's activity and idle time, and this one does not, so it cannot be read.")
+            unsure = true; firstChangeOpen = false
+            lostCount()
+            return
+        }
+        lastCheckLine = e.t
+        if let ref = aliveRef, e.t - ref > silenceLimit + aliveExtra + Self.epsilon {
+            fail(e.line, "\(fmt(e.t - ref)) s since the last alive line (or began); the longest allowed is \(fmt(silenceLimit + aliveExtra)) s.")
+        }
+        aliveRef = e.t; aliveExtra = 0
+        checkIdleAgainstHands(e, idle: idle)
+        guard !unsure, let known = activity else { return }
+        if known != a {
+            fail(e.line, "this alive line says the frog is \(describe(a)), but the log says it is \(describe(known)).")
+            return
+        }
+        // The five-minute rule is applied at every check, so by the end of one the frog must be where the idle time says.
+        // The one thing that waits a check is the rule itself, after a jump or a drag has just ended.
+        if known == .jumping || known == .dragging || jumpOrDragEndedAt == e.t { return }
+        let away = timings.awayAfter
+        if known == .awaySleep, idle < away - Self.epsilon {
+            fail(e.line, "the frog is in an away sleep with only \(fmt(idle)) s without input; it should have woken (away is \(fmt(away)) s).")
+        } else if known != .awaySleep, idle >= away - Self.epsilon {
+            fail(e.line, "the frog is \(describe(known)) with \(fmt(idle)) s without input; after \(fmt(away)) s it must be in an away sleep.")
+        }
+    }
+
+    /// Idle time cannot be longer than the time since the owner's last click, drag, drop or the Mac waking.
+    mutating func checkIdleAgainstHands(_ e: Entry, idle: Double) {
+        if let h = lastHand, idle > e.t - h + Self.epsilon {
+            fail(e.line, "the line says \(fmt(idle)) s without input, but the last click, drag or wake was only \(fmt(e.t - h)) s ago.")
+        }
     }
 
     mutating func croak(_ e: Entry) {
-        guard !unsure, let a = activity, !Self.canCroak(a) else { return }
-        fail(e.line, "the frog croaked while \(describe(a)).")
+        report.croaks += 1
+        if !unsure, let a = activity, !Self.canCroak(a) {
+            fail(e.line, "the frog croaked while \(describe(a)).")
+        }
+        if !unsure, !croakLowerSkipped {
+            let (total, _) = awake(at: e.t)
+            let shortest = timings.croakGap.lowerBound
+            if total < shortest - Self.epsilon {
+                fail(e.line, "the frog croaked after only \(fmt(total)) s awake; the shortest gap is \(fmt(shortest)) s.")
+            }
+        }
+        awakeSum = 0; moveSum = 0
+        if segStart != nil { segStart = e.t }
+        lateSinceCroak = 0; croakLowerSkipped = false; croakUpperReported = false
     }
 
     mutating func changed(_ e: Entry) {
@@ -219,6 +367,7 @@ private struct Checker {
               let idle = number(f["idle"], allowText: true), idle >= 0 else {
             fail(e.line, "this change line is missing something or says something that makes no sense, so it cannot be read.")
             unsure = true; firstChangeOpen = false
+            lostCount()
             return
         }
         var inputs = 0.0
@@ -226,6 +375,7 @@ private struct Checker {
             guard let n = number(f["inputs"], allowText: true), n >= 0, n == n.rounded() else {
                 fail(e.line, "a nap ended without saying how many checks had input, so this line cannot be read.")
                 unsure = true; firstChangeOpen = false
+                lostCount()
                 return
             }
             inputs = n
@@ -243,9 +393,20 @@ private struct Checker {
             fail(e.line, "the frog cannot change from \(describe(from)) to \(describe(to)) because of \(reason.rawValue).")
         }
         if tracked { checkEnding(e, from: from, reason: reason, idle: idle) }
+        // The five-minute rule comes before the routine, so time can never be up once idle has reached it.
+        if reason == .timeUp, idle >= timings.awayAfter - Self.epsilon {
+            fail(e.line, "an activity ended because its time was up with \(fmt(idle)) s without input; after \(fmt(timings.awayAfter)) s the frog must go to sleep instead.")
+        }
         checkAwayStart(e, from: from, to: to, reason: reason, idle: idle)
+        checkIdleAgainstHands(e, idle: idle)
         count(from: from, to: to, reason: reason, inputs: inputs)
-        activity = to; since = e.t; extra = 0; unsure = false
+        // A jump that ended late leaves the next away sleep just as late, and only by that much.
+        var carried = 0.0
+        if tracked, from == .jumping, reason == .jumpEnded { carried = max(0, e.t - since - timings.jumpLength) }
+        jumpOrDragEndedAt = (from == .jumping || from == .dragging) ? e.t : nil
+        if [.clicked, .dragBegan, .dropped, .macWoke].contains(reason) { lastHand = e.t }
+        switchAwake(to: to, at: e.t)
+        activity = to; since = e.t; extra = carried; unsure = false
         firstChangeOpen = false
     }
 
@@ -284,7 +445,7 @@ private struct Checker {
             fail(e.line, "away sleep began after only \(fmt(idle)) s without input; it needs \(fmt(least)) s.")
         }
         // Opened with nobody there: the first check sees input from long ago.
-        let openedAlone = firstChangeOpen && e.t - beganAt <= allowance + Self.epsilon
+        let openedAlone = firstChangeOpen && e.t - beganAt <= allowance + (activity == from && !unsure ? extra : 0) + Self.epsilon
         let most = least + allowance + (activity == from && !unsure ? extra : 0)
         if !openedAlone, idle > most + Self.epsilon {
             fail(e.line, "away sleep began only after \(fmt(idle)) s without input; it should begin by \(fmt(most)) s.")
@@ -313,6 +474,11 @@ private struct Checker {
     }
 
     // MARK: Rules
+
+    /// Lines that show a check, a click or a wake has run, as opposed to the frog's pictures.
+    static func writtenByACheck(_ event: String) -> Bool {
+        ["began", "alive", "late", "changed", "croak"].contains(event)
+    }
 
     static func canCroak(_ a: Activity) -> Bool { a == .sitting || a == .laptop }
     private static func routine(_ a: Activity) -> Bool { a == .sitting || a == .laptop || a == .nap }

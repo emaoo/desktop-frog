@@ -30,6 +30,9 @@ import FrogBrain
     struct Pending { let id: Int; let due: TimeInterval; let tolerance: TimeInterval; let action: @MainActor () -> Void }
     var now: TimeInterval = 0
     private(set) var pending: [Pending] = []
+    /// How much later than asked a loose wait (tolerance above 0) really runs, as the Mac does and as a stalled app
+    /// does. Strict waits are never late. Nil: exactly on time.
+    var lateness: ((TimeInterval) -> TimeInterval)?
     /// Every wait anyone asked for: how long, and how late it may run.
     private(set) var requests: [(after: TimeInterval, tolerance: TimeInterval)] = []
     private var nextID = 0
@@ -39,16 +42,21 @@ import FrogBrain
             nextID += 1
             let id = nextID
             requests.append((after, tolerance))
-            pending.append(Pending(id: id, due: now + after, tolerance: tolerance, action: action))
+            pending.append(Pending(id: id, due: now + after + (tolerance > 0 ? max(0, lateness?(after) ?? 0) : 0), tolerance: tolerance, action: action))
             return { [self] in pending.removeAll { $0.id == id } }
         }
     }
 
-    func advance(to target: TimeInterval) {
+    /// Runs what has come due up to `target`, in order. With `maxActions`, stops after that many (the app
+    /// being quit between two of them) and leaves the clock where it was.
+    func advance(to target: TimeInterval, maxActions: Int = .max) {
+        var ran = 0
         while let next = pending.filter({ $0.due <= target + 1e-12 }).min(by: { ($0.due, $0.id) < ($1.due, $1.id) }) {
+            if ran >= maxActions { return }
             pending.removeAll { $0.id == next.id }
             now = max(now, next.due)
             next.action()
+            ran += 1
         }
         now = target
     }

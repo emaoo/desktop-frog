@@ -78,7 +78,15 @@ public enum Launcher {
         let text = String(decoding: data, as: UTF8.self)
         var lines = text.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
         if lines.last == "" { lines.removeLast() }
-        let result = LogChecker.check(lines, timings: Timings.standard.spedUp(by: speed))
+        var result = LogChecker.check(lines, timings: Timings.standard.spedUp(by: speed))
+        // The limits are scaled by the speed given here, so a log from a run at another speed is not judged by them.
+        if let logged = result.speed {
+            if abs(logged - speed) > 1e-9 * max(1, abs(speed)) {
+                result.violations.append("the log says the frog ran at speed \(logged), but it was checked at speed \(speed) (see --speed).")
+            }
+        } else {
+            result.violations.append("the log does not say which speed the frog ran at, so its limits cannot be trusted (see --speed).")
+        }
         return .report(result.violations.isEmpty ? 0 : 1, text: result.summary)
     }
 

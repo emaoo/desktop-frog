@@ -52,7 +52,8 @@ import FrogBrain
             if brain.lastTickHadInput { napInputs += 1 }
             apply(events, at: now)
             if now - lastAlive >= EventLog.aliveEvery {
-                parts.log.write("alive", [:])
+                // After this check's changes, so it says where the frog is and what the check saw.
+                parts.log.write("alive", ["activity": brain.activity.rawValue, "idle": EventLog.number(brain.idle(at: now))])
                 lastAlive = now
             }
         }
@@ -63,9 +64,24 @@ import FrogBrain
     func clicked() { hand { $0.clicked(now: $1) } }
     func macWoke() { hand { $0.macWoke(now: $1) } }
 
+    /// A check that comes more than the allowance after the one before is written down, before anything
+    /// it changes. A click or a wake that arrives during a stall is written down too, or what it changes would
+    /// be logged with no sign that the app had been stuck. It does not count as a check: the check that
+    /// follows measures the whole stall again, and the larger gap is the one the checker goes by.
+    private func noteLateness(at now: TimeInterval, isCheck: Bool) {
+        let gap = now - lastCheck
+        if gap > parts.timings.checkAllowance {
+            parts.log.write("late", ["gap": EventLog.number(gap)])
+        }
+        if isCheck { lastCheck = now }
+    }
+
     private func hand(_ call: (inout Brain, TimeInterval) -> [BrainEvent]) {
         let now = parts.clock()
-        parts.log.pinned(to: now) { apply(call(&brain, now), at: now) }
+        parts.log.pinned(to: now) {
+            noteLateness(at: now, isCheck: false)
+            apply(call(&brain, now), at: now)
+        }
         scheduleJumpEnd()
     }
 

@@ -158,12 +158,12 @@ private func goodLog(activityEnd: Double = 400) -> String {
     """
     {"t":0,"event":"started","commit":"abc123","speed":"1.0","seed":"5"}
     {"t":0,"event":"began","activity":"sitting"}
-    {"t":60,"event":"alive"}
-    {"t":120,"event":"alive"}
-    {"t":180,"event":"alive"}
-    {"t":240,"event":"alive"}
-    {"t":300,"event":"alive"}
-    {"t":360,"event":"alive"}
+    {"t":60,"event":"alive","activity":"sitting","idle":"1"}
+    {"t":120,"event":"alive","activity":"sitting","idle":"1"}
+    {"t":180,"event":"alive","activity":"sitting","idle":"1"}
+    {"t":240,"event":"alive","activity":"sitting","idle":"1"}
+    {"t":300,"event":"alive","activity":"sitting","idle":"1"}
+    {"t":360,"event":"alive","activity":"sitting","idle":"1"}
     {"t":\(activityEnd),"event":"changed","from":"sitting","to":"laptop","reason":"timeUp","idle":3.5}
 
     """
@@ -175,6 +175,33 @@ private func goodLog(activityEnd: Double = 400) -> String {
     #expect(r.text.contains("abc123") && r.text.contains("No rule broken"), "\(r.text)")
     #expect(r.text.contains("400"), "how long it lasted: \(r.text)")
     #expect(r.text.contains("Naps with input: 0") && r.text.contains("Away sleeps: 0") && r.text.contains("Late checks: 0"), "\(r.text)")
+    #expect(r.text.contains("Croaks: 0") && r.text.contains("Speed: 1.0"), "\(r.text)")
+}
+
+@MainActor @Test func checkLogSaysHowManyTimesTheFrogCroaked() throws {
+    let text = goodLog(activityEnd: 400) + "{\"t\":401,\"event\":\"croak\"}\n"
+    let r = try checkLog(Data(text.utf8))
+    #expect(r.code == 0 && r.text.contains("Croaks: 1"), "\(r.text)")
+}
+
+@MainActor @Test func checkLogChecksTheLogsSpeedAgainstTheOneGiven() throws {
+    // T8-M4: a short log marked speed 60 must not pass at speed 1, and the other way round
+    let fast = """
+    {"t":0,"event":"started","commit":"c","speed":"60.0","seed":"1"}
+    {"t":0,"event":"began","activity":"sitting"}
+    {"t":8,"event":"changed","from":"sitting","to":"laptop","reason":"timeUp","idle":1}
+
+    """
+    let wrong = try checkLog(Data(fast.utf8))                          // checked at speed 1
+    #expect(wrong.code == 1 && wrong.text.contains("speed 60") && wrong.text.contains("speed 1"), "\(wrong.text)")
+    let right = try checkLog(Data(fast.utf8), ["--speed", "60"])
+    #expect(right.code == 0, "\(right.text)")
+    let slow = try checkLog(Data(goodLog().utf8), ["--speed", "60"])   // a 400 s log marked speed 1, checked at 60
+    #expect(slow.code == 1 && slow.text.contains("speed"), "\(slow.text)")
+    // a log that does not say its speed cannot be trusted either
+    let silent = goodLog().replacingOccurrences(of: ",\"speed\":\"1.0\"", with: "")
+    let none = try checkLog(Data(silent.utf8))
+    #expect(none.code == 1 && none.text.contains("does not say"), "\(none.text)")
 }
 
 @MainActor @Test func checkLogOnABadLogExitsOneAndNamesTheLine() throws {
@@ -230,4 +257,38 @@ private func goodLog(activityEnd: Double = 400) -> String {
     _ = Launcher.prepare(["Frog", "--check-log", path])
     #expect(try Data(contentsOf: URL(fileURLWithPath: path)) == bytes)
     #expect(try FileManager.default.contentsOfDirectory(atPath: folder.path) == ["a.log"])
+}
+
+
+/// Runs `body` with standard output going to a file, and returns what was written.
+@MainActor private func capturingStandardOutput(_ body: () -> Void) throws -> String {
+    let folder = try scratchFolder()
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let path = folder.appendingPathComponent("out.txt").path
+    fflush(stdout)
+    let saved = dup(1)
+    let fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0o644)
+    dup2(fd, 1)
+    body()
+    fflush(stdout)
+    dup2(saved, 1)
+    close(fd); close(saved)
+    return try String(contentsOfFile: path, encoding: .utf8)
+}
+
+@MainActor @Test func theWholeCheckLogRunPrintsTheReportOnStandardOutputAndReturnsTheCode() throws {
+    // T8-M9: the last step, `Launcher.run`, which `prepare` does not reach
+    let folder = try scratchFolder()
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let good = folder.appendingPathComponent("good.log").path
+    let bad = folder.appendingPathComponent("bad.log").path
+    try Data(goodLog().utf8).write(to: URL(fileURLWithPath: good))
+    try Data(goodLog(activityEnd: 250).utf8).write(to: URL(fileURLWithPath: bad))
+    var code: Int32 = -1
+    let out = try capturingStandardOutput { code = Launcher.run(["Frog", "--check-log", good]) }
+    #expect(code == 0 && out.contains("No rule broken") && out.contains("abc123") && out.contains("Lasted:"), "\(code): \(out)")
+    let badOut = try capturingStandardOutput { code = Launcher.run(["Frog", "--check-log", bad]) }
+    #expect(code == 1 && badOut.contains("line 9") && !badOut.contains("No rule broken"), "\(code): \(badOut)")
+    let missing = try capturingStandardOutput { code = Launcher.run(["Frog", "--check-log", folder.appendingPathComponent("nope.log").path]) }
+    #expect(code == 2 && missing.isEmpty)                              // the message goes to standard error
 }

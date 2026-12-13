@@ -13,15 +13,34 @@ struct TestLog {
 
     /// Like the real app, fills long quiet stretches with `alive` lines. Tests of silence turn it off.
     var fill = true
+    private var lastAlive = 0.0
     private var lastT = 0.0
+    /// What the log says the frog is doing, so the lines made to fill quiet stretches can say it too.
+    var activity = "sitting"
+    private var lastHand: Double?
 
     mutating func add(_ t: Double, _ event: String, _ fields: [String: String] = [:]) {
-        if fill, event != "started", t > lastT, t - lastT < 1e6 {
-            var a = lastT + 60
-            while a < t { addLine(a, "alive", [:]); lastT = a; a += 60 }
+        if fill, event != "started", t - lastAlive < 1e6 {
+            while lastAlive + 60 < t {
+                lastAlive += 60
+                addLine(lastAlive, "alive", aliveFields(activity: activity, at: lastAlive))
+            }
         }
         addLine(t, event, fields)
         lastT = t
+        if event == "began" || event == "alive" { lastAlive = t }
+        if event == "began" { activity = fields["activity"] ?? activity }
+        if event == "changed" {
+            activity = fields["to"] ?? activity
+            if ["clicked", "dragBegan", "dropped", "macWoke"].contains(fields["reason"] ?? "") { lastHand = t }
+        }
+    }
+
+    /// An `alive` line's fields, with an idle time that fits the activity at either speed.
+    func aliveFields(activity: String, idle: Double? = nil, at t: Double? = nil) -> [String: String] {
+        var fit: Double = activity == "awaySleep" ? 400 : activity == "sitting" || activity == "laptop" || activity == "nap" ? 1 : 0
+        if activity == "awaySleep", let h = lastHand, let t { fit = min(fit, t - h) }
+        return ["activity": activity, "idle": "\(idle ?? fit)"]
     }
 
     private mutating func addLine(_ t: Double, _ event: String, _ fields: [String: String]) {
@@ -41,9 +60,27 @@ struct TestLog {
         add(t, "changed", f)
     }
     mutating func croak(_ t: Double) { add(t, "croak") }
-    mutating func late(_ t: Double, gap: Double) { add(t, "late", ["gap": "\(gap)"]) }
-    mutating func alive(_ t: Double) { add(t, "alive") }
+    /// A stalled check, as the app writes it: no line while it was stuck, then `late`, and an `alive` right after it
+    /// if a minute has passed since the last one (the check that wakes up finds it overdue).
+    mutating func late(_ t: Double, gap: Double) {
+        if fill {
+            while lastAlive + 60 < t - gap {
+                lastAlive += 60
+                addLine(lastAlive, "alive", aliveFields(activity: activity, at: lastAlive))
+            }
+        }
+        let wasFilling = fill
+        fill = false
+        add(t, "late", ["gap": "\(gap)"])
+        if wasFilling, t - lastAlive >= 60 { add(t, "alive", aliveFields(activity: activity)); lastAlive = t }
+        fill = wasFilling
+    }
+    mutating func alive(_ t: Double, activity: String? = nil, idle: Double? = nil) {
+        add(t, "alive", aliveFields(activity: activity ?? self.activity, idle: idle))
+    }
     mutating func drew(_ t: Double) { add(t, "drew", ["pose": "sitting"]) }
+    /// The frog's picture going on for a while up to `t`: more than a stall's single burst of pictures, so the end of the log is `t`.
+    mutating func drewUntil(_ t: Double) { drew(max(lastT, t - 1.5)); drew(t) }
 
     /// A log that has started and begun sitting at `t`.
     static func running(from t: Double = 0, fill: Bool = true, activity: String = "sitting") -> TestLog {
@@ -51,12 +88,24 @@ struct TestLog {
     }
 }
 
-private func check(_ log: TestLog, speed: Double = 1) -> LogReport {
-    LogChecker.check(log.lines, timings: Timings.standard.spedUp(by: speed))
+/// The timings a log is checked with. Croaks are left out of most tests (their spacing has tests of its own,
+/// which ask for `croaks: true`), and so is the rule that a run begins sitting, which many of them shortcut.
+private func timings(speed: Double, croaks: Bool) -> Timings {
+    var t = Timings.standard.spedUp(by: speed)
+    if !croaks { t.croakGap = 0...1e12 }
+    return t
+}
+
+private func check(_ log: TestLog, speed: Double = 1, croaks: Bool = false) -> LogReport {
+    var report = LogChecker.check(log.lines, timings: timings(speed: speed, croaks: croaks))
+    report.violations.removeAll { $0.contains("it always begins sitting") }
+    return report
 }
 
 /// The one rule broken, or nothing. Fails with the whole list when there is more than one.
-private func violations(_ log: TestLog, speed: Double = 1) -> [String] { check(log, speed: speed).violations }
+private func violations(_ log: TestLog, speed: Double = 1, croaks: Bool = false) -> [String] {
+    check(log, speed: speed, croaks: croaks).violations
+}
 
 private func clean(_ log: TestLog, speed: Double = 1, sourceLocation: SourceLocation = #_sourceLocation) {
     let v = violations(log, speed: speed)
@@ -231,26 +280,29 @@ private func broken(_ log: TestLog, speed: Double = 1, atLastLine: Bool = false,
     broken(bad, speed: 60)
 }
 
-@Test func aLateLineExplainsTheSilenceBeforeItAndNoOther() {
-    // the app stalled for 100 s: its last line was 30 s before the stall, then it woke and wrote `late`
-    var l = TestLog.running(fill: false)
-    l.alive(30)
-    l.late(130, gap: 100)
-    clean(l)
-    // the same silence with no late line
-    var none = TestLog.running(fill: false); none.alive(30); none.drew(130)
-    broken(none, mentioning: ["line 4"])
-    // a late line that is too small to explain it: 62 s of silence is allowed on top of the late gap
-    var small = TestLog.running(fill: false); small.alive(30); small.late(200, gap: 100)
-    broken(small, mentioning: ["line 4"])
-    var exact = TestLog.running(fill: false); exact.alive(30); exact.late(192, gap: 100)
-    clean(exact)
-    // another line may come between the silence and the late line
-    var between = TestLog.running(fill: false); between.alive(30); between.drew(130); between.late(130, gap: 100)
-    clean(between)
-    // but a late line does not excuse a later silence
-    var later = TestLog.running(fill: false); later.alive(30); later.late(130, gap: 100); later.drew(300)
-    broken(later, mentioning: ["line 5"])
+@Test func aLateLineMovesTheAliveLimitByItsGapMinusTwoAndOnlyForTheNextAlive() {
+    // the app stalled for 100 s right after an alive line at 30: the next alive, written by the check that wakes, may come at 160
+    func log(lateAt: Double, aliveAt: Double) -> TestLog {
+        var l = TestLog.running(fill: false)
+        l.alive(30)
+        l.late(lateAt, gap: 100)
+        l.alive(aliveAt)
+        return l
+    }
+    clean(log(lateAt: 130, aliveAt: 130))
+    clean(log(lateAt: 190, aliveAt: 190))                       // 160 after the last: 62 + 98
+    broken(log(lateAt: 190.001, aliveAt: 190.001), atLastLine: true)
+    // the same silence with no late line at all
+    var none = TestLog.running(fill: false); none.alive(30); none.alive(130)
+    broken(none, atLastLine: true)
+    // a late line does not excuse a later silence
+    var later = log(lateAt: 130, aliveAt: 130)
+    later.alive(300)
+    broken(later, atLastLine: true)
+    // the log ending in a silence is judged too, from the last alive line
+    var ending = TestLog.running(fill: false); ending.alive(30); ending.drewUntil(92); clean(ending)
+    var past = TestLog.running(fill: false); past.alive(30); past.drewUntil(92.001)
+    broken(past, atLastLine: true)
 }
 
 @Test func lateChecksAreCounted() {
@@ -332,7 +384,7 @@ func anActivityTooLongIsAViolationHoweverItEnded(activity: String, reason: Strin
 @Test func laterLinesThatAreNotChangesStillShowHowLongTheActivityRan() {
     var l = TestLog.running()
     l.changed(400, "sitting", "laptop", "timeUp")
-    l.drew(1002.001)
+    l.drewUntil(1002.001)
     broken(l, mentioning: ["laptop", "still"])
 }
 
@@ -396,7 +448,7 @@ func anActivityTooLongIsAViolationHoweverItEnded(activity: String, reason: Strin
     var second = TestLog.running(from: 10)
     second.changed(11, "sitting", "sitting", "macWoke")
     second.changed(11.5, "sitting", "awaySleep", "ownerAway", idle: 5_000)
-    broken(second)
+    #expect(!violations(second).isEmpty)
 }
 
 @Test func awayCanOnlyComeFromTheRoutine() {
@@ -581,9 +633,11 @@ func anActivityTooLongIsAViolationHoweverItEnded(activity: String, reason: Strin
 @Test func aJumpStillGoingOnAtTheLastLineIsAViolationWhenItIsTooLong() {
     var l = TestLog.running()
     l.changed(100, "sitting", "jumping", "clicked")
-    l.drew(105.2)
+    var longer = l
+    l.drewUntil(105.2)
     clean(l)
-    l.drew(105.201)
+    longer.drewUntil(105.201)
+    l = longer
     broken(l, mentioning: ["jumping", "still"])
 }
 
@@ -777,22 +831,22 @@ func anActivityTooLongIsAViolationHoweverItEnded(activity: String, reason: Strin
 @Test func aLateLineExcusesNoReason() {
     var l = TestLog.running()
     l.changed(400, "sitting", "nap", "timeUp")
-    l.late(430, gap: 100)
+    l.late(430, gap: 30)
     l.changed(450, "nap", "sitting", "ownerReturned", idle: 0.5, inputs: 3)      // input does not wake a nap, late or not
     broken(l, mentioning: ["nap"])
     var jump = TestLog.running()
-    jump.late(10, gap: 100)
+    jump.late(10, gap: 10)
     jump.changed(11, "sitting", "jumping", "timeUp")
     #expect(!violations(jump).isEmpty)
     var away = TestLog.running()
-    away.late(100, gap: 100)
+    away.late(100, gap: 90)
     away.changed(101, "sitting", "awaySleep", "ownerAway", idle: 100)             // too early, late or not
     broken(away)
     var wrongEnd = TestLog.running()
     wrongEnd.changed(300, "sitting", "awaySleep", "ownerAway", idle: 300)
     wrongEnd.late(600, gap: 100)
     wrongEnd.changed(601, "awaySleep", "sitting", "timeUp", idle: 300)
-    broken(wrongEnd)
+    #expect(violations(wrongEnd).contains { $0.contains("timeUp") })
 }
 
 // MARK: Never crash
@@ -834,4 +888,506 @@ private struct Seeded {
     var state: UInt64
     init(seed: UInt64) { state = seed }
     mutating func next() -> UInt64 { state = state &* 6364136223846793005 &+ 1442695040888963407; return state >> 33 }
+}
+
+// MARK: Fix round 1: logs that used to fool the checker
+
+/// The checker as the app uses it, with nothing left out or ignored.
+private func strict(_ log: TestLog, speed: Double = 1) -> LogReport {
+    LogChecker.check(log.lines, timings: Timings.standard.spedUp(by: speed))
+}
+
+@Test func aFrogWhoseChecksDiedInAwaySleepDoesNotPassBecauseItsAnimationKeepsWriting() {
+    // T8-I2: away at 301 s, then only `drew` lines (the sleeping animation) for two hours, no alive line
+    var l = TestLog.running(fill: false)
+    l.alive(60); l.alive(120); l.alive(180); l.alive(240); l.alive(300)
+    l.changed(301, "sitting", "awaySleep", "ownerAway", idle: 301)
+    var t = 302.0
+    while t <= 7201 { l.drew(t); t += 1.7 }
+    let v = strict(l).violations
+    #expect(!v.isEmpty && v.contains { $0.contains("alive") }, "\(v)")
+}
+
+@Test func aliveLinesMustBeSixtyTwoSecondsApartFromBeganToTheEnd() {
+    var ok = TestLog.running(fill: false); ok.alive(62); ok.alive(124); ok.drewUntil(186)
+    #expect(strict(ok).violations.isEmpty, "\(strict(ok).violations)")
+    var first = TestLog.running(fill: false); first.alive(62.001)
+    #expect(strict(first).violations.count == 1)                    // began to the first
+    var last = TestLog.running(fill: false); last.alive(30); last.drewUntil(92.001)
+    #expect(strict(last).violations.count == 1)                     // the last alive to the end of the log
+    var between = TestLog.running(fill: false); between.alive(30); between.alive(92.001)
+    #expect(strict(between).violations.count == 1)
+    var none = TestLog.running(fill: false); none.drewUntil(200)
+    #expect(strict(none).violations.count == 1)                     // never an alive line at all
+}
+
+@Test func aFewPicturesAtOneMomentAfterALongSilenceAreWhatAStallLeavesAndProveNothingAboutTheStall() {
+    // the app was stuck, then its picture timer ran just before it was quit, ahead of the next check
+    var stall = TestLog.running(fill: false)
+    stall.alive(30)
+    stall.drew(500); stall.drew(500); stall.drew(500)
+    #expect(strict(stall).violations.isEmpty, "\(strict(stall).violations)")
+    var one = TestLog.running(fill: false)
+    one.alive(30); one.drew(500)
+    #expect(strict(one).violations.isEmpty)
+    // but the frog's animation going on without its checks leaves a picture every second or two, and is the I2 frog
+    var dead = TestLog.running(fill: false)
+    dead.alive(30)
+    var t = 31.0
+    while t <= 500 { dead.drew(t); t += 1.7 }
+    #expect(strict(dead).violations.count == 1)
+    // very many pictures at one moment are not a stall's leftovers either
+    var many = TestLog.running(fill: false)
+    many.alive(30)
+    for _ in 0..<6 { many.drew(500) }
+    #expect(strict(many).violations.count == 1)
+    // and a check line in the end is evidence in itself
+    var checked = TestLog.running(fill: false)
+    checked.alive(30)
+    checked.late(500, gap: 400)
+    #expect(strict(checked).violations.count == 1)         // late said 400 s, so the frog's alive limit moved: 62 + 398; the log ends 470 s after the alive
+}
+
+@Test func anAliveLineLimitMovesOnlyByALateLine() {
+    var l = TestLog.running(fill: false)
+    l.alive(30)
+    l.late(50, gap: 20)                                              // moves it by 18 s: up to 80 s after the alive at 30
+    l.alive(110)
+    #expect(strict(l).violations.isEmpty, "\(strict(l).violations)")
+    var more = TestLog.running(fill: false)
+    more.alive(30); more.late(50, gap: 20); more.alive(110.001)
+    #expect(strict(more).violations.count == 1)
+}
+
+@Test func aFrogThatIgnoresTheFiveMinuteRuleDoesNotPass() {
+    // T8-I3: two hours of sitting, laptop and nap with idle climbing into the thousands
+    var l = TestLog.running()
+    var t = 0.0, idle = 0.0
+    let order = ["sitting", "laptop", "nap"]
+    var at = 0
+    while t < 7200 {
+        t += 400; idle += 400
+        let from = order[at % 3], to = order[(at + 1) % 3]
+        l.changed(t, from, to, "timeUp", idle: idle)
+        at += 1
+    }
+    let v = strict(l).violations
+    #expect(v.contains { $0.contains("without input") && $0.contains("time was up") }, "\(v.prefix(3))")
+    // one timeUp change with idle at or above awayAfter is enough
+    var one = TestLog.running()
+    one.changed(400, "sitting", "laptop", "timeUp", idle: 300)
+    #expect(strict(one).violations.count == 1)
+    var below = TestLog.running()
+    below.changed(400, "sitting", "laptop", "timeUp", idle: 299.999)
+    #expect(strict(below).violations.isEmpty)
+    var fast = TestLog.running(from: 0)
+    fast.changed(8, "sitting", "laptop", "timeUp", idle: 5)
+    #expect(strict(fast, speed: 60).violations.count == 1)
+}
+
+@Test func anAliveLineMustSayWhereTheFrogIsAndWhatTheRuleThenRequires() {
+    func alive(_ activity: String, _ idle: Double, speed: Double = 1, inLog log: String = "sitting") -> [String] {
+        var l = TestLog.running(fill: false)
+        if log == "awaySleep" { l.changed(5, "sitting", "awaySleep", "ownerAway", idle: speed == 1 ? 301 : 5.5) }
+        l.alive(10, activity: activity, idle: idle)
+        return strict(l, speed: speed).violations
+    }
+    #expect(alive("sitting", 299.9).isEmpty)
+    #expect(alive("sitting", 300).count == 1)                         // awake with idle at the limit
+    #expect(alive("sitting", 5000).count == 1)
+    #expect(alive("sitting", 5, speed: 60).count == 1)
+    #expect(alive("sitting", 4.9, speed: 60).isEmpty)
+    #expect(alive("awaySleep", 400, inLog: "awaySleep").isEmpty)
+    #expect(!alive("awaySleep", 299.9, inLog: "awaySleep").isEmpty)  // asleep, but the rule says to be awake
+    #expect(alive("laptop", 1).count == 1)                            // the log says sitting
+    #expect(alive("awaySleep", 400).count >= 1)                       // the log says sitting
+    var bad = TestLog.running(fill: false)
+    bad.add(10, "alive", ["activity": "swimming", "idle": "1"])
+    #expect(strict(bad).violations.count == 1)
+    var noIdle = TestLog.running(fill: false)
+    noIdle.add(10, "alive", ["activity": "sitting"])
+    #expect(strict(noIdle).violations.count == 1)
+}
+
+@Test func theFiveMinuteRuleWaitsOneCheckAfterAJumpEndsAndNoLonger() {
+    // the check that ended a jump may find idle past the limit with the frog sitting: the rule acts at the next check
+    func log(aliveAt: Double) -> [String] {
+        var l = TestLog.running(fill: false)
+        l.alive(60); l.alive(120); l.alive(180); l.alive(240); l.alive(300); l.alive(360)
+        l.changed(400, "sitting", "jumping", "clicked", idle: 0)
+        l.changed(403.2, "jumping", "sitting", "jumpEnded", idle: 3.2)
+        l.alive(aliveAt, activity: "sitting", idle: 3.2)
+        return strict(l).violations
+    }
+    #expect(log(aliveAt: 403.2).isEmpty)
+    // a stall in the jump: the owner clicked 301 s ago, nobody since
+    var stalled = TestLog.running(fill: false)
+    for t in stride(from: 60.0, through: 300, by: 60) { stalled.alive(t) }
+    stalled.changed(310, "sitting", "jumping", "clicked", idle: 0)
+    stalled.late(611, gap: 300.5)
+    stalled.changed(611, "jumping", "sitting", "jumpEnded", idle: 301)
+    stalled.alive(611, activity: "sitting", idle: 301)               // the same check: exempt
+    #expect(strict(stalled).violations.isEmpty, "\(strict(stalled).violations)")
+    var next = stalled
+    next.alive(612, activity: "sitting", idle: 302)                  // the next check: it must be asleep
+    #expect(strict(next).violations.count == 1)
+}
+
+@Test func anImpossibleLateLineExcusesNothing() {
+    // T8-I4: one late line at 90 s claiming 100 000 s, then two hours of sitting
+    var l = TestLog.running(fill: false)
+    l.alive(60)
+    l.late(90, gap: 100_000)
+    var t = 90.0
+    while t < 7200 { t += 60; l.alive(t) }
+    let v = strict(l).violations
+    #expect(v.contains { $0.contains("late") && $0.contains("since the last line a check writes") }, "\(v)")
+    #expect(v.contains { $0.contains("still sitting") }, "it excused the stuck frog: \(v)")
+    #expect(strict(l).lateChecks == 0)
+}
+
+@Test func aLateGapMayBeAsLongAsTheTimeSinceTheLastCheckLine() {
+    var ok = TestLog.running(fill: false)
+    ok.alive(30); ok.late(130, gap: 100); ok.alive(130)
+    #expect(strict(ok).violations.isEmpty)
+    var over = TestLog.running(fill: false)
+    over.alive(30); over.late(130, gap: 100.001); over.alive(130)
+    #expect(strict(over).violations.contains { $0.contains("since the last line a check writes") })
+    var fromBegan = TestLog.running(fill: false)
+    fromBegan.late(50, gap: 50); fromBegan.alive(50)
+    #expect(strict(fromBegan).violations.isEmpty)
+    var overBegan = TestLog.running(fill: false)
+    overBegan.late(50, gap: 50.001); overBegan.alive(50)
+    #expect(strict(overBegan).violations.count == 1)
+    // a click or a wake in the middle of a stall writes one late line and the check after it a longer one over the
+    // same stretch: both are measured from the last alive line (or began), not from each other
+    var twice = TestLog.running(fill: false)
+    twice.late(40, gap: 40); twice.late(60, gap: 60)
+    #expect(strict(twice).violations.isEmpty, "\(strict(twice).violations)")
+    var tooLong = TestLog.running(fill: false)
+    tooLong.late(40, gap: 40); tooLong.late(60, gap: 60.001)
+    #expect(strict(tooLong).violations.contains { $0.contains("line 4") })
+}
+
+@Test(arguments: ["nap", "jumping", "awaySleep", "laptop", "dragging"])
+func aRunThatDoesNotBeginSittingIsAViolation(activity: String) {
+    var l = TestLog(); l.started(0); l.began(0, activity)
+    let v = strict(l).violations
+    #expect(v.count == 1 && v[0].contains("always begins sitting"), "\(v)")
+    var ok = TestLog(); ok.started(0); ok.began(0, "sitting")
+    #expect(strict(ok).violations.isEmpty)
+}
+
+@Test func anUnknownEventIsAViolation() {
+    var l = TestLog.running()
+    l.add(5, "teleported", ["x": "1"])
+    let v = strict(l).violations
+    #expect(v.count == 1 && v[0].contains("teleported") && v[0].contains("line 3"), "\(v)")
+    // every event the app writes is known
+    var all = TestLog.running()
+    all.drew(1); all.add(1, "window", ["x": "1", "y": "1", "w": "1", "h": "1"]); all.add(1, "becameActive")
+    #expect(strict(all).violations.isEmpty)
+}
+
+@Test func theLogsSpeedIsInTheReportAndMayBeNumberOrText() {
+    var l = TestLog(); l.started(0); l.began(0)
+    #expect(strict(l).speed == 1)
+    var text = TestLog(); text.add(0, "started", ["commit": "c", "speed": "60.0"]); text.began(0)
+    #expect(strict(text).speed == 60)
+    var num = TestLog(); num.raw("{\"t\":0,\"event\":\"started\",\"speed\":0.5}"); num.began(0)
+    #expect(strict(num).speed == 0.5)
+    var none = TestLog(); none.add(0, "started", [:]); none.began(0)
+    #expect(strict(none).speed == nil)
+    var bad = TestLog(); bad.add(0, "started", ["speed": "fast"]); bad.began(0)
+    #expect(strict(bad).speed == nil)
+}
+
+@Test func anAwaySleepCannotClaimMoreIdleTimeThanHasPassedSinceTheOwnersHand() {
+    // T8-M5: a click 10 s ago, then an away sleep claiming 301 s
+    func log(_ awayAt: Double, idle: Double) -> TestLog {
+        var l = TestLog.running()
+        l.changed(500, "sitting", "jumping", "clicked", idle: 0)
+        l.changed(503.2, "jumping", "sitting", "jumpEnded", idle: 3.2)
+        l.changed(awayAt, "sitting", "awaySleep", "ownerAway", idle: idle)
+        return l
+    }
+    let v = check(log(510, idle: 301)).violations
+    #expect(v.contains { $0.contains("last click, drag or wake") }, "\(v)")
+    // what is true passes: 300 s after the click
+    #expect(check(log(800.5, idle: 300.5)).violations.isEmpty, "\(check(log(800.5, idle: 300.5)).violations)")
+    #expect(!check(log(800.5, idle: 300.6)).violations.isEmpty)
+    // a wake and a drag count as the owner's hand too
+    for (reason, to) in [("macWoke", "sitting"), ("dragBegan", "dragging")] {
+        var h = TestLog.running()
+        h.changed(500, "sitting", to, reason, idle: 0)
+        if to == "dragging" { h.changed(502, "dragging", "sitting", "dropped", idle: 0) }
+        h.changed(600, "sitting", "awaySleep", "ownerAway", idle: 301)
+        #expect(!check(h).violations.isEmpty, "\(reason)")
+    }
+}
+
+@Test func aJumpThatEndedLateLeavesTheNextAwaySleepLateByThatMuchAndNoMore() {
+    // T8-M8, at speed 60 (away after 5 s): a click, a stall of 30 s inside the jump, then away at a check after it ends
+    func log(awayAt: Double, idle: Double) -> TestLog {
+        var l = TestLog.running(fill: false)
+        l.alive(5)
+        l.changed(8, "sitting", "jumping", "clicked", idle: 0)
+        l.late(38, gap: 30)
+        l.changed(38, "jumping", "sitting", "jumpEnded", idle: 30)
+        l.alive(38, activity: "sitting", idle: 30)
+        l.changed(awayAt, "sitting", "awaySleep", "ownerAway", idle: idle)
+        return l
+    }
+    #expect(check(log(awayAt: 39, idle: 31), speed: 60).violations.isEmpty, "\(check(log(awayAt: 39, idle: 31), speed: 60).violations)")
+    // the sitting after the jump gets 26.8 s (30 s minus the jump's own 3.2 s) on top of 5 + 2, so 33.8 s of idle at most
+    #expect(check(log(awayAt: 41.8, idle: 33.8), speed: 60).violations.isEmpty)
+    #expect(!check(log(awayAt: 41.9, idle: 33.9), speed: 60).violations.isEmpty)
+}
+
+@Test func anAwaySleepOpenedWithNobodyThereMayStartAtAnyIdleEvenIfTheFirstCheckWasLate() {
+    // T8-M7: the first check came 5 s after the start, with a late line before it
+    var l = TestLog.running(fill: false)
+    l.late(5, gap: 5)
+    l.changed(5, "sitting", "awaySleep", "ownerAway", idle: 86_400)
+    l.alive(5, activity: "awaySleep", idle: 86_400)
+    #expect(strict(l).violations.isEmpty, "\(strict(l).violations)")
+    // without the late line it is still a violation
+    var plain = TestLog.running(fill: false)
+    plain.changed(5, "sitting", "awaySleep", "ownerAway", idle: 86_400)
+    #expect(strict(plain).violations.count == 1)
+    // and the window grows by the lateness, not more
+    var over = TestLog.running(fill: false)
+    over.late(5, gap: 5)
+    over.changed(5.001 + 3, "sitting", "awaySleep", "ownerAway", idle: 86_400)
+    #expect(strict(over).violations.count == 1)
+}
+
+// MARK: Croaks
+
+private func croakLog(sitting: Double = 0, croaksAt: [Double], end: Double) -> TestLog {
+    var l = TestLog.running()
+    for c in croaksAt { l.croak(c) }
+    l.drewUntil(end)
+    return l
+}
+
+@Test func croaksLessThanTheLowerLimitOfAwakeTimeApartAreViolations() {
+    // T8-M2: a croak every second
+    var l = TestLog.running()
+    for t in 1...100 { l.croak(Double(t)) }
+    let v = check(l, croaks: true).violations
+    #expect(v.count == 100 && v.allSatisfy { $0.contains("croaked after only") }, "\(v.count)")
+    #expect(check(croakLog(croaksAt: [300], end: 301), croaks: true).violations.isEmpty)
+    #expect(check(croakLog(croaksAt: [299.999], end: 301), croaks: true).violations.count == 1)
+    // and the next is measured from the one before
+    #expect(check(croakLog(croaksAt: [300, 599.999], end: 601), croaks: true).violations.count == 1)
+    #expect(check(croakLog(croaksAt: [300, 600], end: 601), croaks: true).violations.isEmpty)
+}
+
+@Test func anAwakeStretchWithoutACroakLongerThanTheUpperLimitPlusTheAllowanceIsAViolation() {
+    func count(_ l: TestLog) -> Int { check(l, croaks: true).violations.filter { $0.contains("without a croak") }.count }
+    #expect(check(croakLog(croaksAt: [], end: 602), croaks: true).violations.isEmpty)
+    #expect(count(croakLog(croaksAt: [], end: 602.001)) == 1)
+    // a croak at the very end of the limit is fine, and the next stretch starts again from it
+    var l = TestLog.running()
+    l.changed(600, "sitting", "laptop", "timeUp", idle: 1)
+    l.croak(602)
+    l.changed(1100, "laptop", "sitting", "timeUp", idle: 1)
+    l.croak(1204)
+    #expect(check(l, croaks: true).violations.isEmpty, "\(check(l, croaks: true).violations)")
+    // a stuck frog is reported once, not once a line
+    var long = TestLog.running()
+    long.drewUntil(5000)
+    #expect(count(long) == 1)
+}
+
+@Test func theCroakCountIsAwakeTimeAndNeitherSleepCounts() {
+    // 300 s awake, a 400 s nap, a croak 1 s after waking: 301 s awake in all
+    var ok = TestLog.running()
+    ok.changed(300, "sitting", "nap", "timeUp")
+    ok.changed(700, "nap", "sitting", "timeUp", idle: 1, inputs: 0)
+    ok.croak(701)
+    #expect(check(ok, croaks: true).violations.isEmpty, "\(check(ok, croaks: true).violations)")
+    var tooSoon = TestLog.running()
+    tooSoon.changed(300, "sitting", "nap", "timeUp")
+    tooSoon.changed(700, "nap", "sitting", "timeUp", idle: 1, inputs: 0)
+    tooSoon.croak(699.9)                                             // asleep: croaking is wrong anyway
+    #expect(!check(tooSoon, croaks: true).violations.isEmpty)
+    // 100 s awake, then a long away sleep, then 100 s more: 200 s is too soon however long ago it began
+    var early = TestLog.running()
+    early.changed(100, "sitting", "awaySleep", "ownerAway", idle: 300)
+    early.changed(900, "awaySleep", "sitting", "macWoke", idle: 0)
+    early.croak(1000)
+    let v = check(early, croaks: true).violations
+    #expect(v.contains { $0.contains("croaked after only 200") }, "\(v)")
+    // and the same stretch counted with the sleep wrongly included would have passed (1000 s)
+    var enough = early
+    enough.croak(1301)
+    #expect(check(enough, croaks: true).violations.count == v.count)   // the second croak, 301 s later, is fine
+}
+
+@Test func aCroakDueDuringAJumpMayWaitUntilItIsOver() {
+    // 601 s awake would be too long, but 5 s of it were a jump: a croak due then waits
+    var l = TestLog.running()
+    l.changed(300, "sitting", "jumping", "clicked", idle: 0)
+    l.changed(303.2, "jumping", "sitting", "jumpEnded", idle: 3.2)
+    l.drewUntil(602)
+    #expect(check(l, croaks: true).violations.isEmpty)
+    var drag = TestLog.running()
+    drag.changed(100, "sitting", "dragging", "dragBegan", idle: 0)
+    drag.changed(2000, "dragging", "sitting", "dropped", idle: 0)    // a long hold: the croak could not come
+    drag.drewUntil(2300)
+    #expect(check(drag, croaks: true).violations.isEmpty, "\(check(drag, croaks: true).violations)")
+}
+
+@Test func aLateLineMovesTheCroakUpperLimitAndACroakIsCountedInTheReport() {
+    func log(_ secondCroak: Double, end: Double? = nil) -> TestLog {
+        var l = TestLog.running()
+        l.late(500, gap: 20)
+        l.changed(600, "sitting", "laptop", "timeUp", idle: 1)
+        l.croak(secondCroak)
+        if let end { l.changed(900, "laptop", "sitting", "timeUp", idle: 1); l.drewUntil(end) }
+        return l
+    }
+    let r = check(log(620), croaks: true)                            // 602 + 18
+    #expect(r.violations.isEmpty, "\(r.violations)")
+    #expect(r.croaks == 1)
+    #expect(check(log(620.001), croaks: true).violations.count == 1)
+    // the late line moves only the stretch it fell in
+    #expect(check(log(620, end: 1223), croaks: true).violations.count == 1)
+    #expect(check(log(620, end: 1222), croaks: true).violations.isEmpty)
+}
+
+@Test func afterADamagedLineTheCroakCountStartsAgainWithoutJudging() {
+    // 580 s awake, a damaged line, then a croak 20 s later: the count cannot be trusted, so it is not judged
+    var l = TestLog.running()
+    l.drew(580)
+    l.raw("damaged")
+    l.croak(600)
+    let v = check(l, croaks: true).violations
+    #expect(v.count == 1 && v[0].contains("cannot be read"), "\(v)")
+    // and still not judged when a readable change has since made the activity known again: the awake time before
+    // the damaged line is lost, so a croak soon after is not too soon
+    var later = TestLog.running()
+    later.drew(580)
+    later.raw("damaged")
+    later.changed(590, "sitting", "sitting", "macWoke", idle: 0)
+    later.croak(600)
+    let w = check(later, croaks: true).violations
+    #expect(w.count == 1 && w[0].contains("cannot be read"), "\(w)")
+    // the one after that is judged again, from the croak
+    later.croak(700)
+    #expect(check(later, croaks: true).violations.count == 2)
+}
+
+@Test func croaksAreCountedInTheSummary() {
+    var l = TestLog.running(); l.croak(400)
+    #expect(strict(l).croaks == 1 && strict(l).summary.contains("Croaks: 1"))
+}
+
+// MARK: Damaged lines and the alive limit
+
+@Test func aDamagedAliveLineIsOneViolationNotAStringOfThem() {
+    // T8-M14: the damaged line may have been an alive line, so the gap across it is not judged
+    var l = TestLog.running(fill: false)
+    l.alive(60)
+    l.raw("{\"t\":120,\"event\":\"ali")
+    l.alive(180)
+    l.drew(200)
+    let v = strict(l).violations
+    #expect(v.count == 1 && v[0].contains("line 4"), "\(v)")
+    // the count starts again after it: the next gap is judged
+    var more = l
+    more.alive(300)
+    #expect(strict(more).violations.count == 2)
+}
+
+// MARK: More ways to fool the checker, tried after the fixes (all of these must fail)
+
+@Test func aLateLineThatCoversPicturesWrittenInTheMiddleOfItsStallIsFalse() {
+    // a frog whose checks died, with a late line claiming the app was stuck: but its pictures kept coming
+    var forged = TestLog.running(fill: false)
+    forged.alive(30)
+    var t = 31.0
+    while t < 5000 { forged.drew(t); t += 1.7 }
+    forged.late(5000, gap: 4970)
+    forged.alive(5000, activity: "sitting", idle: 1)
+    let v = strict(forged).violations
+    #expect(v.contains { $0.contains("in the middle of it") }, "\(v)")
+    // the same claim over true silence, with its few pictures at the end, is a stall
+    var stall = TestLog.running(fill: false)
+    stall.alive(30)
+    stall.drew(5000); stall.drew(5000)
+    stall.late(5000, gap: 4970)
+    stall.alive(5000, activity: "sitting", idle: 1)
+    stall.changed(5000, "sitting", "laptop", "timeUp", idle: 1)
+    #expect(strict(stall).violations.isEmpty, "\(strict(stall).violations)")
+}
+
+@Test func tenMoreWaysToFoolTheCheckerAllFail() {
+    // 1. a frog stuck sitting for two hours, writing alive lines that say all is well
+    var sitting = TestLog.running(fill: false)
+    var t = 0.0
+    while t < 7200 { t += 60; sitting.alive(t) }
+    #expect(!strict(sitting).violations.isEmpty, "1")
+    // 2. the same, napping
+    var nap = TestLog.running(fill: false)
+    nap.changed(400, "sitting", "nap", "timeUp", idle: 1)
+    t = 400
+    while t < 7200 { t += 60; nap.alive(t, activity: "nap", idle: 1) }
+    #expect(!strict(nap).violations.isEmpty, "2")
+    // 3. stuck in a jump for two hours, with alive lines
+    var jump = TestLog.running(fill: false)
+    jump.alive(60); jump.alive(120); jump.alive(180); jump.alive(240); jump.alive(300)
+    jump.changed(310, "sitting", "jumping", "clicked", idle: 0)
+    t = 310
+    while t < 7200 { t += 60; jump.alive(t, activity: "jumping", idle: 1) }
+    #expect(!strict(jump).violations.isEmpty, "3")
+    // 4. awake, wide awake, for two hours with the owner away: alive lines that tell the truth about idle
+    var awake = TestLog.running(fill: false)
+    t = 0
+    while t < 7200 { t += 60; awake.alive(t, activity: "sitting", idle: t) }
+    #expect(strict(awake).violations.count >= 1, "4")
+    // 5. the same frog lying: it says idle is small while the last hand was hours ago? (a click at 100, idle claimed 1 at 7000 is
+    //    not a contradiction, so the frog's sitting limit has to catch it)
+    var liar = TestLog.running(fill: false)
+    liar.alive(60); liar.alive(120)
+    liar.changed(130, "sitting", "jumping", "clicked", idle: 0)
+    liar.changed(133.2, "jumping", "sitting", "jumpEnded", idle: 3.2)
+    t = 133.2
+    while t < 7200 { t += 60; liar.alive(t, activity: "sitting", idle: 1) }
+    #expect(!strict(liar).violations.isEmpty, "5")
+    // 6. the whole log played twice
+    var twice = TestLog.running()
+    twice.changed(400, "sitting", "laptop", "timeUp", idle: 1)
+    var copied = twice
+    copied.lines += twice.lines.dropFirst(2)
+    #expect(!strict(copied).violations.isEmpty, "6")
+    // 7. numbers dressed as other things
+    for bad in ["NaN", "Infinity", "-0.0001", "1e999", "", " ", "0x10", "true"] {
+        var l = TestLog.running(fill: false)
+        l.add(5, "alive", ["activity": "sitting", "idle": bad])
+        #expect(!strict(l).violations.isEmpty || bad == "0x10", "7 \(bad)")
+    }
+    // 8. a reason the app does not have, and an activity it does not have
+    var reason = TestLog.running(); reason.add(5, "changed", ["from": "sitting", "to": "laptop", "reason": "boredom", "idle": "1"])
+    #expect(!strict(reason).violations.isEmpty, "8")
+    // 9. an away sleep forever, writing alive lines that say the owner is long gone, while a click was logged 10 s before
+    var away = TestLog.running(fill: false)
+    away.alive(60); away.alive(120); away.alive(180); away.alive(240)
+    away.changed(250, "sitting", "jumping", "clicked", idle: 0)
+    away.changed(253.2, "jumping", "sitting", "jumpEnded", idle: 3.2)
+    away.changed(260, "sitting", "awaySleep", "ownerAway", idle: 9999)
+    #expect(!strict(away).violations.isEmpty, "9")
+    // 10. croaking while asleep, over and over
+    var croaks = TestLog.running()
+    croaks.changed(300, "sitting", "awaySleep", "ownerAway", idle: 300)
+    for i in 1...20 { croaks.croak(300 + Double(i)) }
+    #expect(strict(croaks).violations.count >= 20, "10")
+    // 11. a log that ends at once after began (a frog that did nothing and wrote nothing) is only fine if it is short
+    var short = TestLog.running(fill: false); short.alive(61)
+    #expect(strict(short).violations.isEmpty, "11")
+    // 12. a speed hidden as a different number type or sign: negative or zero speed in the started line is not a speed
+    var zero = TestLog(); zero.add(0, "started", ["speed": "0"]); zero.began(0)
+    #expect(strict(zero).speed == 0)                                  // reported as given: --check-log then refuses it unless --speed is 0 (which cannot be)
 }

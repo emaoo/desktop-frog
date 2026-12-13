@@ -14,7 +14,7 @@ import Foundation
     public func secondsSinceInput() -> TimeInterval {
         // kCGAnyInputEventType, which Swift has no name for.
         let anyInput = CGEventType(rawValue: ~0)!
-        let seconds = CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: anyInput)
-        return seconds.isNaN ? 0 : max(0, seconds)      // a reading that makes no sense counts as "just now"
+        // Handed on as it is: the routine cleans up any reading that makes no sense, in one place.
+        return CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: anyInput)
     }
 }
