@@ -302,6 +302,10 @@ Nearly everything went through terminal commands: 152 of 168 uses in M1. The res
 
 **Skill that fitted and wasn't loaded in M2:** `superpowers:systematic-debugging`, again, for finding out why the screen-control tool couldn't see the frog. The coordinator did test its guesses one at a time, which is what the skill teaches, but without loading it.
 
+### Used in milestone 2, while the owner did their checks
+
+No agents and no skills. The coordinator used about a dozen terminal commands: to confirm which pose was open each time, to read the design and the records, and to compare macOS's log with what the owner reported. It also read the Terminal panel once. If the owner had asked for a different jump, a builder and a reviewer would have been woken.
+
 ### Used in planning
 
 64 terminal commands, 26 task list updates, 15 file reads, 5 uses of the built-in browser to check the mockups, 1 file write, 1 agent and 3 skills.

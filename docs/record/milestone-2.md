@@ -164,3 +164,19 @@ The coordinator looked at the pose sheet: every pose matches the reference, with
 **Draft pull request opened:** <https://github.com/emaoo/desktop-frog/pull/2>, with the milestone reviewer's findings as a comment. Checked just before: 105 of 105 tests pass, the app commit still stands, Frog Dev and the saved M2 copy pass `check-app.sh`, the installed Frog is unchanged, and the repository is private. It's a draft because R7 on the real screen is blocked.
 
 **Waiting for the owner:** the poses on the real screen, by their own eyes or by allowing captures; three choices about the look; then approval and merging. Nothing from M3 starts until then.
+
+**The owner watched all five poses on the real screen** on Dec 13, from 05:32, and used Frog Dev's menu. Their answer: "all good". R7 is now **passed**: the drawings by the evaluator's measurements, the moving poses by the owner's eye. No more captures were made. Results: [owner-checks.md](../evidence/milestone-2/owner-checks.md).
+
+**A mistake by the coordinator:** it told the owner to click the frog to open its menu. The menu opens from the icon in the menu bar. It checked the code, corrected this in its next message, and the owner then used the menu.
+
+**The owner's question:** is the frog really going to blink every 4 seconds and croak every 10? No. Those are the test mode's timings. The design has a new random gap each time, which comes in M3: 4 to 7 seconds sitting, 7 to 12 at the laptop, and 5 to 10 minutes between croaks.
+
+**The coordinator paused before changing the jump.** It had taken "all good" as a yes to matching the mockup's jump, and was still reading the code when the app reported an interruption. Following decision 9, it changed nothing and asked. That mattered: the owner watched the jump again and chose "Keep this one".
+
+**The owner's choices:** keep the jump, the heart and the crouching frog's wink as they are. All three are **accepted by the owner** as differences or oddities. No code changes, so the app commit stands.
+
+**Not tested:** Hide Frog staying hidden for 10 seconds on the real screen. The owner showed the frog again after 2. An automatic test covers it.
+
+**For later checks that read macOS's log:** it labelled the owner's own Frog "FrogDev" once. Tell the two apart by process number, not by that name.
+
+**Waiting for the owner:** merging pull request 2. Nothing from M3 starts until they have merged and said to start it.

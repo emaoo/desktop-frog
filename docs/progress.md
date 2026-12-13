@@ -2,11 +2,11 @@
 
 ## Right now
 
-*Updated Dec 13, 03:21*
+*Updated Dec 13, 05:43*
 
-**Working on:** nothing. Milestone 2 is waiting for you: [draft pull request 2](https://github.com/emaoo/desktop-frog/pull/2).
+**Working on:** nothing. Milestone 2 is finished and ready for you to merge: [pull request 2](https://github.com/emaoo/desktop-frog/pull/2).
 
-**Needs you:** look at the moving poses, with the [M2 checklist](evidence/milestone-2/owner-checks.md), or say that an agent may go on capturing Frog Dev's window. The screen tool reported a "user interrupt" at about 00:30:35, which may have been you. No more captures were made, but the test frog stayed on your screen for about three more minutes.
+**Needs you:** merge it, then say when to start milestone 3. You watched every pose, and chose to keep the jump, the heart and the wink.
 
 ### Milestone 2: Alive
 
@@ -15,12 +15,12 @@
 | ✅ | Start the branch, settle how to check a moving frog | An agent can look at the frog on your real screen |
 | ✅ | Task 4: all the artwork | [One picture of every pose](evidence/milestone-2/pose-sheet.png). Built, reviewed, fixed and checked. |
 | ✅ | Task 5: the frog moves on your screen | All five poses play in the real window. Built, reviewed, fixed and checked. |
-| ⛔ | **Checks on the real app** | R1 signing and R2 it runs: passed. R7 it looks right: drawings passed, real screen blocked. |
+| ✅ | **Checks on the real app** | R1 signing, R2 it runs and R7 it looks right: all passed |
 | ✅ | · Build the M2 app from one exact commit | Done, 105 tests pass |
-| ⛔ | · App evaluator looks at each pose on your real screen | Only the sitting frog so far; waiting for your answer |
+| ✅ | · Each pose on your real screen | You watched all five: "all good" |
 | ✅ | Review of the whole milestone | The code is sound. Two mistakes in my records. |
 | ✅ | · Records corrected, then checked by another agent | Done |
-| ⛔ | **[Pull request 2](https://github.com/emaoo/desktop-frog/pull/2)** | A draft until the real-screen check is settled. **Your turn:** look at the poses, make three choices, then merge. |
+| ⛔ | **[Pull request 2](https://github.com/emaoo/desktop-frog/pull/2)** | **Your turn:** merge it |
 
 ### The whole project
 
@@ -54,10 +54,10 @@ States: `not started`, `building`, `in review`, `fixing`, `waiting for owner`, `
 | Task 4: All the artwork | `m2-artwork` | done | `517c224` | `62a92c8` | 1 | M1 merged | – |
 | Task 5: The frog moves on the screen | `m2-artwork` | done | `45f71df` | `a94b05a` | 1 | Task 4 | – |
 | M2 step 1: app commit and builds | `m2-artwork` | done | – | `531c78f` | – | Tasks 4–5 | App commit is `531c78f` |
-| M2 step 2: app evaluation, R1, R2, R7 | `m2-artwork` | waiting for owner | `531c78f` | `531c78f` | 0 | M2 step 1 | R1 and R2 passed. R7 blocked: the capture tool reported a user interrupt. Ask the owner before capturing again. |
+| M2 step 2: app evaluation, R1, R2, R7 | `m2-artwork` | done | `531c78f` | `531c78f` | 0 | M2 step 1 | R1, R2 and R7 passed, R7's moving poses by the owner's eye. Ask the owner before capturing the screen again. |
 | M2 step 3: milestone review | `m2-artwork` | done | `0548cb4` | `a7f0b69` | 1 | M2 step 1 | – |
-| M2 steps 4–6: evidence, pull request, tell the owner | `m2-artwork` | done | – | – | – | M2 step 3 | [Pull request 2](https://github.com/emaoo/desktop-frog/pull/2), a draft titled [Blocked] |
-| M2 step 7: owner's approval of the look, and merge | `m2-artwork` | waiting for owner | – | – | – | R7 | Record `docs/evidence/milestone-2/owner-checks.md` results and the three choices. When R7 is settled, remove [Blocked] and mark the pull request ready. Only the owner merges. Start nothing from M3. |
+| M2 steps 4–6: evidence, pull request, tell the owner | `m2-artwork` | done | – | – | – | M2 step 3 | [Pull request 2](https://github.com/emaoo/desktop-frog/pull/2) |
+| M2 step 7: owner's approval of the look, and merge | `m2-artwork` | waiting for owner | – | – | – | R7 | Look approved; jump, heart and wink kept. Waiting for the merge. Only the owner merges. Start nothing from M3 until they have merged and said so. |
 | Task 6: The routine | `m3-routine` | not started | – | – | 0 | M2 merged | – |
 | Task 7: Priorities, naps and away sleep | `m3-routine` | not started | – | – | 0 | Task 6 | – |
 | Task 8: Connect the brain to the frog | `m3-routine` | not started | – | – | 0 | Task 7 | **Include in its brief:** let long waits be loose so the Mac can save power, which changes `Schedule` (T5-M4); the log checker starts at the last `started` (decision 7), survives a damaged line (T5-M9), and needs proof that the log was still being written (M2R-M10); make `--speed` and `--check-log` real; move test frogs out of sight (T3-M5, RR-M1, M2R-M9); tests must not leave stray files (T5-M13); say what replaces `normalLaunchPlaysSittingWithNoLog` and `aHiddenFrogStaysHiddenWhateverIsPlayed` (M2R-M8) |

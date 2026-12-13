@@ -1,4 +1,13 @@
-# R7. Looks right: blocked
+# R7. Looks right: passed, partly by the owner's eye
+
+**Added by the coordinator on Dec 13, after the owner's checks.** The evaluator's report below is unchanged. Everything it marks blocked is about seeing the moving poses on the real screen. The owner then watched all five poses there and said "all good". Nobody captured the screen again. Details: [owner-checks.md](owner-checks.md).
+
+The jump, the heart and the wink differ from the mockup or looked odd. The owner chose to keep all three, so they are **accepted by the owner**.
+
+---
+
+## The evaluator's report: blocked
+
 
 App commit `531c78f6bba5144e049ccf480d135b6675cb215d`. Checked 13 December 2026, 00:29 to 00:35.
 
