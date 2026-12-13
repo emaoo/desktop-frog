@@ -82,7 +82,8 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | | 00:16 | woken for fix round 1 | | Seven findings | Done, says all seven are fixed | 26 | 250,000 | 6 |
 | 16 | 00:09 | Reviewer, Task 5 | Opus | Check against plan, then quality | **Approved:** 11 Minor | 15 | 164,000 | 7 |
 | 17 | 00:23 | Re-reviewer, Task 5 | Sonnet | Only the seven fixes, repeating the breaks | All fixed | 11 | 89,000 | 3 |
-| 18 | 00:28 | App evaluator, M2 | Opus | Look at the real app, without the builders' claims | Working | | | |
+| 18 | 00:28 | App evaluator, M2 | Opus | Look at the real app, without the builders' claims | R1, R2 passed; **R7 blocked** partway | 38 | 175,000 | 9 |
+| 19 | 00:37 | Milestone reviewer, M2 | Opus | The whole branch together | Working | | | |
 
 ## Each subagent, explained
 
@@ -238,8 +239,16 @@ The tables above are a summary. This section says what each agent was asked, wha
 #### 18. M2 app evaluator
 
 - **Asked to:** run the real test app and look at every pose on the owner's screen, comparing it with the approved artwork. It had to work out the expected pixels for itself instead of trusting the builders, and make a side-by-side picture for the owner.
-- **Found:** still working.
+- **Found:** every drawing matches the approved file exactly. It also found that the jump follows a different curve, which everyone before it had missed, the coordinator included.
+- **Blocked:** it saw only the still sitting frog on the real screen. Then the tool reported "user interrupt", which can mean that the owner stopped it. It stopped too, and asked.
+- **Why that mattered:** it could probably have tried again. But if someone says stop, or might have, the next move is theirs.
 - [Read the full transcript](../.superpowers/transcripts/18-m2-app-evaluator.md)
+
+#### 19. M2 milestone reviewer
+
+- **Asked to:** review all of M2 together, decide which postponed findings can't wait, and check whether the records claim more than the evidence shows.
+- **Found:** still working.
+- [Read the full transcript](../.superpowers/transcripts/19-m2-milestone-reviewer.md)
 
 ## Tools
 

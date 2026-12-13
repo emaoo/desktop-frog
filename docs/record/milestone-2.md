@@ -12,7 +12,7 @@ In date order. Every entry is something that happened: an agent started or retur
 
 | Looked at | Found |
 |---|---|
-| Task 4's positions and timings against `frog-poses.html` | All agree. The heart's fade becomes a hard cut halfway through, which the plan chose. |
+| Task 4's positions and timings against `frog-poses.html` | All agree. The heart's fade becomes a hard cut halfway through, which the plan chose. *Correction: the jump's start, top and landing agree, but its path between them is a different curve. The coordinator hadn't compared the path. The app evaluator found it.* |
 | Task 4's jump heights and redraw count against its own formula | Agree: 0, 13, 28, 30, 28, 13, 0 cells, and 37 redraws |
 | Task 4 against itself | Two gaps: which piece is drawn on top, and how the heart rises. See decisions 1 and 2. |
 | Task 5 against itself | Two gaps: a held jump ends after 3.2 s, and nothing would ever blink or croak in M2. See decisions 3 and 4. |
@@ -124,3 +124,21 @@ The coordinator looked at the pose sheet: every pose matches the reference, with
 **Decision by the coordinator:** *the owner's Frog stays open during the evaluation.* The plan says to ask them to hide or quit it, so that two frogs aren't mixed up. Why not now: the evaluator captures Frog Dev's window alone and tells windows apart by process, so they can't be confused, and the owner may be asleep. If wrong: the check is repeated with one frog.
 
 **Agent started: M2 app evaluator** (Opus). Assignment: R1, R2 and R7 on the real app, plus one picture of each pose beside the reference. It was told not to read the builders' or reviewers' reports, or the tests. Why this model: judging a look is harder than measuring.
+
+**Agent returned: M2 app evaluator.** Evidence: [R1](../evidence/milestone-2/r1-signing.md), [R2](../evidence/milestone-2/r2-running.md), [R7](../evidence/milestone-2/r7-looks-right.md), and the picture for the owner, [side-by-side.png](../evidence/milestone-2/side-by-side.png).
+
+| Check | Result |
+|---|---|
+| R1, signing | **Passed.** A tampered copy was rejected. |
+| R2, it really runs | **Passed.** On screen in 0.21 s, in the right place, with no Dock icon, other window or prompt. |
+| R7, the drawings | **Passed.** The evaluator worked out the pixels itself from the approved file and found 0 differences. |
+| R7, motion by the clock | **Passed.** No redraw missing, and none more than 14 thousandths of a second off. |
+| R7, seeing the poses on the real screen | **Blocked**, except the still sitting frog, which passed |
+
+**Why it's blocked:** while the evaluator was capturing, the screen-control tool answered "user interrupt". That can mean the owner stopped it, so the evaluator didn't try again or look for another way, and neither did the coordinator. The owner has to say whether captures may go on.
+
+**For the owner to accept or not:** the jump rises more slowly than in the reference, up to about 3 art pixels lower partway up; the heart appears and disappears at once instead of fading; and the crouching frog's right eye looks like a wink, which is in the approved drawing too.
+
+**Decision by the coordinator:** *the z's count as part of the sleeping pose*, so the window may stay large enough for all three. Why: the plan's window test says the same, and changing the window's size with every z would mean more work for the Mac. If wrong: the window changes size more often.
+
+**Agent started: M2 milestone reviewer** (Opus). Assignment: review the whole branch against the plan and design, read-only, and decide which deferred Minor findings must be fixed before merging. It doesn't depend on the blocked check.
