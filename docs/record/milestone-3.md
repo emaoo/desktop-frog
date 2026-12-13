@@ -175,3 +175,9 @@ Both lessons are now in the rules every later reviewer gets.
 **Fix round 1 of 5 started for the installer and startup gaps,** at 11:27. The same builder was woken with the findings word for word.
 
 **Asked the owner in chat,** at 11:12, for permission to use the screen for R2, R8 and R10. No answer yet; nothing that uses the screen starts without one.
+
+**Builder returned from fix round 1 of the installer and startup gaps,** at 11:52. Commits `6ec4bec` (the installer) and `d771098` (the menu). Claimed: 354 of 354 tests and 71 of 71 installer cases pass, the latter three times in a row. Two interruptions a fraction of a thousandth of a second apart lost the app in 4 of 60 tries with the old installer and in none of 260 with the new one.
+
+**Check (coordinator):** `scripts/test.sh` on `d771098` gave exit code 0 and "Test run with 354 tests passed". The owner's Frog is unchanged and not running.
+
+**Agent started: installer and startup re-reviewer** (Sonnet), at 11:53. Assignment: judge only the fourteen fixes, with interruptions at exact moments the tests don't use.

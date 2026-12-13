@@ -109,8 +109,9 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 28 | 08:40 | Reviewer, Task 8 | Opus | Check against plan, then quality | **Needs fixes:** 5 Important, 15 Minor | 36 | 210,000 | 30 |
 | 29 | 10:25 | Re-reviewer, Task 8 | Sonnet | Only the twenty fixes, repeating every break | All fixed, 5 new Minor | 42 | 174,000 | 22 |
 | 30 | 10:48 | Builder, installer and startup gaps | Sonnet | Four gaps from M1, and five leftovers from Task 8 | Done, with concerns | 61 | 234,000 | 23 |
-| | 11:27 | woken for fix round 1 | | Fourteen findings | *Working* | | | |
+| | 11:27 | woken for fix round 1 | | Fourteen findings | Done, says all fourteen are fixed | 22 | 289,000 | 25 |
 | 31 | 11:11 | Reviewer, installer and startup gaps | Opus | Check against the assignment, then quality | **Needs fixes:** 5 Important, 9 Minor | 24 | 157,000 | 15 |
+| 32 | 11:53 | Re-reviewer, installer and startup gaps | Sonnet | Only the fourteen fixes | *Working* | | | |
 
 ## Each subagent, explained
 
@@ -377,6 +378,7 @@ The tables above are a summary. This section says what each agent was asked, wha
 - **Did:** the installer now puts your old Frog back after any failure it can notice, also when it is interrupted. The menu now says when macOS refuses a startup change.
 - **Tests first, and it shows:** it wrote 43 installer tests and ran them against the old installer, where only 14 passed. With the new one all 46 pass, three times in a row. So you can see exactly what was unsafe before.
 - **A slip it reported itself:** while testing a deliberate break, one small test app landed just outside its own folder, still in the Mac's temporary folder. It did no harm and was removed.
+- **Woken to fix the reviewer's fourteen findings.** Its first test for the worst one passed on the old, faulty installer. A test that can't fail proves nothing, so it changed the test until the old installer lost the app in 4 of 60 tries. The fixed one lost it in none of 260.
 - [Read the full transcript](../.superpowers/transcripts/30-installer-builder.md)
 
 #### 31. Installer and startup reviewer
@@ -387,6 +389,12 @@ The tables above are a summary. This section says what each agent was asked, wha
 - **How it found them:** it attacked the moments *between* the tested ones, hundreds of times. It also broke the installer in seven ways of its own that no test noticed.
 - **It disagreed with the builder:** the builder wrote that one rule can't be tested without touching a real Frog. The reviewer showed how, by only listing what would be stopped.
 - [Read the full transcript](../.superpowers/transcripts/31-installer-reviewer.md)
+
+#### 32. Installer and startup re-reviewer
+
+- **Asked to:** judge only the fourteen fixes, and interrupt the installer at exact moments its tests don't use. It must also check whether a new cleaning step could delete something it shouldn't.
+- *Working.*
+- [Read the full transcript](../.superpowers/transcripts/32-installer-re-reviewer.md)
 
 ## Tools
 
