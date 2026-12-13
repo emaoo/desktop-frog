@@ -94,7 +94,8 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | # | When | Role | Model | Assignment | Result | Uses | Tokens | Minutes |
 |---|---|---|---|---|---|---|---|---|
 | 21 | 05:57 | Builder, Task 6 | Sonnet | The routine: what the frog does next, and when | Done | 17 | 101,000 | 7 |
-| 22 | 06:04 | Reviewer, Task 6 | Opus | Check against plan, then quality | *Working* | | | |
+| | 06:08 | woken for fix round 1 | | Six findings | *Working* | | | |
+| 22 | 06:04 | Reviewer, Task 6 | Opus | Check against plan, then quality | **Needs fixes:** 1 Important, 5 Minor | U22 | T22 | N22 |
 
 ## Each subagent, explained
 
@@ -283,7 +284,9 @@ The tables above are a summary. This section says what each agent was asked, wha
 #### 22. Task 6 reviewer
 
 - **Asked to:** compare the routine with the plan and design, then judge its quality, with breaks the builder didn't try. It was asked to look at uneven, real-life timing, because the builder's tests use whole seconds.
-- *Still working.*
+- **Found one Important problem, in a test helper.** The helper says it switches off the five-minute rule, and doesn't. It didn't matter yet, because that rule arrives in Task 7. But Task 7's builder would have seen 10 tests fail for no good reason, and might have bent the new rule to please them.
+- **Also found:** 12 of its 18 breaks went unnoticed. One reason is that every test starts the clock at zero, while a real Mac's clock starts at a large number.
+- **Why it matters:** it looked one task ahead. The helper is harmless by itself and wrong for what comes next.
 - [Read the full transcript](../.superpowers/transcripts/22-task-6-reviewer.md)
 
 ## Tools

@@ -61,3 +61,9 @@ In date order. Every entry is something that happened: an agent started or retur
 - It added two public pieces that weren't in the plan: `Timings.blinkGap(for:)`, and comparing two `Timings`. The reviewer is asked to judge them.
 
 **Agent started: Task 6 reviewer** (Opus), at 06:04. Assignment: check `877dec5..f1744a8` against the plan and design, then its quality, read-only, with its own breaks, and with uneven times like a real Mac's. Why this model: finding what someone missed is harder than following a detailed plan.
+
+**Agent returned: Task 6 reviewer.** Result: **needs fixes**. 0 Critical, 1 Important, 5 Minor, in the [review file](../reviews/milestone-3.md). It found no fault in how the frog behaves. The Important one is a test helper that claims to switch off the five-minute rule and doesn't. It proved this by adding the rule to its own copy: 10 tests failed.
+
+**Decision by the coordinator:** the five Minor findings are fixed in the same round. Why: Task 7 builds on these tests, and 10 unseen breaks in the frog's decisions are too many. If wrong: a slightly longer round.
+
+**Fix round 1 of 5 started for Task 6,** at 06:08. The same builder was woken with the findings word for word.
