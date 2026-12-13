@@ -151,3 +151,5 @@ One oddity, allowed by the design: opening Frog a second time brought it to the 
 **Records corrected** for MR-M2 and MR-M4: decision 3, the Task 2 reviewer's results, and the missing output in the R3 evidence.
 
 **Fix round 1 of 5 started for the milestone review.** The Task 3 builder was resumed to write the missing test. Only a test changes, so the app commit should still stand.
+
+**Paused at the owner's request**, because their battery is low. No new agents start until they return. Still running when this was written: the builder adding the test for MR-I1. Left to do in M1: re-check that fix, send the owner the by-eye checklist for R2, open the pull request, then R4–R6 with the owner.
