@@ -100,3 +100,9 @@ Both lessons are now in the rules every later reviewer gets.
 **Builder returned from Task 7 fix round 1.** Commit `ca59529`. Claimed: 185 of 185 tests pass from a clean build, both of the reviewer's breaks and 15 new ones are caught, and the 200 simulated days now include calls between checks and late checks. It added one exemption to that test and said so. The re-reviewer is asked whether the exemption hides anything.
 
 **Agent started: Task 7 re-reviewer** (Sonnet), at 06:52. Assignment: judge only the seven fixes, running every break the findings name.
+
+**Agent returned: Task 7 re-reviewer.** Result: all seven fixed, nothing new broken, two new Minor notes. It ran every break the findings name on its own copy. One of its own breaks first passed; it found that the break was wrong, redid it, and it was caught.
+
+**Task 7 done**, after one fix round. Reviewed up to `ca59529`.
+
+**Agent started: Task 8 builder** (Sonnet), at 06:57. Assignment, in three parts with a commit each: move test frogs out of sight and stop stray files; let long waits be loose; then connect the brain to the real app, with the log, the log checker and `--speed`. It may open Frog Dev for a few minutes to measure it. It may not capture the screen, click or type.

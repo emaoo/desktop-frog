@@ -23,8 +23,8 @@ It judged the builder's two extras: comparing `Timings` is justified, and `blink
 
 | ID | Where | Finding | State |
 |---|---|---|---|
-| T6-M6 | `BrainRoutineTests` | The limits for blink gaps are looser than their comment says | Goes to Task 7 |
-| T6-M7 | `BrainRoutineTests` | One check in a helper is already settled by the lines before it | Goes to Task 7 |
+| T6-M6 | `BrainRoutineTests` | The limits for blink gaps are looser than their comment says | **Fixed** in `44085f1`, seen by Task 7's reviewer |
+| T6-M7 | `BrainRoutineTests` | One check in a helper is already settled by the lines before it | **Fixed** in `44085f1`, seen by Task 7's reviewer |
 
 It confirmed the builder's claim that one break ("the level read for 60 s earlier") changes nothing: 900,000 comparisons, no difference.
 
@@ -34,10 +34,19 @@ The reviewer wrote its own model of the owner's rules from the design and compar
 
 | ID | Where | Finding | State |
 |---|---|---|---|
-| T7-I1 | `BrainLifetimeTests`, `BrainPriorityTests` | Two one-line mistakes would let the routine cut a jump or a drag short, against the owner's top rule, and no test would notice. The code is right today. | In fix round 1 |
-| T7-I2 | `Brain` | Letting go when the frog wasn't being dragged should do nothing, but it can wake the frog or end its activity a moment early | In fix round 1 |
-| T7-M1 | `Brain` | After a click, that second's input may not be counted | In fix round 1 |
-| T7-M2 | `Brain` | Each time the Mac wakes, up to a second of awake time isn't counted toward the next croak | In fix round 1 |
-| T7-M3 | `Brain` | The steps are numbered differently from the design's | In fix round 1 |
-| T7-M4 | `BrainLifetimeTests` | In the simulated days, every click lands exactly on a check and no check is ever late | In fix round 1 |
-| T7-M5 | Both test files | A repeated filter and two badly indented lines | In fix round 1 |
+| T7-I1 | `BrainLifetimeTests`, `BrainPriorityTests` | Two one-line mistakes would let the routine cut a jump or a drag short, against the owner's top rule, and no test would notice. The code is right today. | **Fixed** in `ca59529`, confirmed by a new reviewer |
+| T7-I2 | `Brain` | Letting go when the frog wasn't being dragged should do nothing, but it can wake the frog or end its activity a moment early | **Fixed** in `ca59529`, confirmed by a new reviewer |
+| T7-M1 | `Brain` | After a click, that second's input may not be counted | **Fixed** in `ca59529`, confirmed by a new reviewer |
+| T7-M2 | `Brain` | Each time the Mac wakes, up to a second of awake time isn't counted toward the next croak | **Fixed** in `ca59529`, confirmed by a new reviewer |
+| T7-M3 | `Brain` | The steps are numbered differently from the design's | **Fixed** in `ca59529`, confirmed by a new reviewer |
+| T7-M4 | `BrainLifetimeTests` | In the simulated days, every click lands exactly on a check and no check is ever late | **Fixed** in `ca59529`, confirmed by a new reviewer |
+| T7-M5 | Both test files | A repeated filter and two badly indented lines | **Fixed** in `ca59529`, confirmed by a new reviewer |
+
+## Task 7, re-review of fix round 1 (`62e406d..ca59529`): all seven fixed
+
+| ID | Where | Finding | State |
+|---|---|---|---|
+| T7-M6 | `BrainPriorityTests` | If a jump were broken, one test would crash the whole run instead of failing cleanly | Goes to Task 8 |
+| T7-M7 | `BrainLifetimeTests` | The simulated days alone wouldn't notice the five-minute rule being skipped for one check after a jump | Accepted: a test written for exactly that case does notice |
+
+It looked into the builder's exemption: it covers one check, after a jump, in a case that needs a check almost five minutes late. It hides nothing that another test doesn't catch.

@@ -82,6 +82,7 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 14 | 23:45 | Re-reviewer, Task 4 | Sonnet | Only the five fixes, repeating the breaks | All fixed | 10 | 82,000 | 2 |
 | 15 | 23:48 | Builder, Task 5 | Sonnet | Poses play on the screen, and the log | Done, with concerns | 76 | 207,000 | 19 |
 | | 00:16 | woken for fix round 1 | | Seven findings | Done, says all seven are fixed | 26 | 250,000 | 6 |
+| 27 | 06:57 | Builder, Task 8 | Sonnet | Connect the brain to the app; log checker; leftovers | *Working* | | | |
 | 16 | 00:09 | Reviewer, Task 5 | Opus | Check against plan, then quality | **Approved:** 11 Minor | 15 | 164,000 | 7 |
 | 17 | 00:23 | Re-reviewer, Task 5 | Sonnet | Only the seven fixes, repeating the breaks | All fixed | 11 | 89,000 | 3 |
 | 18 | 00:28 | App evaluator, M2 | Opus | Look at the real app, without the builders' claims | R1, R2 passed; **R7 blocked** partway | 38 | 175,000 | 9 |
@@ -326,8 +327,15 @@ The tables above are a summary. This section says what each agent was asked, wha
 #### 26. Task 7 re-reviewer
 
 - **Asked to:** judge only the seven fixes, run every break the findings name, and decide whether an exemption the builder added to the 200-day test could hide a real fault.
-- *Still working.*
+- **Found:** all seven are fixed, and the exemption is harmless: it covers a single check, in a case that needs the Mac to be almost five minutes late.
+- **Worth noticing:** one of its own breaks seemed to slip past the tests. It looked again and found that its break was wrong, not the test.
 - [Read the full transcript](../.superpowers/transcripts/26-task-7-re-reviewer.md)
+
+#### 27. Task 8 builder
+
+- **Asked to:** join the brain to the frog on the screen, so it finally lives by itself. It also builds the log that your two-hour session will use, and the checker that reads it. Most of the leftover work from M1 and M2 is in this task too.
+- *Still working.*
+- [Read the full transcript](../.superpowers/transcripts/27-task-8-builder.md)
 
 ## Tools
 
