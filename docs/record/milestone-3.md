@@ -164,4 +164,4 @@ Both lessons are now in the rules every later reviewer gets.
 
 **Check (coordinator):** `scripts/test.sh` on `25d4d7f` gave exit code 0 and "Test run with 351 tests passed". The owner's Frog is the same one as before the builder started: same folder, build `1dd277c`, not running.
 
-**Agent started: installer and startup reviewer** (Opus), at 11:13. Assignment: check `6ecdad7..25d4d7f` against the assignment, then its quality, read-only. Why the most capable model: this script could delete something of the owner's.
+**Agent started: installer and startup reviewer** (Opus), at 11:11. Assignment: check `6ecdad7..25d4d7f` against the assignment, then its quality, read-only. Why the most capable model: this script could delete something of the owner's.

@@ -109,7 +109,7 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 28 | 08:40 | Reviewer, Task 8 | Opus | Check against plan, then quality | **Needs fixes:** 5 Important, 15 Minor | 36 | 210,000 | 30 |
 | 29 | 10:25 | Re-reviewer, Task 8 | Sonnet | Only the twenty fixes, repeating every break | All fixed, 5 new Minor | 42 | 174,000 | 22 |
 | 30 | 10:48 | Builder, installer and startup gaps | Sonnet | Four gaps from M1, and five leftovers from Task 8 | Done, with concerns | 61 | 234,000 | 23 |
-| 31 | 11:13 | Reviewer, installer and startup gaps | Opus | Check against the assignment, then quality | *Working* | | | |
+| 31 | 11:11 | Reviewer, installer and startup gaps | Opus | Check against the assignment, then quality | *Working* | | | |
 
 ## Each subagent, explained
 

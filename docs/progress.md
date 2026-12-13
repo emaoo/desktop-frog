@@ -2,7 +2,7 @@
 
 ## Right now
 
-*Updated Dec 13, 11:13*
+*Updated Dec 13, 11:11*
 
 **Working on:** milestone 3, "A life of its own". All three building tasks are done: the frog now lives by itself. The installer and startup fixes are built, so that installing can't lose your old Frog, and are now being reviewed.
 
