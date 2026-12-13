@@ -106,3 +106,7 @@ The coordinator looked at the pose sheet: every pose matches the reference, with
 **Decision by the coordinator:** seven of the Minor findings are fixed now. T5-M11 is the main reason: it breaks something the owner was told they could rely on, and M3's build will be installed before Task 10 would restore it. The others are short and protect the startup setting and the timer that later tasks build on. One is accepted and three are deferred to named tasks. If wrong: one extra round.
 
 **Fix round 1 of 5 started for Task 5.** The same builder was resumed with the findings word for word.
+
+**Builder returned from Task 5 fix round 1.** Commit `a94b05a`. Claimed: 105 of 105 tests pass from a clean build, with no warnings or stray messages, and each of 15 breaks is caught. It saw the lost-frog fault fail in a test first. Hide then Show, or opening the app again, now finds the corner of the current screen. A frog opened with no screen attached appears once there is one. It added the timer measurement it had left out, and said so.
+
+**Agent started: Task 5 re-reviewer** (Sonnet). Assignment: judge only the seven fixes, repeat the breaks on its own copy, and trace every combination of hiding, showing and missing screens.

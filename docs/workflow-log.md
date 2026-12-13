@@ -79,8 +79,9 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 13 | 23:34 | Reviewer, Task 4 | Opus | Check against plan, then quality | **Approved:** 10 Minor | 11 | 125,000 | 4 |
 | 14 | 23:45 | Re-reviewer, Task 4 | Sonnet | Only the five fixes, repeating the breaks | All fixed | 10 | 82,000 | 2 |
 | 15 | 23:48 | Builder, Task 5 | Sonnet | Poses play on the screen, and the log | Done, with concerns | 76 | 207,000 | 19 |
-| | 00:16 | woken for fix round 1 | | Seven findings | Working | | | |
+| | 00:16 | woken for fix round 1 | | Seven findings | Done, says all seven are fixed | 26 | 250,000 | 6 |
 | 16 | 00:09 | Reviewer, Task 5 | Opus | Check against plan, then quality | **Approved:** 11 Minor | 15 | 164,000 | 7 |
+| 17 | 00:23 | Re-reviewer, Task 5 | Sonnet | Only the seven fixes, repeating the breaks | Working | | | |
 
 ## Each subagent, explained
 
@@ -215,6 +216,7 @@ The tables above are a summary. This section says what each agent was asked, wha
 - **Did:** built it, with 98 tests passing and about 50 deliberate breaks. Nine went unnoticed at first, so it strengthened those tests. It then ran all five poses in the real test app and measured them.
 - **Found by running it for real:** macOS's ordinary timer made the jump play at 24 pictures a second instead of 30. No test with a made-up clock could have shown that. It switched to a stricter timer.
 - **Doubt:** it asked for that timer to be looked at closely, so agent 16 was told to.
+- **Woken once, to fix seven findings** from agent 16. It also owned up to the measurement it had left out.
 - [Read the full transcript](../.superpowers/transcripts/15-task-5-builder.md)
 
 #### 16. Task 5 reviewer
@@ -224,6 +226,12 @@ The tables above are a summary. This section says what each agent was asked, wha
 - **Most useful catch:** Hide then Show no longer rescued a frog lost with an unplugged monitor. The owner had been told in M1 to use exactly that.
 - **What came of it:** seven of its eleven Minor findings went back to agent 15.
 - [Read the full transcript](../.superpowers/transcripts/16-task-5-reviewer.md)
+
+#### 17. Task 5 re-reviewer
+
+- **Asked to:** judge only the seven fixes by repeating the breaks, and work through every combination of hiding, showing and missing screens, since that is the only part that changes what the frog does.
+- **Found:** still working.
+- [Read the full transcript](../.superpowers/transcripts/17-task-5-re-reviewer.md)
 
 ## Tools
 
