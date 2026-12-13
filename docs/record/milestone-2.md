@@ -180,3 +180,5 @@ The coordinator looked at the pose sheet: every pose matches the reference, with
 **For later checks that read macOS's log:** it labelled the owner's own Frog "FrogDev" once. Tell the two apart by process number, not by that name.
 
 **Waiting for the owner:** merging pull request 2. Nothing from M3 starts until they have merged and said to start it.
+
+**Merged by the owner** on Dec 13 at 05:45 as `12e1635`. They then asked for M3 in a new conversation. `progress.md` still said M2 was waiting for the merge; that was corrected on `m3-routine`. **M2 is done.**

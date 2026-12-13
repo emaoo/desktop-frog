@@ -1,0 +1,51 @@
+# Milestone 3: A life of its own
+
+In date order. Every entry is something that happened: an agent started or returned, a skill loaded, a decision, a finding or a check.
+
+## 2026-12-13
+
+**Started** after the owner merged M2 as `12e1635` and asked for M3 in a new conversation. The local `main` was 29 commits behind GitHub; it was updated, and branch `m3-routine` was made from it.
+
+**Skill loaded: `superpowers:subagent-driven-development`.** Why: the owner named it, and the plan is built around it.
+
+**Check: is the recorded state true?** Yes. 105 of 105 tests pass on `12e1635`, every finished task has commits and a clean review on file, the M2 app commit still stands, and no pull request is open. No Frog was running, and nobody opened one.
+
+**Check: scan for conflicts in Tasks 6 to 8 (coordinator).**
+
+| Looked at | Found |
+|---|---|
+| Task 6 against itself | One gap: how to measure "half of the last 2 minutes" when fewer seconds have been seen. Decision 12. |
+| Task 7 against itself | Three gaps. After a long pause, "finish the jump" and "fall asleep" could both happen in one check, though the plan allows one change. `dropped` must lead to sitting, yet the five-minute rule comes after it. Nothing says what a Mac wake does during a jump, or when the frog is already sitting. Decisions 13 to 16. |
+| Task 8 against itself | Four gaps. The checker couldn't see a frog that got stuck, because it only looked at activities that ended by themselves. It would wrongly object to an away sleep after the Mac wakes, or when the app opens with nobody there. "Extends the limit" had no exact meaning. Clicks arrive only in Task 9, so nothing could start a jump. Decisions 17 to 21 and 24. |
+| Tasks 6 and 7 share `Brain`, `Timings` | Consistent. Task 6's test with no input already sets `awayAfter` high enough to survive Task 7. |
+| Tasks 6, 7 and 8 share `Brain`, `BrainEvent` | One gap: the log needs the idle time the brain really uses, and the brain didn't offer it. Decision 13. |
+| Tasks 5 and 8 share `Schedule`, `EventLog`, `AppParts`, `Launcher`, two tests | Known, from M2's reviews. They're in Task 8's assignment. Decisions 22 and 23. |
+| Anything the plan demands that a reviewer would call a fault | Nothing |
+
+**Decisions by the coordinator.** Numbering continues from M2; decisions 1 to 11 still apply.
+
+12. *The owner's activity is the share of the seconds the frog has actually seen in the last two minutes.* Why: checks run slightly more than a second apart, so there are never quite 120 of them. If wrong: a one-line change.
+13. *The brain remembers when the owner last did something, and that moment never moves backward.* Input, a click, a drag, a drop and the Mac waking each move it forward. It also tells the log how long the owner has been idle. Why: macOS may count the hours the Mac was asleep as idle time, and a check can come just before the "Mac woke" message. If wrong: a small change in one place.
+14. *One check makes at most one activity change.* Only a click may return two: the end of a finished jump, and the new one. Why: the plan's test says so, and a frog that flickers through states looks broken. If wrong: the second change comes a second later.
+15. *When the Mac wakes while the frog sits, that is reported as a new sitting period.* During a jump, the jump finishes first. Why: otherwise the sitting would look too long to the log checker. If wrong: one extra line in a log.
+16. *A click or drag works in away sleep too. A drag that starts during a jump is ignored, and so is a drop without a drag.* Why: the design says the hand interrupts anything, and nothing interrupts a jump. If wrong: Task 9 can change it, and its row in `progress.md` says so.
+17. *The log also says when the routine began, every change and croak, and "alive" once a minute.* Silence longer than that is a violation. Why: without it, a log that stopped would look like a frog that did nothing wrong (M2R-M10). If wrong: a few extra lines.
+18. *The checker also objects to any activity that lasts too long, however it ended, even if it never did.* Why: a stuck frog would otherwise pass. If wrong: nothing lost.
+19. *A late check moves only the upper limits of the activity it happened in, by the largest gap minus the 2 seconds already allowed.* Why: adding up many gaps would excuse too much. If wrong: a stricter or looser limit in one place.
+20. *If the app opens when nobody has been there for five minutes, the away sleep that follows at once is fine.* Why: the idle time was already long. Any other late start is still a violation.
+21. *A line that can't be read counts as a violation, and the rest is still checked.* Why: a missing line might have shown a fault (T5-M9). `napsWithInput` counts naps that had input and weren't ended by it; `awaySleeps` counts those that began and ended with the owner's return. Why: that is exactly what R9 needs to see.
+22. *Whoever asks for a wait says how loose it may be.* Jumps stay exact; the once-a-second check gets 0.1 s; other pictures get a tenth of their wait, up to 0.1 s (T5-M4). If wrong: numbers in two places.
+23. *`--speed` is still refused together with `--show-pose` or `--pose-sheet`,* where it would do nothing. Why: an option that silently does nothing misleads.
+24. *The app gets a `clicked()` that nothing calls until Task 9.* Why: Task 8 must prove that a jump ends on time. If wrong: Task 9 replaces it. **In M3, clicking the frog does nothing.**
+25. *If macOS refuses a startup change, the menu item says so the next time it opens* (T3-M4). Why: a pop-up window would take the keyboard. If wrong: different words.
+26. *The four installer and startup gaps are a separate assignment after Task 8,* with their own review. Why: they touch other files, and must be done before the owner is asked to install.
+
+**Where the work left over from M1 and M2 goes**
+
+| Finding | Assignment |
+|---|---|
+| T5-M4 loose waits; T5-M9 and decision 7, reading a damaged or continued log; M2R-M10 proof that the log was alive; MR-M2 `--speed`; `--check-log` | Task 8 |
+| T3-M5, RR-M1, M2R-M9 test frogs out of sight; T5-M13 stray files; M2R-M8 what replaces two old tests | Task 8, as a separate commit |
+| T1-M3, T1-M8, MR-M3 installer; T3-M4 startup setting | Installer and startup gaps |
+| What to do if a monitor is unplugged and the frog is lost: choose Hide, then Show | M3's pull request |
+| Decision 9: if the owner may have stopped something, close the app and ask | Every assignment that opens the app |

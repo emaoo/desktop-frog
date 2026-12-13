@@ -26,3 +26,4 @@ The [workflow log](workflow-log.md) lists every subagent, skill and tool used, w
 
 - [Milestone 1: On the screen](record/milestone-1.md)
 - [Milestone 2: Alive](record/milestone-2.md)
+- [Milestone 3: A life of its own](record/milestone-3.md)
