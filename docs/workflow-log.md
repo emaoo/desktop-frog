@@ -77,7 +77,7 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 12 | 23:20 | Builder, Task 4 | Sonnet | All the artwork and animation | Done, with concerns | 39 | 164,000 | 14 |
 | | 23:39 | woken for fix round 1 | | Five findings | Done, says all five are fixed | 17 | 207,000 | 6 |
 | 13 | 23:34 | Reviewer, Task 4 | Opus | Check against plan, then quality | **Approved:** 10 Minor | 11 | 125,000 | 4 |
-| 14 | 23:45 | Re-reviewer, Task 4 | Sonnet | Only the five fixes, repeating the breaks | All fixed | USE14 |
+| 14 | 23:45 | Re-reviewer, Task 4 | Sonnet | Only the five fixes, repeating the breaks | All fixed | 10 | 82,000 | 2 |
 | 15 | 23:48 | Builder, Task 5 | Sonnet | Poses play on the screen, and the log | Working | | | |
 
 ## Each subagent, explained
@@ -211,6 +211,7 @@ The tables above are a summary. This section says what each agent was asked, wha
 
 - **Asked to:** make the poses play in the real window. The frog should be redrawn only when its picture changes, so it stays light on the Mac. It also fixes three things left over from M1: a redraw must not bring back a hidden frog, the startup setting is greyed out in the test copy, and the development log starts working.
 - **Found:** still working.
+- [Read the full transcript](../.superpowers/transcripts/15-task-5-builder.md)
 
 ## Tools
 
