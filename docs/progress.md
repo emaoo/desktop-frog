@@ -2,9 +2,9 @@
 
 ## Right now
 
-*Updated Dec 13, 08:11*
+*Updated Dec 13, 08:40*
 
-**Working on:** milestone 3, "A life of its own". Task 8 is being built: it connects the frog's brain to the frog on your screen. The builder was stopped by the usage limit from 07:09 to 08:10 and has carried on. A test frog, Frog Dev, may appear on your screen for a few minutes.
+**Working on:** milestone 3, "A life of its own". Task 8 is built: the frog lives by itself on the screen. A separate agent is reviewing it.
 
 **Needs you:** nothing yet. Near the end I'll ask before using your screen and before installing anything.
 
@@ -60,7 +60,7 @@ States: `not started`, `building`, `in review`, `fixing`, `waiting for owner`, `
 | M2 step 7: owner's approval of the look, and merge | `m2-artwork` | done | – | – | – | R7 | Look approved; jump, heart and wink kept. Merged by the owner as `12e1635` |
 | Task 6: The routine | `m3-routine` | done | `877dec5` | `e10e21f` | 1 | M2 merged | – |
 | Task 7: Priorities, naps and away sleep | `m3-routine` | done | `07fd35c` | `ca59529` | 1 | Task 6 | – |
-| Task 8: Connect the brain to the frog | `m3-routine` | building | `0aed540` | – | 0 | Task 7 | **Include in its brief:** let long waits be loose so the Mac can save power, which changes `Schedule` (T5-M4); the log checker starts at the last `started` (decision 7), survives a damaged line (T5-M9), and needs proof that the log was still being written (M2R-M10); make `--speed` and `--check-log` real; move test frogs out of sight (T3-M5, RR-M1, M2R-M9); tests must not leave stray files (T5-M13); say what replaces `normalLaunchPlaysSittingWithNoLog` and `aHiddenFrogStaysHiddenWhateverIsPlayed` (M2R-M8). Also decisions 17 to 24. |
+| Task 8: Connect the brain to the frog | `m3-routine` | in review | `95e56be` | – | 0 | Task 7 | Review `95e56be..0aef665` |
 | Installer and startup gaps | `m3-routine` | not started | – | – | 0 | Task 8 | T1-M3, T1-M8, MR-M3 and T3-M4; decisions 25 and 26. Must be done and reviewed before asking the owner to install. Never touch the owner's installed Frog while testing. |
 | M3 end steps 1–7 | `m3-routine` | not started | – | – | 0 | Tasks 6–8, installer and startup gaps | **Ask in chat** before capturing or controlling the screen (R8, R10), and separately before installing or starting R9. M3's pull request repeats: if a monitor is unplugged and the frog is lost, choose Hide, then Show. Any agent using the screen: if the owner may have stopped it, close the app and ask (decision 9). |
 | Task 9: Clicking and dragging | `m4-touch` | not started | – | – | 0 | M3 merged | **Include in its brief:** a way to move the window without a new picture (M2R-M6); test a window that changes while the picture doesn't (T5-M6); test lifts below 0 and the window's height at low lifts (T4-M8); even with no lift the jump window is 88 points tall, because of the heart; connect `AppController.clicked()`; decide what a drag that begins during a jump does (M3 decision 16) |

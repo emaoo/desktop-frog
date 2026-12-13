@@ -103,7 +103,8 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 25 | 06:34 | Reviewer, Task 7 | Opus | Check against plan, then quality | **Needs fixes:** 2 Important, 5 Minor | 13 | 145,000 | 10 |
 | 26 | 06:52 | Re-reviewer, Task 7 | Sonnet | Only the seven fixes, running every break | All fixed | 18 | 94,000 | 5 |
 | 27 | 06:57 | Builder, Task 8 | Sonnet | Connect the brain to the app; log checker; leftovers | Cut off by the usage limit | 34 | | 12 |
-| | 08:11 | woken to continue | | The same task, from where it stopped | *Working* | | | |
+| | 08:11 | woken to continue | | The same task, from where it stopped | Done, with concerns | U27 | T27 | N27 |
+| 28 | 08:40 | Reviewer, Task 8 | Opus | Check against plan, then quality | *Working* | | | |
 
 ## Each subagent, explained
 
@@ -335,8 +336,17 @@ The tables above are a summary. This section says what each agent was asked, wha
 #### 27. Task 8 builder
 
 - **Asked to:** join the brain to the frog on the screen, so it finally lives by itself. It also builds the log that your two-hour session will use, and the checker that reads it. Most of the leftover work from M1 and M2 is in this task too.
-- *Still working.*
+- **Did:** the frog now lives by itself. It ran on your real screen for 200 seconds at 60 times the speed, and the checker read its log without finding a broken rule.
+- **Tested the whole chain:** it wrote out three and a half hours of made-up frog life, worked out by hand what the log should say, and compared.
+- **Cut off for an hour** by the usage limit. It was woken with its memory intact and carried on from its own unsaved work, after the coordinator had read through it.
+- **A slip it admitted:** for one part it wrote the code before the tests.
 - [Read the full transcript](../.superpowers/transcripts/27-task-8-builder.md)
+
+#### 28. Task 8 reviewer
+
+- **Asked to:** the same two-part review, and above all to try to fool the log checker: could a frog that breaks your rules still get "No rule broken"?
+- *Still working.*
+- [Read the full transcript](../.superpowers/transcripts/28-task-8-reviewer.md)
 
 ## Tools
 
