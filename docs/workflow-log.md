@@ -104,7 +104,8 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 26 | 06:52 | Re-reviewer, Task 7 | Sonnet | Only the seven fixes, running every break | All fixed | 18 | 94,000 | 5 |
 | 27 | 06:57 | Builder, Task 8 | Sonnet | Connect the brain to the app; log checker; leftovers | Cut off by the usage limit | 34 | | 12 |
 | | 08:11 | woken to continue | | The same task, from where it stopped | Done, with concerns | 33 | 292,000 | 19 |
-| 28 | 08:40 | Reviewer, Task 8 | Opus | Check against plan, then quality | *Working* | | | |
+| | 09:14 | woken for fix round 1 | | Twenty findings | *Working* | | | |
+| 28 | 08:40 | Reviewer, Task 8 | Opus | Check against plan, then quality | **Needs fixes:** 5 Important, 15 Minor | 36 | 210,000 | 30 |
 
 ## Each subagent, explained
 
@@ -345,7 +346,12 @@ The tables above are a summary. This section says what each agent was asked, wha
 #### 28. Task 8 reviewer
 
 - **Asked to:** the same two-part review, and above all to try to fool the log checker: could a frog that breaks your rules still get "No rule broken"?
-- *Still working.*
+- **Found five Important problems,** none of them in how the frog behaves. They were in the things meant to prove that it behaves:
+  - The test command often stopped early and still reported success. An old test, which opens the real menu, had been causing this since M1.
+  - The log checker said "No rule broken" about a frog that never fell asleep, and about one that could never wake up.
+- **How it noticed:** it counted. A complete run prints how many tests passed, and some runs didn't print that line.
+- **What came of it:** the coordinator repeated it (3 of 4 runs stopped early), then checked that every recorded result came from a complete run. They all did.
+- **The best one to read in M3.** The question "who checks the checker?" is the point of the whole process.
 - [Read the full transcript](../.superpowers/transcripts/28-task-8-reviewer.md)
 
 ## Tools

@@ -46,7 +46,25 @@ The reviewer wrote its own model of the owner's rules from the design and compar
 
 | ID | Where | Finding | State |
 |---|---|---|---|
-| T7-M6 | `BrainPriorityTests` | If a jump were broken, one test would crash the whole run instead of failing cleanly | Goes to Task 8 |
+| T7-M6 | `BrainPriorityTests` | If a jump were broken, one test would crash the whole run instead of failing cleanly | **Fixed** in `e95cf9c`, seen by Task 8's reviewer |
 | T7-M7 | `BrainLifetimeTests` | The simulated days alone wouldn't notice the five-minute rule being skipped for one check after a jump | Accepted: a test written for exactly that case does notice |
 
 It looked into the builder's exemption: it covers one check, after a jump, in a case that needs a check almost five minutes late. It hides nothing that another test doesn't catch.
+
+## Task 8, first review (`95e56be..0aef665`): needs fixes
+
+The frog itself behaves correctly everywhere the reviewer looked. The trouble is in what is meant to prove it: the test command and the log checker. The reviewer fooled the checker in several ways, and also ran 162 honest made-up lives through it, none of which it called bad.
+
+| ID | Where | Finding | State |
+|---|---|---|---|
+| T8-I1 | `AppControllerTests` | One test opens the real menu, which often ends the whole test run early. `swift test` then still reports success, even if tests had failed. **It has done this since milestone 1.** The coordinator repeated it: 3 of 4 runs stopped early. | In fix round 1 |
+| T8-I2 | `LogChecker` | A sleeping frog whose one-second check has died passes, because its animation keeps writing lines. It would never wake. | In fix round 1 |
+| T8-I3 | `LogChecker` | A frog that ignores the five-minute rule passes | In fix round 1 |
+| T8-I4 | `LogChecker` and its test | One impossible "late" line excuses everything, and the test for that checks nothing | In fix round 1 |
+| T8-I5 | `Routine` | No test would notice if blinks or croaks never reached the frog on the screen | In fix round 1 |
+| T8-M1 to M5 | `LogChecker` | Too lenient in five smaller ways: how a run begins, how often it croaks, unknown lines, the wrong `--speed`, and an impossible idle time | In fix round 1 |
+| T8-M6 to M8 | `Routine`, `LogChecker` | Three rare cases where an honest log would be called bad | In fix round 1 |
+| T8-M9 to M14 | Tests | Six gaps, two of them tests that could fail because the Mac is busy or someone types | In fix round 1 |
+| T8-M15 | `InputReader`, `Routine` | The same cleaning-up is done twice | In fix round 1 |
+
+**Does T8-I1 undo earlier results?** No. A run that stops early doesn't print the last line, "Test run with N tests passed". The coordinator looked up every recorded full run in M1, M2 and M3: each has that line. Breaks judged only by the exit code could be wrong, so Task 8's builder must redo any of those.

@@ -120,3 +120,16 @@ Both lessons are now in the rules every later reviewer gets.
 **Its concerns:** in the second part it wrote the code before the tests, against its instructions. How loose a timer really is can't be observed, only asked for. It settled three small questions itself: `--check-log` is refused together with options that make no sense beside it; a nap that ends without an input count is an unreadable line; and how long a silence one late check can explain. All go to the reviewer.
 
 **Agent started: Task 8 reviewer** (Opus), at 08:40. Assignment: check `95e56be..0aef665` against the plan and design, then its quality, read-only, above all whether the log checker could pass a bad log. Why: the checker is the evidence for the owner's two-hour session.
+
+**Agent returned: Task 8 reviewer.** Result: **needs fixes**. 0 Critical, 5 Important, 15 Minor, in the [review file](../reviews/milestone-3.md). It found no wrong behavior in the frog. It did find that the two things meant to catch wrong behavior could both be fooled.
+
+**Check: does the test command really stop early? (coordinator)** Yes. Four runs of `swift test` on unchanged code: exit code 0 every time, but only one printed its last line. The other three stopped after 299 to 301 tests. The cause is an old test that opens the real menu, from Task 3.
+
+**Check: does this undo any recorded result? (coordinator)** No. Every full run recorded in M1, M2 and M3 has the last line that only a complete run prints.
+
+**Decisions by the coordinator**
+
+27. *From now on a test run counts only if its last line says it passed.* A small script, `scripts/test.sh`, enforces that, and all agents and the milestone's end steps use it. Why: an exit code that says "success" after a failure is worse than no check. If wrong: one extra script.
+28. *The log checker must notice a frog that never sleeps, never wakes, or croaks at the wrong times.* So the "alive" lines also say what the frog is doing and how long the owner has been idle. Why: its verdict is the evidence for the owner's session. This goes beyond the plan's list of rules, but not beyond the design. If wrong: an honest log might be called bad, so at least 150 honest made-up lives are run through it.
+
+**Fix round 1 of 5 started for Task 8,** at 09:14. The same builder was woken with the findings word for word. It was told to load `superpowers:systematic-debugging` for the test command, because that skill fitted twice in M1 and M2 and wasn't loaded.
