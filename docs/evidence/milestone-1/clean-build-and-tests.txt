@@ -1,0 +1,100 @@
+Building for debugging...
+[0/9] Write sources
+[4/9] Write Frog-entitlement.plist
+[5/9] Write swift-version--1AB21518FC5DEDBE.txt
+[7/12] Compiling FrogArt Frame.swift
+[8/12] Compiling FrogArt Sprites.swift
+[9/12] Emitting module FrogArt
+[10/16] Compiling FrogBody Placement.swift
+[11/16] Emitting module FrogBody
+[12/16] Compiling FrogBody FrogView.swift
+[13/16] Compiling FrogBody FrogPanel.swift
+[14/23] Compiling FrogApp LoginItem.swift
+[15/23] Compiling FrogApp Launcher.swift
+[16/23] Compiling FrogApp LaunchOptions.swift
+[17/23] Compiling FrogApp AppParts.swift
+[18/23] Compiling FrogApp AppController.swift
+[19/23] Emitting module FrogApp
+[20/23] Compiling FrogApp FrogMenu.swift
+[21/25] Emitting module Frog
+[22/25] Compiling Frog main.swift
+[22/25] Write Objects.LinkFileList
+[23/25] Linking Frog
+[24/25] Applying Frog
+Build complete! (30.06s)
+[0/1] Planning build
+Building for debugging...
+[0/10] Write sources
+[1/10] /Users/eileenmao/Desktop/projects/desktop_pet/.build/arm64-apple-macosx/debug/FrogPackageTests.derived/runner.swift
+[1/10] Write sources
+[5/10] Write swift-version--1AB21518FC5DEDBE.txt
+[7/18] Compiling FrogBodyTests PlacementTests.swift
+[8/18] Compiling FrogBodyTests FrogViewTests.swift
+[9/18] Emitting module FrogBodyTests
+[10/18] Emitting module FrogArtTests
+[11/18] Compiling FrogArtTests SpritesTests.swift
+[12/18] Compiling FrogAppTests FrogMenuTests.swift
+[13/18] Compiling FrogAppTests Fakes.swift
+[14/18] Compiling FrogAppTests LaunchOptionsTests.swift
+[15/18] Compiling FrogAppTests AppControllerTests.swift
+[16/18] Emitting module FrogAppTests
+[17/20] Emitting module FrogPackageTests
+[18/20] Compiling FrogPackageTests runner.swift
+[18/20] Write Objects.LinkFileList
+[19/20] Linking FrogPackageTests
+Build complete! (3.46s)
+◇ Test run started.
+↳ Testing Library Version: 124.4
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test iconCoversExactlyTheArtRows() started.
+◇ Test hideAndQuitItemsCallTheirOwnClosures() started.
+◇ Test reopeningShowsAHiddenFrog() started.
+◇ Test needsApprovalOpensSettings() started.
+◇ Test normalLaunchHasNoDevelopmentOptions() started.
+◇ Test failureLeavesItOff() started.
+◇ Test hideBecomesShow() started.
+◇ Test frameBoundsCoverEveryLayer() started.
+◇ Test readsSpeedAndLog() started.
+◇ Test idleSpriteIsTwentyByFourteen() started.
+◇ Test launchShowsHidingRemovesAndReopeningRestoresTheWindow() started.
+◇ Test checkmarkFollowsTheRealSetting() started.
+◇ Test windowMovesButTheBodyDoesNot() started.
+◇ Test artMatchesTheApprovedReference() started.
+◇ Test choosingTurnsTheSettingOnThenOff() started.
+◇ Test startsBesideARightDock() started.
+◇ Test startsOnTheBottomEdgeWithALeftOrHiddenDock() started.
+◇ Test rejectsBadOptions(_:) started.
+◇ Test drawsEveryArtPixelRightWayUpAndSharp(scale:) started.
+◇ Test menuHasThreeItemsInOrder() started.
+◇ Test startsAboveABottomDock() started.
+◇ Test theMenuBarIconOpensTheMenu() started.
+✔ Test normalLaunchHasNoDevelopmentOptions() passed after 0.001 seconds.
+✔ Test windowMovesButTheBodyDoesNot() passed after 0.001 seconds.
+✔ Test readsSpeedAndLog() passed after 0.001 seconds.
+✔ Test startsOnTheBottomEdgeWithALeftOrHiddenDock() passed after 0.001 seconds.
+✔ Test startsBesideARightDock() passed after 0.001 seconds.
+✔ Test idleSpriteIsTwentyByFourteen() passed after 0.001 seconds.
+✔ Test frameBoundsCoverEveryLayer() passed after 0.001 seconds.
+✔ Test startsAboveABottomDock() passed after 0.001 seconds.
+◇ Passing 1 argument a → ["--what"] to rejectsBadOptions(_:)
+◇ Passing 1 argument a → ["--speed"] to rejectsBadOptions(_:)
+◇ Passing 1 argument a → ["--speed", "fast"] to rejectsBadOptions(_:)
+◇ Passing 1 argument a → ["--speed", "0"] to rejectsBadOptions(_:)
+◇ Passing 1 argument a → ["--speed", "-1"] to rejectsBadOptions(_:)
+◇ Passing 1 argument scale → 2 to drawsEveryArtPixelRightWayUpAndSharp(scale:)
+◇ Passing 1 argument scale → 1 to drawsEveryArtPixelRightWayUpAndSharp(scale:)
+✔ Test rejectsBadOptions(_:) passed after 0.001 seconds.
+✔ Test artMatchesTheApprovedReference() passed after 0.002 seconds.
+✔ Test needsApprovalOpensSettings() passed after 0.065 seconds.
+✔ Test failureLeavesItOff() passed after 0.126 seconds.
+✔ Test launchShowsHidingRemovesAndReopeningRestoresTheWindow() passed after 0.158 seconds.
+✔ Test iconCoversExactlyTheArtRows() passed after 0.161 seconds.
+✔ Test checkmarkFollowsTheRealSetting() passed after 0.160 seconds.
+✔ Test hideBecomesShow() passed after 0.161 seconds.
+✔ Test reopeningShowsAHiddenFrog() passed after 0.166 seconds.
+✔ Test hideAndQuitItemsCallTheirOwnClosures() passed after 0.251 seconds.
+✔ Test choosingTurnsTheSettingOnThenOff() passed after 0.366 seconds.
+✔ Test menuHasThreeItemsInOrder() passed after 0.366 seconds.
+✔ Test theMenuBarIconOpensTheMenu() passed after 1.271 seconds.
+✔ Test drawsEveryArtPixelRightWayUpAndSharp(scale:) passed after 1.340 seconds.
+✔ Test run with 22 tests passed after 1.340 seconds.
