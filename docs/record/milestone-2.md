@@ -112,3 +112,9 @@ The coordinator looked at the pose sheet: every pose matches the reference, with
 **Agent started: Task 5 re-reviewer** (Sonnet). Assignment: judge only the seven fixes, repeat the breaks on its own copy, and trace every combination of hiding, showing and missing screens.
 
 **Task 5's builder was stopped by the coordinator** after its work was committed. Reminders it had set for itself kept waking it, and it sent the same report three more times. Nothing was lost. Because a stopped agent misses the app's automatic safety check, the coordinator read its whole last change: only the fixes asked for, with no network use, no other programs started, and nothing touching the startup setting.
+
+**Agent returned: Task 5 re-reviewer.** Result: all seven findings fixed, nothing new broken, two new Minor notes. It repeated eight breaks on its own copy, and traced ten combinations of hiding, showing and missing screens.
+
+**Task 5 done**, after one fix round. Reviewed up to `a94b05a`. All of M2's tasks are built and reviewed.
+
+**Milestone step 1 started:** test from a clean build, then build both apps from the commit that contains this entry.

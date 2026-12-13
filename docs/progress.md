@@ -2,11 +2,11 @@
 
 ## Right now
 
-*Updated Dec 13, 00:23*
+*Updated Dec 13, 00:26*
 
-**Working on:** Milestone 2, Task 5: making the poses play on your real screen. It's built and approved by a reviewer. Seven small things it found are fixed, and another agent is checking those fixes. [See every pose](evidence/milestone-2/pose-sheet.png).
+**Working on:** Milestone 2, checks on the real app. All the building is done. I'm building the M2 app, and then an agent will compare each moving pose on your real screen with the approved artwork. [See every pose](evidence/milestone-2/pose-sheet.png).
 
-**Time left:** about an hour until the M2 pull request, if the reviews find nothing big. This is an estimate from how long M1's steps took.
+**Time left:** about 40 minutes until the M2 pull request, if the reviews find nothing big. This is an estimate from how long M1's steps took.
 
 **Needs you:** nothing until the M2 pull request.
 
@@ -16,11 +16,10 @@
 |---|---|---|
 | ✅ | Start the branch, settle how to check a moving frog | An agent can look at the frog on your real screen |
 | ✅ | Task 4: all the artwork | [One picture of every pose](evidence/milestone-2/pose-sheet.png). Built, reviewed, fixed and checked. |
-| 🔨 | **Task 5: the frog moves on your screen** | Poses play in the real window |
-| ✅ | · Builder writes it | Done, 98 tests pass, all five poses ran on the real screen |
-| ✅ | · New agent reviews it | Approved, 11 small findings |
-| 🔨 | · Seven of them fixed, then checked by another agent | Fixed; *being checked* |
-| ⬜ | Checks on the real app | R1 signing, R2 it runs, R7 it looks right |
+| ✅ | Task 5: the frog moves on your screen | All five poses play in the real window. Built, reviewed, fixed and checked. |
+| 🔨 | **Checks on the real app** | R1 signing, R2 it runs, R7 it looks right |
+| 🔨 | · Build the M2 app from one exact commit | *in progress* |
+| ⬜ | · App evaluator looks at each pose on your real screen | |
 | ⬜ | Review of the whole milestone | |
 | ⬜ | Pull request | **Your turn:** approve the look, then merge |
 
@@ -54,8 +53,12 @@ States: `not started`, `building`, `in review`, `fixing`, `waiting for owner`, `
 | M1 startup checks, R4–R6 | `m1-on-screen` | done | – | `1dd277c` | – | M1 pull request | All passed |
 | M1 step 7: owner's approval and merge | `m1-on-screen` | done | – | – | – | – | Merged by the owner as `0548cb4` |
 | Task 4: All the artwork | `m2-artwork` | done | `517c224` | `62a92c8` | 1 | M1 merged | – |
-| Task 5: The frog moves on the screen | `m2-artwork` | fixing | `45f71df` | `e47b47f` | 1 | Task 4 | Re-reviewer is checking `a94b05a` |
-| M2 end steps 1–7 | `m2-artwork` | not started | – | – | 0 | Tasks 4–5 | – |
+| Task 5: The frog moves on the screen | `m2-artwork` | done | `45f71df` | `a94b05a` | 1 | Task 4 | – |
+| M2 step 1: app commit and builds | `m2-artwork` | building | – | – | – | Tasks 4–5 | Coordinator is building and checking |
+| M2 step 2: app evaluation, R1, R2, R7 | `m2-artwork` | not started | – | – | 0 | M2 step 1 | – |
+| M2 step 3: milestone review | `m2-artwork` | not started | – | – | 0 | M2 step 2 | – |
+| M2 steps 4–6: evidence, pull request, tell the owner | `m2-artwork` | not started | – | – | – | M2 step 3 | – |
+| M2 step 7: owner's approval of the look, and merge | `m2-artwork` | not started | – | – | – | M2 pull request | Needs the owner |
 | Task 6: The routine | `m3-routine` | not started | – | – | 0 | M2 merged | – |
 | Task 7: Priorities, naps and away sleep | `m3-routine` | not started | – | – | 0 | Task 6 | – |
 | Task 8: Connect the brain to the frog | `m3-routine` | not started | – | – | 0 | Task 7 | – |
