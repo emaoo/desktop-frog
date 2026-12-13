@@ -2,9 +2,9 @@
 
 ## Right now
 
-*Updated Dec 12, 23:46*
+*Updated Dec 12, 23:48*
 
-**Working on:** Milestone 2, Task 4: drawing and animating every pose. It's built and approved by a reviewer. Five small things it found are fixed, and another agent is checking those fixes. [See every pose](evidence/milestone-2/pose-sheet.png).
+**Working on:** Milestone 2, Task 5: making the poses play on your real screen. A builder agent is writing it. [See every pose](evidence/milestone-2/pose-sheet.png).
 
 **Needs you:** nothing until the M2 pull request.
 
@@ -13,11 +13,11 @@
 | | Item | What you get |
 |---|---|---|
 | ✅ | Start the branch, settle how to check a moving frog | An agent can look at the frog on your real screen |
-| 🔨 | **Task 4: all the artwork** | Every pose, plus one picture showing them all |
-| ✅ | · Builder writes it | Done, 45 tests pass |
-| ✅ | · New agent reviews it | Approved, 10 small findings |
-| 🔨 | · Five of them fixed, then checked by another agent | Fixed; *being checked* |
-| ⬜ | Task 5: the frog moves on your screen | Poses play in the real window |
+| ✅ | Task 4: all the artwork | [One picture of every pose](evidence/milestone-2/pose-sheet.png). Built, reviewed, fixed and checked. |
+| 🔨 | **Task 5: the frog moves on your screen** | Poses play in the real window |
+| 🔨 | · Builder writes it | *in progress* |
+| ⬜ | · New agent reviews it | |
+| ⬜ | · Fixes, if needed, checked by another agent | |
 | ⬜ | Checks on the real app | R1 signing, R2 it runs, R7 it looks right |
 | ⬜ | Review of the whole milestone | |
 | ⬜ | Pull request | **Your turn:** approve the look, then merge |
@@ -51,8 +51,8 @@ States: `not started`, `building`, `in review`, `fixing`, `waiting for owner`, `
 | M1 steps 4–6: evidence, pull request, tell the owner | `m1-on-screen` | done | – | – | – | M1 step 3 | [Pull request 1](https://github.com/emaoo/desktop-frog/pull/1) |
 | M1 startup checks, R4–R6 | `m1-on-screen` | done | – | `1dd277c` | – | M1 pull request | All passed |
 | M1 step 7: owner's approval and merge | `m1-on-screen` | done | – | – | – | – | Merged by the owner as `0548cb4` |
-| Task 4: All the artwork | `m2-artwork` | fixing | `517c224` | `e088e02` | 1 | M1 merged | Re-reviewer is checking `62a92c8` |
-| Task 5: The frog moves on the screen | `m2-artwork` | not started | – | – | 0 | Task 4 | – |
+| Task 4: All the artwork | `m2-artwork` | done | `517c224` | `62a92c8` | 1 | M1 merged | – |
+| Task 5: The frog moves on the screen | `m2-artwork` | building | `5202560` | – | 0 | Task 4 | Builder is working |
 | M2 end steps 1–7 | `m2-artwork` | not started | – | – | 0 | Tasks 4–5 | – |
 | Task 6: The routine | `m3-routine` | not started | – | – | 0 | M2 merged | – |
 | Task 7: Priorities, naps and away sleep | `m3-routine` | not started | – | – | 0 | Task 6 | – |

@@ -77,7 +77,8 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 12 | 23:20 | Builder, Task 4 | Sonnet | All the artwork and animation | Done, with concerns | 39 | 164,000 | 14 |
 | | 23:39 | woken for fix round 1 | | Five findings | Done, says all five are fixed | 17 | 207,000 | 6 |
 | 13 | 23:34 | Reviewer, Task 4 | Opus | Check against plan, then quality | **Approved:** 10 Minor | 11 | 125,000 | 4 |
-| 14 | 23:45 | Re-reviewer, Task 4 | Sonnet | Only the five fixes, repeating the breaks | Working | | | |
+| 14 | 23:45 | Re-reviewer, Task 4 | Sonnet | Only the five fixes, repeating the breaks | All fixed | USE14 |
+| 15 | 23:48 | Builder, Task 5 | Sonnet | Poses play on the screen, and the log | Working | | | |
 
 ## Each subagent, explained
 
@@ -202,8 +203,14 @@ The tables above are a summary. This section says what each agent was asked, wha
 #### 14. Task 4 re-reviewer
 
 - **Asked to:** judge only the five fixes, by repeating the breaks on its own copy and by reading the picture's labels as someone who has never seen it.
-- **Found:** still working.
+- **Found:** all five are fixed. Every break now makes a test fail, and it could read every label.
+- **Worth noticing:** one of its breaks seemed to pass at first. It checked, and its edit hadn't changed anything, so it did it again properly. A check that didn't really run looks the same as one that passed.
 - [Read the full transcript](../.superpowers/transcripts/14-task-4-re-reviewer.md)
+
+#### 15. Task 5 builder
+
+- **Asked to:** make the poses play in the real window. The frog should be redrawn only when its picture changes, so it stays light on the Mac. It also fixes three things left over from M1: a redraw must not bring back a hidden frog, the startup setting is greyed out in the test copy, and the development log starts working.
+- **Found:** still working.
 
 ## Tools
 

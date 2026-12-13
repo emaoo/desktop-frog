@@ -74,3 +74,14 @@ The coordinator looked at the pose sheet: every pose matches the reference, with
 **The workflow log was extended in a side chat.** The owner asked there for more explanation and a link to each agent's transcript. The coordinator found the uncommitted change, traced it to the side chat before keeping it, and will write every new agent up the same way. Transcripts stay on the owner's Mac.
 
 **Agent started: Task 4 re-reviewer** (Sonnet). Assignment: judge only T4-M1 to T4-M5, repeating the breaks on its own copy. Why this model: the change is small and the questions are specific.
+
+**Agent returned: Task 4 re-reviewer.** Result: all five findings fixed, nothing new broken. It repeated each break on its own copy, and regenerated the pose sheet to an identical file. One of its own breaks first did nothing; it noticed and redid it.
+
+**Task 4 done**, after one fix round. Reviewed up to `62a92c8`.
+
+**More decisions for Task 5 (coordinator)**
+
+7. *The log adds to an existing file* instead of replacing it, and each run begins with `started`. Why: a crash and restart shouldn't erase the evidence. If wrong: Task 8's log checker must skip to the last `started`.
+8. *The greyed-out startup item in Frog Dev reads "Open When Mac Starts (Not in Frog Dev)".* Why: a greyed item with no reason looks broken.
+
+**Agent started: Task 5 builder** (Sonnet). Assignment: play the poses in the real window, the development log, `--show-pose`, and the M1 leftovers MR-M1, MR-M2 (`--log`), MR-M5 and T1-M6. Why this model: the plan gives the interfaces and tests in detail.
