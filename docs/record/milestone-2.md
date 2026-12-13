@@ -160,3 +160,7 @@ The coordinator looked at the pose sheet: every pose matches the reference, with
 **Agent returned: M2 records re-checker.** Result: all six corrections are right, every link works, and the owner's checklist would work as written. It worked out the jump's numbers again for itself and they agree. It found seven small wording mistakes in the corrections, which the coordinator fixed: the length of time Frog Dev stayed up, the time of the interrupt, "about" for the jump's numbers, the blink times at the laptop, "hangs in the air", an old table, and the question for the owner, which hadn't mentioned what happened after the interrupt. No other agent has checked that last round of wording.
 
 **Milestone review done**, after one fix round. R7 on the real screen is still blocked, so the pull request opens as a draft.
+
+**Draft pull request opened:** <https://github.com/emaoo/desktop-frog/pull/2>, with the milestone reviewer's findings as a comment. Checked just before: 105 of 105 tests pass, the app commit still stands, Frog Dev and the saved M2 copy pass `check-app.sh`, the installed Frog is unchanged, and the repository is private. It's a draft because R7 on the real screen is blocked.
+
+**Waiting for the owner:** the poses on the real screen, by their own eyes or by allowing captures; three choices about the look; then approval and merging. Nothing from M3 starts until then.

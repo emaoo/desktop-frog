@@ -84,9 +84,9 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 16 | 00:09 | Reviewer, Task 5 | Opus | Check against plan, then quality | **Approved:** 11 Minor | 15 | 164,000 | 7 |
 | 17 | 00:23 | Re-reviewer, Task 5 | Sonnet | Only the seven fixes, repeating the breaks | All fixed | 11 | 89,000 | 3 |
 | 18 | 00:28 | App evaluator, M2 | Opus | Look at the real app, without the builders' claims | R1, R2 passed; **R7 blocked** partway | 38 | 175,000 | 9 |
-| 19 | 00:37 | Milestone reviewer, M2 | Opus | The whole branch together | Cut off partway | | | |
+| 19 | 00:37 | Milestone reviewer, M2 | Opus | The whole branch together | Cut off partway | 27 | | |
 | | 03:12 | woken to finish | | Continue the same review | **Ready with fixes:** 2 Important, 10 Minor | 12 | 270,000 | 3 |
-| 20 | 03:16 | Re-checker, M2 records | Sonnet | Only the corrected records and the owner's checklist | All corrections right; 7 small wording points | USE20 |
+| 20 | 03:16 | Re-checker, M2 records | Sonnet | Only the corrected records and the owner's checklist | All corrections right; 7 small wording points | 38 | 140,000 | 3 |
 
 ## Each subagent, explained
 
@@ -283,6 +283,24 @@ The tables above are a summary. This section says what each agent was asked, wha
 ### Used by subagents
 
 Nearly everything went through terminal commands: 152 of 168 uses in M1. The rest were 15 file reads and 1 file edit. None could start another agent; their assignments forbade it.
+
+### Used in milestone 2, from 23:16 on Dec 12 to the pull request
+
+| Tool | Coordinator | Subagents | Used for |
+|---|---|---|---|
+| Terminal commands (`Bash`) | 55 | 267 | Almost everything |
+| Start an agent (`Agent`) | 9 | 0 | Agents 12 to 20 |
+| Message an agent (`SendMessage`) | 3 | 0 | Two fix rounds, and continuing the review that was cut off |
+| Task list (`update_plan`) | 9 | 0 | The progress list under the messages |
+| View a file (`Read`) | 3 | 16 | Mostly assignments and pictures |
+| Wait for something (`Monitor`) | 0 | 20 | Agent 15 waiting for test runs. Its leftover waits later kept waking it. |
+| Screen control | 8 | 6 | Finding out how to see the frog, then looking at it |
+| Built-in browser | 0 | 9 | Looking at the approved artwork |
+| Send a file to the owner (`SendUserFile`) | 2 | 0 | The pose sheet and the side-by-side picture |
+| Load a skill (`Skill`) | 0 | 1 | Agent 18 |
+| Other | 6 | 1 | Finding tools, listing agents, stopping an agent, opening a pane |
+
+**Skill that fitted and wasn't loaded in M2:** `superpowers:systematic-debugging`, again, for finding out why the screen-control tool couldn't see the frog. The coordinator did test its guesses one at a time, which is what the skill teaches, but without loading it.
 
 ### Used in planning
 
