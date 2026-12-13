@@ -82,7 +82,6 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 14 | 23:45 | Re-reviewer, Task 4 | Sonnet | Only the five fixes, repeating the breaks | All fixed | 10 | 82,000 | 2 |
 | 15 | 23:48 | Builder, Task 5 | Sonnet | Poses play on the screen, and the log | Done, with concerns | 76 | 207,000 | 19 |
 | | 00:16 | woken for fix round 1 | | Seven findings | Done, says all seven are fixed | 26 | 250,000 | 6 |
-| 27 | 06:57 | Builder, Task 8 | Sonnet | Connect the brain to the app; log checker; leftovers | *Working* | | | |
 | 16 | 00:09 | Reviewer, Task 5 | Opus | Check against plan, then quality | **Approved:** 11 Minor | 15 | 164,000 | 7 |
 | 17 | 00:23 | Re-reviewer, Task 5 | Sonnet | Only the seven fixes, repeating the breaks | All fixed | 11 | 89,000 | 3 |
 | 18 | 00:28 | App evaluator, M2 | Opus | Look at the real app, without the builders' claims | R1, R2 passed; **R7 blocked** partway | 38 | 175,000 | 9 |
@@ -102,7 +101,8 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 24 | 06:18 | Builder, Task 7 | Sonnet | Priorities, naps, away sleep | Done, with one concern | 30 | 155,000 | 16 |
 | | 06:45 | woken for fix round 1 | | Seven findings | Done, says all seven are fixed | 12 | 193,000 | 7 |
 | 25 | 06:34 | Reviewer, Task 7 | Opus | Check against plan, then quality | **Needs fixes:** 2 Important, 5 Minor | 13 | 145,000 | 10 |
-| 26 | 06:52 | Re-reviewer, Task 7 | Sonnet | Only the seven fixes, running every break | *Working* | | | |
+| 26 | 06:52 | Re-reviewer, Task 7 | Sonnet | Only the seven fixes, running every break | All fixed | 18 | 94,000 | 5 |
+| 27 | 06:57 | Builder, Task 8 | Sonnet | Connect the brain to the app; log checker; leftovers | *Working* | | | |
 
 ## Each subagent, explained
 
