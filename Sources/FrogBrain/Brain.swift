@@ -4,12 +4,15 @@ import Foundation
 /// the time, the seconds since input and the random seed are handed to it.
 public struct Brain: Sendable {
     public private(set) var activity: Activity = .sitting
+    /// When the current jump ends, so the app can check then. Nil except during a jump.
+    public private(set) var jumpEndsAt: TimeInterval?
 
     private let timings: Timings
     private var random: SeededRandom
     private var meter: ActivityMeter
     private var lastTick: TimeInterval
-    private var activityEnd: TimeInterval
+    private var lastSign: TimeInterval?     // the owner's last sign; it never moves backward
+    private var activityEnd: TimeInterval   // infinity for everything that doesn't end by itself
     private var nextBlink: TimeInterval?
     private var awakeSinceCroak = 0.0       // awake seconds counted toward the next croak
     private var croakGap: TimeInterval
@@ -27,19 +30,94 @@ public struct Brain: Sendable {
     /// Call about once a second. A late tick still gives at most one change,
     /// one blink and one croak, and the next ones are timed from now.
     public mutating func tick(now: TimeInterval, secondsSinceInput: TimeInterval) -> [BrainEvent] {
+        advance(.none, at: now, secondsSinceInput: secondsSinceInput)
+    }
+
+    // The owner's hand and the Mac waking. Each one is a sign of the owner.
+    public mutating func clicked(now: TimeInterval) -> [BrainEvent] { advance(.click, at: now) }
+    public mutating func dragBegan(now: TimeInterval) -> [BrainEvent] { advance(.dragBegan, at: now) }
+    public mutating func dropped(now: TimeInterval) -> [BrainEvent] { advance(.drop, at: now) }
+    /// The lid opened. Nothing happens during a drag.
+    public mutating func macWoke(now: TimeInterval) -> [BrainEvent] {
+        activity == .dragging ? [] : advance(.macWoke, at: now)
+    }
+
+    /// Seconds since the owner's last sign, as the brain counts them. Zero before it has seen any.
+    public func idle(at now: TimeInterval) -> TimeInterval {
+        lastSign.map { max(0, now - $0) } ?? 0
+    }
+
+    private enum Hand { case none, click, dragBegan, drop, macWoke }
+
+    /// Every entry point comes here. The order is the priority:
+    /// a jump that is over, the owner's hand, the five-minute rule, the routine, then blinks and croaks.
+    /// A call changes the activity once, except that the end of a jump may come with the change that follows it.
+    private mutating func advance(_ hand: Hand, at now: TimeInterval, secondsSinceInput: TimeInterval? = nil) -> [BrainEvent] {
         let elapsed = max(0, now - lastTick)
         lastTick = now
-        meter.record(hadInput: secondsSinceInput <= elapsed, at: now)
+        noteOwner(at: now, secondsSinceInput: secondsSinceInput, elapsed: elapsed)
+        // Time in the activity that is ending still counts as awake or not. A Mac asleep is neither.
+        if Brain.isAwake(activity), hand != .macWoke { awakeSinceCroak += elapsed }
 
         var events: [BrainEvent] = []
-        // Time spent in the activity that is ending still counts as awake or not.
-        if Brain.isAwake(activity) { awakeSinceCroak += elapsed }
+        var changed = finishJump(at: now, &events)
+        changed = apply(hand, at: now, &events) || changed
+        if !changed { applyFiveMinuteRule(at: now, &events) }
+        endRoutineActivity(at: now, &events)
+        blinkAndCroak(at: now, &events)
+        return events
+    }
 
-        if now >= activityEnd {
-            let next = Brain.choose(after: activity, level: meter.level(at: now), timings: timings, using: &random)
-            events.append(.changed(from: activity, to: next, reason: .timeUp))
-            start(next, at: now)
+    /// Moves the owner's last sign forward. A tick says it as seconds since input; a hand call is the sign itself.
+    private mutating func noteOwner(at now: TimeInterval, secondsSinceInput: TimeInterval?, elapsed: TimeInterval) {
+        guard let raw = secondsSinceInput else { lastSign = max(lastSign ?? now, now); return }
+        lastSign = max(lastSign ?? now - raw, now - raw)
+        meter.record(hadInput: raw <= elapsed, at: now)
+    }
+
+    /// 1. A jump that is over.
+    private mutating func finishJump(at now: TimeInterval, _ events: inout [BrainEvent]) -> Bool {
+        guard let end = jumpEndsAt, now >= end else { return false }
+        begin(.sitting, because: .jumpEnded, at: now, &events)
+        return true
+    }
+
+    /// 2. The owner's hand works in any activity but a jump or a drag already under way.
+    private mutating func apply(_ hand: Hand, at now: TimeInterval, _ events: inout [BrainEvent]) -> Bool {
+        let underWay = activity == .jumping || activity == .dragging
+        switch hand {
+        case .none: return false
+        case .click: guard !underWay else { return false }; begin(.jumping, because: .clicked, at: now, &events)
+        case .dragBegan: guard !underWay else { return false }; begin(.dragging, because: .dragBegan, at: now, &events)
+        case .drop: guard activity == .dragging else { return false }; begin(.sitting, because: .dropped, at: now, &events)
+        case .macWoke:
+            meter.clear()
+            guard activity != .jumping else { return false }    // the jump carries on
+            begin(.sitting, because: .macWoke, at: now, &events)
         }
+        return true
+    }
+
+    /// 3. Five minutes without input sends the frog to sleep at once, and any input wakes it.
+    private mutating func applyFiveMinuteRule(at now: TimeInterval, _ events: inout [BrainEvent]) {
+        let away = idle(at: now) >= timings.awayAfter
+        switch activity {
+        case .sitting, .laptop, .nap: if away { begin(.awaySleep, because: .ownerAway, at: now, &events) }
+        case .awaySleep: if !away { begin(.sitting, because: .ownerReturned, at: now, &events) }
+        case .jumping, .dragging: break
+        }
+    }
+
+    /// 4. The routine waits for the activity to finish. Only the routine activities have an end, and
+    /// starting anything gives it a new one, so this can't follow another change in the same call.
+    private mutating func endRoutineActivity(at now: TimeInterval, _ events: inout [BrainEvent]) {
+        guard now >= activityEnd else { return }
+        let next = Brain.choose(after: activity, level: meter.level(at: now), timings: timings, using: &random)
+        begin(next, because: .timeUp, at: now, &events)
+    }
+
+    /// 5. Last, so they belong to the activity the frog is in now.
+    private mutating func blinkAndCroak(at now: TimeInterval, _ events: inout [BrainEvent]) {
         if let due = nextBlink, now >= due {
             events.append(.blink)
             nextBlink = timings.blinkGap(for: activity).map { now + random.uniform(in: $0) }
@@ -49,7 +127,6 @@ public struct Brain: Sendable {
             awakeSinceCroak = 0
             croakGap = random.uniform(in: timings.croakGap)
         }
-        return events
     }
 
     /// Picks the next routine activity from sitting, laptop and nap, never `after`, by the weights.
@@ -66,9 +143,15 @@ public struct Brain: Sendable {
         return offered[offered.count - 1]
     }
 
-    private mutating func start(_ new: Activity, at now: TimeInterval) {
+    /// Starts `new` and gives it its own end, dropping the old one.
+    private mutating func begin(_ new: Activity, because reason: Reason, at now: TimeInterval, _ events: inout [BrainEvent]) {
+        events.append(.changed(from: activity, to: new, reason: reason))
         activity = new
-        activityEnd = now + random.uniform(in: timings.activityLength)
+        switch new {
+        case .sitting, .laptop, .nap: activityEnd = now + random.uniform(in: timings.activityLength)
+        case .awaySleep, .jumping, .dragging: activityEnd = .infinity
+        }
+        jumpEndsAt = new == .jumping ? now + timings.jumpLength : nil
         nextBlink = timings.blinkGap(for: new).map { now + random.uniform(in: $0) }
     }
 

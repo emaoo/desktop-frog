@@ -49,6 +49,15 @@ struct BrainDriver {
         return brain.tick(now: now, secondsSinceInput: idle)
     }
 
+    /// A call such as `clicked` made at the next tick time. It counts as input
+    /// unless `isInput` is false (the Mac waking is not the owner's doing).
+    @discardableResult
+    mutating func hand(isInput: Bool = true, _ call: (inout Brain, TimeInterval) -> [BrainEvent]) -> [BrainEvent] {
+        now += tick
+        if isInput { lastInput = now }
+        return call(&brain, now)
+    }
+
     /// Runs `ticks` ticks. `input` gets the tick number (1 for the first);
     /// `observe` gets the time, the activity before the tick, and the tick's events.
     mutating func run(ticks: Int, input: (Int) -> Bool = { _ in false },
