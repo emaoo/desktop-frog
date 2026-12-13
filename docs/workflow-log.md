@@ -99,8 +99,9 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 23 | 06:13 | Re-reviewer, Task 6 | Sonnet | Only the six fixes, repeating the breaks | All fixed, after being sent back | 9 | 87,000 | 3 |
 | | 06:16 | woken to finish | | Four breaks it hadn't run | Each is noticed | 3 | 92,000 | 1 |
 | 24 | 06:18 | Builder, Task 7 | Sonnet | Priorities, naps, away sleep | Done, with one concern | 30 | 155,000 | 16 |
-| | 06:45 | woken for fix round 1 | | Seven findings | *Working* | | | |
+| | 06:45 | woken for fix round 1 | | Seven findings | Done, says all seven are fixed | U24b | T24b | N24b |
 | 25 | 06:34 | Reviewer, Task 7 | Opus | Check against plan, then quality | **Needs fixes:** 2 Important, 5 Minor | 13 | 145,000 | 10 |
+| 26 | 06:52 | Re-reviewer, Task 7 | Sonnet | Only the seven fixes, running every break | *Working* | | | |
 
 ## Each subagent, explained
 
@@ -310,6 +311,7 @@ The tables above are a summary. This section says what each agent was asked, wha
 - **Did:** put the whole order of priority in one place in the code, where the steps can be read top to bottom. The 200 random days run in about 3 seconds.
 - **Breaks:** about 26, including swapping each neighboring pair of rules. Two went unnoticed at first. One of them would have counted the hours the Mac slept as time the frog was awake.
 - **Doubt:** part of the 200-day test uses the same rule as the code it tests, so both could be wrong together. Agent 25 was told.
+- **Woken once, to fix seven findings** from agent 25. Its 200 random days now also have clicks between checks, and checks that come late.
 - [Read the full transcript](../.superpowers/transcripts/24-task-7-builder.md)
 
 #### 25. Task 7 reviewer
@@ -320,6 +322,12 @@ The tables above are a summary. This section says what each agent was asked, wha
 - **Why it matters:** right today isn't the same as protected tomorrow, and Task 9 will change this code's surroundings.
 - **A good one to read,** to see how a second, independent version of the same rules is used as a check.
 - [Read the full transcript](../.superpowers/transcripts/25-task-7-reviewer.md)
+
+#### 26. Task 7 re-reviewer
+
+- **Asked to:** judge only the seven fixes, run every break the findings name, and decide whether an exemption the builder added to the 200-day test could hide a real fault.
+- *Still working.*
+- [Read the full transcript](../.superpowers/transcripts/26-task-7-re-reviewer.md)
 
 ## Tools
 

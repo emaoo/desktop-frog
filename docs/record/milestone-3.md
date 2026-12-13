@@ -96,3 +96,7 @@ Both lessons are now in the rules every later reviewer gets.
 **Decision by the coordinator:** all seven are fixed now. A call that is ignored only notes that the owner is there (T7-I2). The exception for waking Macs is removed (T7-M2), because the app's clock stops while the Mac sleeps. If wrong: a croak comes up to a second early or late.
 
 **Fix round 1 of 5 started for Task 7,** at 06:45. The same builder was woken with the findings word for word.
+
+**Builder returned from Task 7 fix round 1.** Commit `ca59529`. Claimed: 185 of 185 tests pass from a clean build, both of the reviewer's breaks and 15 new ones are caught, and the 200 simulated days now include calls between checks and late checks. It added one exemption to that test and said so. The re-reviewer is asked whether the exemption hides anything.
+
+**Agent started: Task 7 re-reviewer** (Sonnet), at 06:52. Assignment: judge only the seven fixes, running every break the findings name.
