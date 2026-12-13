@@ -62,3 +62,9 @@ The coordinator looked at the pose sheet: every pose matches the reference, with
 - *The reference draws the dangling frog 5 pixels higher.* That only raised it inside its picture frame. Where a dragged frog goes is decided in Task 9.
 
 **Agent started: Task 4 reviewer** (Opus). Assignment: check `517c224..e088e02` against the plan and design, then its quality, read-only, and try breaks the builder didn't. Why this model: the timing has many edge cases.
+
+**Agent returned: Task 4 reviewer.** Result: **approved**. 0 Critical, 0 Important, 10 Minor, in the [review file](../reviews/milestone-2.md). It found no moment at which the picture and the "next change" time disagree, up to 100 million seconds. But 17 of the 19 breaks it tried passed the tests unseen, after the builder had tried about 50 of its own.
+
+**Decision by the coordinator:** five of the Minor findings are fixed now, although the task is approved. Why: the owner will judge the look from the pose sheet, so it should be complete and readable, and "the body must never shift" is a rule of the project. If wrong: one small extra round. The rest are deferred, each to a named place.
+
+**Fix round 1 of 5 started for Task 4.** The same builder was resumed with the five findings word for word.
