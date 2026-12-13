@@ -85,3 +85,18 @@ The coordinator looked at the pose sheet: every pose matches the reference, with
 8. *The greyed-out startup item in Frog Dev reads "Open When Mac Starts (Not in Frog Dev)".* Why: a greyed item with no reason looks broken.
 
 **Agent started: Task 5 builder** (Sonnet). Assignment: play the poses in the real window, the development log, `--show-pose`, and the M1 leftovers MR-M1, MR-M2 (`--log`), MR-M5 and T1-M6. Why this model: the plan gives the interfaces and tests in detail.
+
+## 2026-12-13
+
+**Agent returned: Task 5 builder.** Result: done, with concerns. Commit `e47b47f`. Claimed, not yet independently reviewed:
+
+- 98 of 98 tests pass from a clean build, with no warnings. The tests were written first, except for three added later, and the new launcher tests couldn't fail beforehand.
+- About 50 deliberate breaks, each now caught. Nine first went unnoticed, and the tests were strengthened.
+- All five poses ran in the real Frog Dev for 16 seconds or more each. Sitting draws nothing between blinks. The body's feet stay at the same point in every window size.
+- In the air, the frog is redrawn every 34 thousandths of a second, against 33.3 asked for, and the lateness doesn't add up: every landing is on time.
+
+**A problem found only by running it.** macOS's ordinary timer gave 24 redraws a second instead of 30, even with no slack allowed. The builder measured this and used a stricter timer, whose action still runs while a menu is open.
+
+**The coordinator's answers to its concerns:** the extra file `PoseDemo.swift` is accepted, because it keeps development timings away from the real ones. The timer goes to the reviewer. The menu on a real screen is for the owner to check.
+
+**Agent started: Task 5 reviewer** (Opus). Assignment: check `45f71df..e47b47f` against the plan and design, then its quality, read-only, with its own breaks. Why this model: timers and windows can go wrong in ways that tests on a quiet Mac don't show.

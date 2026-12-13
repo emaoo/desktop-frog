@@ -2,9 +2,11 @@
 
 ## Right now
 
-*Updated Dec 12, 23:48*
+*Updated Dec 13, 00:09*
 
-**Working on:** Milestone 2, Task 5: making the poses play on your real screen. A builder agent is writing it. [See every pose](evidence/milestone-2/pose-sheet.png).
+**Working on:** Milestone 2, Task 5: making the poses play on your real screen. It's built, and a new agent is reviewing it. [See every pose](evidence/milestone-2/pose-sheet.png).
+
+**Time left:** about an hour until the M2 pull request, if the reviews find nothing big. This is an estimate from how long M1's steps took.
 
 **Needs you:** nothing until the M2 pull request.
 
@@ -15,8 +17,8 @@
 | ✅ | Start the branch, settle how to check a moving frog | An agent can look at the frog on your real screen |
 | ✅ | Task 4: all the artwork | [One picture of every pose](evidence/milestone-2/pose-sheet.png). Built, reviewed, fixed and checked. |
 | 🔨 | **Task 5: the frog moves on your screen** | Poses play in the real window |
-| 🔨 | · Builder writes it | *in progress* |
-| ⬜ | · New agent reviews it | |
+| ✅ | · Builder writes it | Done, 98 tests pass, all five poses ran on the real screen |
+| 🔨 | · New agent reviews it | *in progress* |
 | ⬜ | · Fixes, if needed, checked by another agent | |
 | ⬜ | Checks on the real app | R1 signing, R2 it runs, R7 it looks right |
 | ⬜ | Review of the whole milestone | |
@@ -52,7 +54,7 @@ States: `not started`, `building`, `in review`, `fixing`, `waiting for owner`, `
 | M1 startup checks, R4–R6 | `m1-on-screen` | done | – | `1dd277c` | – | M1 pull request | All passed |
 | M1 step 7: owner's approval and merge | `m1-on-screen` | done | – | – | – | – | Merged by the owner as `0548cb4` |
 | Task 4: All the artwork | `m2-artwork` | done | `517c224` | `62a92c8` | 1 | M1 merged | – |
-| Task 5: The frog moves on the screen | `m2-artwork` | building | `5202560` | – | 0 | Task 4 | Builder is working |
+| Task 5: The frog moves on the screen | `m2-artwork` | in review | `45f71df` | – | 0 | Task 4 | Reviewer is checking `e47b47f` |
 | M2 end steps 1–7 | `m2-artwork` | not started | – | – | 0 | Tasks 4–5 | – |
 | Task 6: The routine | `m3-routine` | not started | – | – | 0 | M2 merged | – |
 | Task 7: Priorities, naps and away sleep | `m3-routine` | not started | – | – | 0 | Task 6 | – |

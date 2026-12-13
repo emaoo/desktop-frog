@@ -78,7 +78,8 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | | 23:39 | woken for fix round 1 | | Five findings | Done, says all five are fixed | 17 | 207,000 | 6 |
 | 13 | 23:34 | Reviewer, Task 4 | Opus | Check against plan, then quality | **Approved:** 10 Minor | 11 | 125,000 | 4 |
 | 14 | 23:45 | Re-reviewer, Task 4 | Sonnet | Only the five fixes, repeating the breaks | All fixed | 10 | 82,000 | 2 |
-| 15 | 23:48 | Builder, Task 5 | Sonnet | Poses play on the screen, and the log | Working | | | |
+| 15 | 23:48 | Builder, Task 5 | Sonnet | Poses play on the screen, and the log | Done, with concerns | 76 | 207,000 | 19 |
+| 16 | 00:09 | Reviewer, Task 5 | Opus | Check against plan, then quality | Working | | | |
 
 ## Each subagent, explained
 
@@ -210,8 +211,16 @@ The tables above are a summary. This section says what each agent was asked, wha
 #### 15. Task 5 builder
 
 - **Asked to:** make the poses play in the real window. The frog should be redrawn only when its picture changes, so it stays light on the Mac. It also fixes three things left over from M1: a redraw must not bring back a hidden frog, the startup setting is greyed out in the test copy, and the development log starts working.
-- **Found:** still working.
+- **Did:** built it, with 98 tests passing and about 50 deliberate breaks. Nine went unnoticed at first, so it strengthened those tests. It then ran all five poses in the real test app and measured them.
+- **Found by running it for real:** macOS's ordinary timer made the jump play at 24 pictures a second instead of 30. No test with a made-up clock could have shown that. It switched to a stricter timer.
+- **Doubt:** it asked for that timer to be looked at closely, so agent 16 was told to.
 - [Read the full transcript](../.superpowers/transcripts/15-task-5-builder.md)
+
+#### 16. Task 5 reviewer
+
+- **Asked to:** the same two-part review, with special attention to the timer, to what happens when the frog is hidden, and to what the log records. It chooses its own breaks.
+- **Found:** still working.
+- [Read the full transcript](../.superpowers/transcripts/16-task-5-reviewer.md)
 
 ## Tools
 
