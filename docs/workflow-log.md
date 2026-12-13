@@ -110,8 +110,9 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 29 | 10:25 | Re-reviewer, Task 8 | Sonnet | Only the twenty fixes, repeating every break | All fixed, 5 new Minor | 42 | 174,000 | 22 |
 | 30 | 10:48 | Builder, installer and startup gaps | Sonnet | Four gaps from M1, and five leftovers from Task 8 | Done, with concerns | 61 | 234,000 | 23 |
 | | 11:27 | woken for fix round 1 | | Fourteen findings | Done, says all fourteen are fixed | 22 | 289,000 | 25 |
+| | 12:11 | woken for fix round 2 | | Two small findings | *Working* | | | |
 | 31 | 11:11 | Reviewer, installer and startup gaps | Opus | Check against the assignment, then quality | **Needs fixes:** 5 Important, 9 Minor | 24 | 157,000 | 15 |
-| 32 | 11:53 | Re-reviewer, installer and startup gaps | Sonnet | Only the fourteen fixes | *Working* | | | |
+| 32 | 11:52 | Re-reviewer, installer and startup gaps | Sonnet | Only the fourteen fixes | All fixed, 2 new Minor | 35 | 117,000 | 18 |
 
 ## Each subagent, explained
 
@@ -393,7 +394,9 @@ The tables above are a summary. This section says what each agent was asked, wha
 #### 32. Installer and startup re-reviewer
 
 - **Asked to:** judge only the fourteen fixes, and interrupt the installer at exact moments its tests don't use. It must also check whether a new cleaning step could delete something it shouldn't.
-- *Working.*
+- **Did:** it interrupted the installer before nearly every line, then twice and three times in a row, more than 1,600 combinations. Your old Frog was never lost without a word.
+- **Found something the tests had missed:** the command for getting your old Frog back had a full stop stuck to its end. The test had only looked for the command, not tried it. The new test will paste it and run it.
+- **Honest about a gap:** one kind of interruption couldn't be tried on the script's first lines, and it says so.
 - [Read the full transcript](../.superpowers/transcripts/32-installer-re-reviewer.md)
 
 ## Tools

@@ -87,12 +87,21 @@ Reviewed `6ecdad7..25d4d7f`. **Needs fixes:** 0 Critical, 5 Important, 9 Minor. 
 
 | ID | Where | Finding | State |
 |---|---|---|---|
-| IG-I1 | `install.sh` | A second interruption right after the first, or one just after a failure, can leave no Frog and say nothing. 9 of 41 tries. | In fix round 1 |
-| IG-I2 | `install.sh` | If something else appears where Frog belongs during the swap, it is deleted without a word | In fix round 1 |
-| IG-I3 | `install.sh` | It can say "the running Frog was stopped" while it is still running | In fix round 1 |
-| IG-I4 | `FrogMenu` | If macOS refuses but the setting changed anyway, the menu says "Couldn't Change" | In fix round 1 |
-| IG-I5 | `test-install.sh` | The rule for which Frog to stop, as it will really run, has no test. The rule itself is right. | In fix round 1 |
-| IG-M1 to M8 | `install.sh` | A name clash with an old leftover, messages that leave something out, one more way to interrupt, leftovers that aren't mentioned, an unused variable | In fix round 1 |
-| IG-M9 | Tests | Seven breaks in the installer and one in the log checker that no test noticed | In fix round 1 |
+| IG-I1 | `install.sh` | A second interruption right after the first, or one just after a failure, can leave no Frog and say nothing. 9 of 41 tries. | Fixed in round 1, confirmed |
+| IG-I2 | `install.sh` | If something else appears where Frog belongs during the swap, it is deleted without a word | Fixed in round 1, confirmed |
+| IG-I3 | `install.sh` | It can say "the running Frog was stopped" while it is still running | Fixed in round 1, confirmed |
+| IG-I4 | `FrogMenu` | If macOS refuses but the setting changed anyway, the menu says "Couldn't Change" | Fixed in round 1, confirmed |
+| IG-I5 | `test-install.sh` | The rule for which Frog to stop, as it will really run, has no test. The rule itself is right. | Fixed in round 1, confirmed |
+| IG-M1 to M8 | `install.sh` | A name clash with an old leftover, messages that leave something out, one more way to interrupt, leftovers that aren't mentioned, an unused variable | Fixed in round 1, confirmed |
+| IG-M9 | Tests | Seven breaks in the installer and one in the log checker that no test noticed | Fixed in round 1, confirmed |
 
 **Cannot verify without touching the owner's Frog:** the real swap in `/Applications`. The reviewer compared that path with the tested one: only the place, one check of that place, and the wider rule for stopping a Frog differ.
+
+### Re-review of the installer and startup gaps
+
+Reviewed `f8e6702..d771098`. **All 14 fixed.** It placed single interruptions before nearly every line of the installer, then 720 pairs and 900 triples. Every time, the old Frog was back, the new one was in place and checked, or the message said where the old one was. Not covered: Ctrl-C before line 120 of the script, where the tests ran in a way that ignores it.
+
+| ID | Where | New finding, both Minor | State |
+|---|---|---|---|
+| IG-R1 | `install.sh` | The command for getting the old Frog back is printed with a full stop after it, so pasting it gives the wrong name | In fix round 2 |
+| IG-R2 | `install.sh` | If two installs run at the very same moment, one can delete the app the other just installed. The old Frog comes back. | In fix round 2 |

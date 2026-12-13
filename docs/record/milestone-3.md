@@ -181,3 +181,11 @@ Both lessons are now in the rules every later reviewer gets.
 **Check (coordinator):** `scripts/test.sh` on `d771098` gave exit code 0 and "Test run with 354 tests passed". The owner's Frog is unchanged and not running.
 
 **Agent started: installer and startup re-reviewer** (Sonnet), at 11:53. Assignment: judge only the fourteen fixes, with interruptions at exact moments the tests don't use.
+
+**Agent returned: installer and startup re-reviewer.** Result: all 14 fixed, two new Minor findings (IG-R1, IG-R2). More than 1,600 placed interruptions; the old Frog was never lost without a word.
+
+**Decision by the coordinator**
+
+31. *Both Minor findings are fixed before the owner is asked to install.* Why: the first one breaks the instruction the owner would need on the worst day. The re-reviewer's idea for the second wouldn't work, because the other install deletes the very file it would look for, so the builder is asked to compare the app's identity on disk. If wrong: one more short round.
+
+**Fix round 2 of 5 started for the installer and startup gaps,** at 12:11, with the same builder.
