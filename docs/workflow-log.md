@@ -81,7 +81,8 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 15 | 23:48 | Builder, Task 5 | Sonnet | Poses play on the screen, and the log | Done, with concerns | 76 | 207,000 | 19 |
 | | 00:16 | woken for fix round 1 | | Seven findings | Done, says all seven are fixed | 26 | 250,000 | 6 |
 | 16 | 00:09 | Reviewer, Task 5 | Opus | Check against plan, then quality | **Approved:** 11 Minor | 15 | 164,000 | 7 |
-| 17 | 00:23 | Re-reviewer, Task 5 | Sonnet | Only the seven fixes, repeating the breaks | All fixed | USE17 |
+| 17 | 00:23 | Re-reviewer, Task 5 | Sonnet | Only the seven fixes, repeating the breaks | All fixed | 11 | 89,000 | 3 |
+| 18 | 00:28 | App evaluator, M2 | Opus | Look at the real app, without the builders' claims | Working | | | |
 
 ## Each subagent, explained
 
@@ -233,6 +234,12 @@ The tables above are a summary. This section says what each agent was asked, wha
 - **Asked to:** judge only the seven fixes by repeating the breaks, and work through every combination of hiding, showing and missing screens, since that is the only part that changes what the frog does.
 - **Found:** all seven are fixed, and each break now fails a test within seconds. All ten combinations of hiding and showing make sense.
 - [Read the full transcript](../.superpowers/transcripts/17-task-5-re-reviewer.md)
+
+#### 18. M2 app evaluator
+
+- **Asked to:** run the real test app and look at every pose on the owner's screen, comparing it with the approved artwork. It had to work out the expected pixels for itself instead of trusting the builders, and make a side-by-side picture for the owner.
+- **Found:** still working.
+- [Read the full transcript](../.superpowers/transcripts/18-m2-app-evaluator.md)
 
 ## Tools
 

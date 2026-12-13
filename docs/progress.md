@@ -2,9 +2,9 @@
 
 ## Right now
 
-*Updated Dec 13, 00:26*
+*Updated Dec 13, 00:28*
 
-**Working on:** Milestone 2, checks on the real app. All the building is done. I'm building the M2 app, and then an agent will compare each moving pose on your real screen with the approved artwork. [See every pose](evidence/milestone-2/pose-sheet.png).
+**Working on:** Milestone 2, checks on the real app. All the building is done. The M2 app is built, and an agent is comparing each moving pose on your real screen with the approved artwork. [See every pose](evidence/milestone-2/pose-sheet.png).
 
 **Time left:** about 40 minutes until the M2 pull request, if the reviews find nothing big. This is an estimate from how long M1's steps took.
 
@@ -18,8 +18,8 @@
 | ✅ | Task 4: all the artwork | [One picture of every pose](evidence/milestone-2/pose-sheet.png). Built, reviewed, fixed and checked. |
 | ✅ | Task 5: the frog moves on your screen | All five poses play in the real window. Built, reviewed, fixed and checked. |
 | 🔨 | **Checks on the real app** | R1 signing, R2 it runs, R7 it looks right |
-| 🔨 | · Build the M2 app from one exact commit | *in progress* |
-| ⬜ | · App evaluator looks at each pose on your real screen | |
+| ✅ | · Build the M2 app from one exact commit | Done, 105 tests pass |
+| 🔨 | · App evaluator looks at each pose on your real screen | *in progress* |
 | ⬜ | Review of the whole milestone | |
 | ⬜ | Pull request | **Your turn:** approve the look, then merge |
 
@@ -54,8 +54,8 @@ States: `not started`, `building`, `in review`, `fixing`, `waiting for owner`, `
 | M1 step 7: owner's approval and merge | `m1-on-screen` | done | – | – | – | – | Merged by the owner as `0548cb4` |
 | Task 4: All the artwork | `m2-artwork` | done | `517c224` | `62a92c8` | 1 | M1 merged | – |
 | Task 5: The frog moves on the screen | `m2-artwork` | done | `45f71df` | `a94b05a` | 1 | Task 4 | – |
-| M2 step 1: app commit and builds | `m2-artwork` | building | – | – | – | Tasks 4–5 | Coordinator is building and checking |
-| M2 step 2: app evaluation, R1, R2, R7 | `m2-artwork` | not started | – | – | 0 | M2 step 1 | – |
+| M2 step 1: app commit and builds | `m2-artwork` | done | – | `531c78f` | – | Tasks 4–5 | App commit is `531c78f` |
+| M2 step 2: app evaluation, R1, R2, R7 | `m2-artwork` | in review | `531c78f` | – | 0 | M2 step 1 | Evaluator is working |
 | M2 step 3: milestone review | `m2-artwork` | not started | – | – | 0 | M2 step 2 | – |
 | M2 steps 4–6: evidence, pull request, tell the owner | `m2-artwork` | not started | – | – | – | M2 step 3 | – |
 | M2 step 7: owner's approval of the look, and merge | `m2-artwork` | not started | – | – | – | M2 pull request | Needs the owner |

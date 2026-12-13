@@ -118,3 +118,9 @@ The coordinator looked at the pose sheet: every pose matches the reference, with
 **Task 5 done**, after one fix round. Reviewed up to `a94b05a`. All of M2's tasks are built and reviewed.
 
 **Milestone step 1 started:** test from a clean build, then build both apps from the commit that contains this entry.
+
+**Check: milestone step 1 passed.** App commit `531c78f6bba5144e049ccf480d135b6675cb215d`. From a clean build, 105 of 105 tests pass with no warnings. Frog, Frog Dev and the saved M2 copy each pass all five lines of `check-app.sh`. The built app draws a pose sheet identical to the saved one. Complete output: [step-1-build-and-tests.txt](../evidence/milestone-2/step-1-build-and-tests.txt).
+
+**Decision by the coordinator:** *the owner's Frog stays open during the evaluation.* The plan says to ask them to hide or quit it, so that two frogs aren't mixed up. Why not now: the evaluator captures Frog Dev's window alone and tells windows apart by process, so they can't be confused, and the owner may be asleep. If wrong: the check is repeated with one frog.
+
+**Agent started: M2 app evaluator** (Opus). Assignment: R1, R2 and R7 on the real app, plus one picture of each pose beside the reference. It was told not to read the builders' or reviewers' reports, or the tests. Why this model: judging a look is harder than measuring.
