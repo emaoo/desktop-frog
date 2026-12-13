@@ -12,6 +12,23 @@ Accessibility and Screen Recording were both granted to Claude on the Mac. The t
 | `/Applications/Frog.app` | Same, after clearing old copies from macOS's registry and waiting 90 s | Same |
 | Listing apps that match "frog" | Same | Empty list |
 
+Frog Dev was checked before and after it was opened for the second row:
+
+```
+$ scripts/check-app.sh "build/Frog Dev.app" 1dd277c31524a43b9cae13e355b413d5ca0ece93
+PASS: signature is valid and sealed
+PASS: signed by an Apple Development authority
+PASS: has a team and is not ad hoc
+PASS: app settings are valid
+PASS: built from commit 1dd277c31524a43b9cae13e355b413d5ca0ece93
+$ scripts/check-running.sh FrogDev 1dd277c31524a43b9cae13e355b413d5ca0ece93
+PASS: exactly one FrogDev process is running
+PASS: running app was built from commit 1dd277c31524a43b9cae13e355b413d5ca0ece93
+PASS: process is running the program file now on disk
+PASS: process started after its program file was put there
+exit 0
+```
+
 The owner was never shown a request, so nothing was refused by them.
 
 What is known: macOS itself knows both apps. `lsappinfo` lists Frog Dev as running, with type `UIElement`, which means no Dock icon. Spotlight finds both. The tool's list of running apps held only ordinary apps with Dock icons.

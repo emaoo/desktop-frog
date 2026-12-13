@@ -41,15 +41,52 @@ Questions it left for the real screen: is the frog visible on a normal desktop, 
 |---|---|---|---|
 | T3-I1 | `FrogMenuTests`, `Fakes` | All tests pass even when choosing the startup item does nothing, in either direction. Shown by the reviewer, who disconnected each one. The app code is correct; the tests can't tell. | **Fixed** in `39417e8`, confirmed by a new reviewer |
 | T3-M1 | `FrogMenuTests` | Hide and Quit can be swapped and all tests still pass. The tests also bypass AppKit's way of choosing a menu item, which works reliably if the application object is created first (10 of 10 runs). | **Fixed** in `39417e8`, confirmed by a new reviewer |
-| T3-M2 | `AppControllerTests` | Hiding is checked by the app's own flag, not by whether the window is gone | Deferred; the app evaluator checks it on screen |
+| T3-M2 | `AppControllerTests` | Hiding is checked by the app's own flag, not by whether the window is gone | Raised to **Important** by the milestone reviewer, as MR-I1. It was first deferred on the promise that the app evaluator would check it on screen. That didn't happen. |
 | T3-M3 | `FrogMenu` | A rounding mistake draws the menu bar icon one pixel row too tall | **Fixed** in `39417e8`, confirmed by a new reviewer |
 | T3-M4 | `FrogMenu` | If macOS refuses a startup change, the owner sees only that the checkmark didn't change | Deferred |
 | T3-M5 | `AppControllerTests` | One test briefly shows a real frog on the screen | Deferred |
 
 On the builder's four concerns: the filled icon is acceptable, and the owner should judge its look; `@MainActor` is right; the other two are T3-M1 and T3-I1.
 
-Passed on to the app evaluator: hide the frog, open the app again, and expect one visible frog. Passed on to the owner's startup test: if the Dock isn't up yet at login, the frog could start lower than usual.
+Meant for the app evaluator: hide the frog, open the app again, and expect one visible frog. **This was never done**: the screen-control tool failed, and the coordinator left it off the evaluator's list. It is now covered by MR-I1 and the owner's checklist. Passed on to the owner's startup test: if the Dock isn't up yet at login, the frog could start lower than usual.
 
 ## Task 3, re-review of fix round 1 (`33fbcf2..39417e8`): all three fixed
 
 No new findings. The re-reviewer repeated the breaks on its own copy: turning on does nothing, turning off does nothing, Hide and Quit swapped, and the icon's row rounding removed. Each one made a test fail.
+
+## Milestone review of the whole branch (`f0c046c..c1554c2`): ready with fixes
+
+| ID | Where | Finding | State |
+|---|---|---|---|
+| MR-I1 | `AppControllerTests`, this file | No test shows that hiding removes the frog, or that opening the app again brings it back. The reviewer disconnected hiding and the test still passed. The record also said the evaluator would check this, and it never did. The app itself behaves correctly. | Fix round 1 |
+| MR-M1 | `FrogPanel` | Drawing the frog also brings it to the front, so any redraw would undo Hide. Harmless in M1, which draws only when showing. From Task 5 on, the next blink could bring a hidden frog back. | Must go in Task 5's brief |
+| MR-M2 | `Launcher`, `AppParts` | `--speed` and `--log` are accepted and do nothing, though decision 3 says an unbuilt option gives an error | Record corrected; code in the next app change |
+| MR-M3 | `install.sh` | If interrupted in the instant between moving the old app aside and putting the new one in, it leaves no Frog in Applications. The old app survives in a hidden folder. A failed first install also says "the old app was restored" when there wasn't one. | Deferred; must be fixed before M3's install, with T1-M8 |
+| MR-M4 | Records | Some claims had no saved evidence | Corrected |
+| MR-M5 | `LoginItem` | Frog Dev also offers "Open When Mac Starts". Choosing it there would give two frogs at login. | Must be fixed before the owner is shown M2 |
+
+### Its verdict on every deferred finding
+
+| ID | Verdict | Do it by |
+|---|---|---|
+| T3-M2 | **Fix before merge** | Now, as MR-I1 |
+| T1-M3, T1-M8, T3-M4 | Can wait | Before M3's install |
+| T1-M5 | Can wait | Tasks 4 and 8 |
+| T1-M6, T3-M5 | Can wait | Task 5 |
+| T2-M1 | Can wait | Task 4 |
+| T1-M4 | Can wait | No deadline; a half-made app is rejected by the checks |
+| T1-M7 | Closed | The fix for T1-I1 already catches it |
+
+### What it set aside, and the coordinator's answer
+
+| Set aside | Answer |
+|---|---|
+| A monitor is unplugged while Frog runs | Task 10. Until then, Hide then Show brings the frog back, and the pull request says so. |
+| The Dock isn't ready at login, so the frog starts too low | Added to the owner's startup steps |
+| Where the frog sits if the Dock hides itself | Covered by a geometry test; not seen on a real screen |
+| Hide then Show puts the frog back in the corner | Fine until Task 10 remembers its place |
+| No screen at all when Frog starts | Task 10 |
+| `install.sh` doesn't reopen Frog | Not asked for |
+| The menu bar icon is filled, not an outline | The owner decides, in the checklist |
+| The unexplained missed clicks in Task 2's review | R11–R13 in M4 use real clicks |
+| Whether the startup setting survives replacing the app | Check the menu after M3's install |

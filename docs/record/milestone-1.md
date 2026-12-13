@@ -26,7 +26,7 @@ In date order. Every entry is something that happened: an agent started or retur
 
 1. *Commit before checking the build.* Task 1's builder commits, then runs Step 7, and commits again if that turns up a fix. Why: the stamp can only be exact on committed work. If wrong: one extra commit.
 2. *"Main screen" is the one with the menu bar*, `NSScreen.screens.first`, not `NSScreen.main`, which is whichever screen has keyboard focus. Why: the design describes a fixed starting corner. If wrong: a one-line change.
-3. *An option that isn't built yet gives a clear error and a failing exit code.* Why: ignoring it silently would look like success. If wrong: nothing lasting, since Tasks 4 and 8 replace it.
+3. *An option that isn't built yet gives a clear error and a failing exit code.* Why: ignoring it silently would look like success. If wrong: nothing lasting, since Tasks 4 and 8 replace it. *Correction: this was done only for `--pose-sheet` and `--check-log`. `--speed` and `--log` are accepted and do nothing yet. The milestone reviewer found this (MR-M2).*
 4. *Scripts quit Frog with an ordinary signal, not AppleScript.* Why: AppleScript would make macOS ask for a permission. If wrong: a small script change.
 5. *Later milestones are scanned when they start.* Why: the owner said not to prepare later work while M1 is open. If wrong: a conflict is found later than it could have been.
 
@@ -77,11 +77,11 @@ The coordinator looked at the rendered picture: the approved sitting frog, right
 
 **Agent started: Task 2 reviewer** (Opus). Assignment: check `edc2a9e..a1ceea4` against the plan and design, then its quality, read-only. Why this model: macOS window settings have effects the tests don't show.
 
-**Agent returned: Task 2 reviewer.** Result: **approved**. 0 Critical, 0 Important, 2 Minor, both deferred. It ran its own experiments on a separate copy:
+**Agent returned: Task 2 reviewer.** Result: **approved**. 0 Critical, 0 Important, 2 Minor, both deferred. It ran its own experiments on a separate copy. These are its reported results, and their raw output wasn't saved:
 
 - The frog stayed out of a full-screen app. A control window without that setting appeared there.
 - The app in front kept the keyboard.
-- The frog's body was in the same place in all 2,351 captures while the window changed size.
+- The frog's body was in the same place in all 2,351 captures it made of its own test window while that window changed size.
 - Clicks on empty pixels reached the frog, except in two early runs where nothing did, not even on the body. It didn't find out why, and it didn't happen again in 11 later runs. The app evaluator is asked to look at this.
 
 **Task 2 done**, with no fix round. Reviewed up to `a1ceea4`.
@@ -143,3 +143,11 @@ One oddity, allowed by the design: opening Frog a second time brought it to the 
 **Skill loaded: `superpowers:requesting-code-review`.** Why: the main skill uses its template for the whole-branch review.
 
 **Agent started: milestone reviewer** (Opus). Assignment: review the whole branch against the plan and design, read-only, and decide which deferred Minor findings must be fixed before merging. Why this model: the plan asks for the most capable one at this step.
+
+**Agent returned: milestone reviewer.** Result: **ready with fixes**. 0 Critical, 1 Important, 5 Minor, in the [review file](../reviews/milestone-1.md). It also gave a verdict on each deferred finding and found no passwords, keys, tokens or personal email addresses in what's committed.
+
+**A mistake by the coordinator.** T3-M2, that no test shows hiding really removes the frog, was deferred because "the app evaluator checks it on screen". When the screen-control tool failed, the coordinator didn't put it on the evaluator's list or the owner's. The record still read as though it was covered. The milestone reviewer caught it by comparing what the records promised with what the evidence showed. Lesson: a finding deferred to a later check needs a line in that check's instructions, not only a note in the review file.
+
+**Records corrected** for MR-M2 and MR-M4: decision 3, the Task 2 reviewer's results, and the missing output in the R3 evidence.
+
+**Fix round 1 of 5 started for the milestone review.** The Task 3 builder was resumed to write the missing test. Only a test changes, so the app commit should still stand.

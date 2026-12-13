@@ -10,7 +10,7 @@ States: `not started`, `building`, `in review`, `fixing`, `waiting for owner`, `
 | Task 3: Menu and opening at startup | `m1-on-screen` | done | `4099841` | `39417e8` | 1 | Task 2 | – |
 | M1 step 1: app commit and builds | `m1-on-screen` | done | – | `1dd277c` | – | Tasks 1–3 | App commit is `1dd277c` |
 | M1 step 2: app evaluation, R1–R3 | `m1-on-screen` | waiting for owner | `1dd277c` | `1dd277c` | 0 | M1 step 1 | R1 passed. R2 measured parts passed, the rest needs the owner by eye. R3 failed; fallback in use. |
-| M1 step 3: milestone review | `m1-on-screen` | in review | – | – | 0 | M1 step 2 | Milestone reviewer is checking the branch |
+| M1 step 3: milestone review | `m1-on-screen` | fixing | `f0c046c` | `c1554c2` | 1 | M1 step 2 | Builder is adding the test for MR-I1 |
 | M1 steps 4–6: evidence, pull request, tell the owner | `m1-on-screen` | not started | – | – | – | M1 step 3 | – |
 | M1 startup checks, R4–R6 | `m1-on-screen` | not started | – | – | – | M1 pull request | Needs the owner |
 | M1 step 7: owner's approval and merge | `m1-on-screen` | not started | – | – | – | R4–R6 | Needs the owner |
