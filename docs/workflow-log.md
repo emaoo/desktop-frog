@@ -100,7 +100,7 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | | 06:16 | woken to finish | | Four breaks it hadn't run | Each is noticed | 3 | 92,000 | 1 |
 | 24 | 06:18 | Builder, Task 7 | Sonnet | Priorities, naps, away sleep | Done, with one concern | 30 | 155,000 | 16 |
 | | 06:45 | woken for fix round 1 | | Seven findings | *Working* | | | |
-| 25 | 06:34 | Reviewer, Task 7 | Opus | Check against plan, then quality | **Needs fixes:** 2 Important, 5 Minor | U25 | T25 | N25 |
+| 25 | 06:34 | Reviewer, Task 7 | Opus | Check against plan, then quality | **Needs fixes:** 2 Important, 5 Minor | 13 | 145,000 | 10 |
 
 ## Each subagent, explained
 
