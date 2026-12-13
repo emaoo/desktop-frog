@@ -100,3 +100,9 @@ The coordinator looked at the pose sheet: every pose matches the reference, with
 **The coordinator's answers to its concerns:** the extra file `PoseDemo.swift` is accepted, because it keeps development timings away from the real ones. The timer goes to the reviewer. The menu on a real screen is for the owner to check.
 
 **Agent started: Task 5 reviewer** (Opus). Assignment: check `45f71df..e47b47f` against the plan and design, then its quality, read-only, with its own breaks. Why this model: timers and windows can go wrong in ways that tests on a quiet Mac don't show.
+
+**Agent returned: Task 5 reviewer.** Result: **approved**. 0 Critical, 0 Important, 11 Minor, in the [review file](../reviews/milestone-2.md). It measured five kinds of timer itself. The builder's choice is safe and the most exact, but its stated reason was partly wrong, and it had left out a measurement that said so.
+
+**Decision by the coordinator:** seven of the Minor findings are fixed now. T5-M11 is the main reason: it breaks something the owner was told they could rely on, and M3's build will be installed before Task 10 would restore it. The others are short and protect the startup setting and the timer that later tasks build on. One is accepted and three are deferred to named tasks. If wrong: one extra round.
+
+**Fix round 1 of 5 started for Task 5.** The same builder was resumed with the findings word for word.

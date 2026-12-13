@@ -79,7 +79,8 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 13 | 23:34 | Reviewer, Task 4 | Opus | Check against plan, then quality | **Approved:** 10 Minor | 11 | 125,000 | 4 |
 | 14 | 23:45 | Re-reviewer, Task 4 | Sonnet | Only the five fixes, repeating the breaks | All fixed | 10 | 82,000 | 2 |
 | 15 | 23:48 | Builder, Task 5 | Sonnet | Poses play on the screen, and the log | Done, with concerns | 76 | 207,000 | 19 |
-| 16 | 00:09 | Reviewer, Task 5 | Opus | Check against plan, then quality | Working | | | |
+| | 00:16 | woken for fix round 1 | | Seven findings | Working | | | |
+| 16 | 00:09 | Reviewer, Task 5 | Opus | Check against plan, then quality | **Approved:** 11 Minor | USE16 |
 
 ## Each subagent, explained
 
@@ -219,7 +220,9 @@ The tables above are a summary. This section says what each agent was asked, wha
 #### 16. Task 5 reviewer
 
 - **Asked to:** the same two-part review, with special attention to the timer, to what happens when the frog is hidden, and to what the log records. It chooses its own breaks.
-- **Found:** still working.
+- **Found:** nothing serious, so the task was **approved**. It compared five kinds of timer and agreed with the builder's choice, but not with its reason: the builder had left out a measurement that weakened its case.
+- **Most useful catch:** Hide then Show no longer rescued a frog lost with an unplugged monitor. The owner had been told in M1 to use exactly that.
+- **What came of it:** seven of its eleven Minor findings went back to agent 15.
 - [Read the full transcript](../.superpowers/transcripts/16-task-5-reviewer.md)
 
 ## Tools
