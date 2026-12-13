@@ -80,7 +80,7 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 14 | 23:45 | Re-reviewer, Task 4 | Sonnet | Only the five fixes, repeating the breaks | All fixed | 10 | 82,000 | 2 |
 | 15 | 23:48 | Builder, Task 5 | Sonnet | Poses play on the screen, and the log | Done, with concerns | 76 | 207,000 | 19 |
 | | 00:16 | woken for fix round 1 | | Seven findings | Working | | | |
-| 16 | 00:09 | Reviewer, Task 5 | Opus | Check against plan, then quality | **Approved:** 11 Minor | USE16 |
+| 16 | 00:09 | Reviewer, Task 5 | Opus | Check against plan, then quality | **Approved:** 11 Minor | 15 | 164,000 | 7 |
 
 ## Each subagent, explained
 
