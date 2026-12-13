@@ -8,6 +8,7 @@ The owner is building it mainly to learn how to run a project with Claude Code.
 - Design, which wins if the two disagree: `docs/superpowers/specs/2026-12-11-desktop-frog-design.md`
 - Where the build is now: `docs/progress.md`
 - What happened and why: `docs/build-record.md`
+- Every agent, skill and tool used: `docs/workflow-log.md`
 
 Rules that are easy to miss:
 
@@ -15,3 +16,5 @@ Rules that are easy to miss:
 - The main session coordinates and never writes app code. Whoever builds something never judges it.
 - Never weaken, skip or delete a check to make it pass. Only the owner can accept a failure.
 - Never type a password.
+- The owner studies how this is built. Log every subagent, skill and tool in `docs/workflow-log.md` as it is used, including skills that fitted but weren't loaded.
+- The owner should always know what is being worked on. Update **Right now** at the top of `docs/progress.md` at every change of state, and say in chat what is done, in progress and next.

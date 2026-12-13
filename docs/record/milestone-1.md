@@ -193,3 +193,7 @@ One oddity, allowed by the design: opening Frog a second time brought it to the 
 **All of M1's checks are done.** R1, R2, R4, R5 and R6 passed. R3 failed, and the plan's fallback was used. Opening at startup from an app built without full Xcode, one of the two things the design wanted proven early, works.
 
 **Waiting for the owner's review and merge.** Reporting that a check worked isn't approval, so nothing from M2 has started.
+
+## 2026-12-12, after review
+
+**Approved and merged by the owner.** They said there were no changes, merged pull request 1 themselves at 23:15 with a merge commit (`0548cb4`), and said "merged, start M2". Milestone 1 is done. The record continues in [milestone 2](milestone-2.md).

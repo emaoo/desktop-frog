@@ -23,6 +23,93 @@ public enum Sprites {
         ".KKKKKKKKKKKKKKKK...",
     ]
 
+    /// The sleeping frog, 10 rows. It is drawn as its last 3 rows and its first 7.
+    public static let sleep: [String] = [
+        "...DDD...DDDD.......",
+        "..DgggDDDggggDD.....",
+        ".DggggmmgggggggDD...",
+        ".DbbbgggbbbggggmmDK.",
+        "KggggggggggggggmmKgD",
+        "KppgbbggpppggggmKgggD",
+        "KgggggggggggmmmKggmmD",
+        ".KyyyyyyygmmmmKmmmmmD",
+        "KgDgmmgDgDmmDggggmmD.",
+        "KKKKKKKKKKKKKKKKKKK..",
+    ]
+
+    /// The crouch before and after a jump.
+    public static let squash: [String] = [
+        "...DDD...DDDD.......",
+        "..DgggDDDggggDD.....",
+        ".DgbggmmggbgggggDD...",
+        ".DbgbgggbgbggggmmDK.",
+        "KggggbbbgggggggmmKgD",
+        "KppggggggppggggmKgggD",
+        "KgggggggggggmmmKggmmD",
+        ".KyyyyyyygmmmmKmmmmmD",
+        "KgDgmmgDgDmmDggggmmD.",
+        "KKKKKKKKKKKKKKKKKKK..",
+    ]
+
+    /// The body of the frog in the air or dangling, without its legs.
+    public static let hang: [String] = [
+        "..DDD...DDDD.....",
+        ".DgggDDDggggD....",
+        ".DbbggmmgbbggDD..",
+        ".DbbgggggbbgggmD.",
+        "KggggggggggggggmD",
+        "KgggbbbgggggggmmK",
+        "KppggggggppgggmmK",
+        ".KgggggggggggmmmK",
+        "KgKyyyyyygKgmmmmK",
+        "KgKyyyyyyyKggmmmK",
+        "KKKyyyyyyYmKKmmmK",
+        "..KyyyyyYmmmmmmK.",
+        "...KgmmmmmmmmmmK.",
+    ]
+    public static let legsA: [String] = [
+        "...KgmKKKKKKgmK..",
+        "...KgmK....KgmK..",
+        "..KggK....KggmK..",
+        "..KKKK....KKKKK..",
+    ]
+    public static let legsB: [String] = [
+        "...KgmKKKKKKgmK..",
+        "..KgmK....KgmK...",
+        ".KggK....KggmK...",
+        ".KKKK....KKKKK...",
+    ]
+
+    /// The laptop's screen and base, seen from the side.
+    public static let laptop: [String] = [
+        "ss..........",
+        "ssn.........",
+        "ssn.........",
+        ".ssn........",
+        ".ssn........",
+        "..ssn.......",
+        "..ssn.......",
+        "...ttttttttt",
+    ]
+    /// The typing hands; they swap between two heights.
+    public static let hands: [String] = ["Dgg", "KKK"]
+    public static let heart: [String] = [".r.r.", "rrrrr", "rrrrr", ".rrr.", "..r.."]
+    /// The croaking throat.
+    public static let puff: [String] = [
+        "..yyyyyyy..",
+        ".yyyyyyyyy.",
+        "Kyyyyyyyyyy",
+        "Kyyyyyyyyyy",
+        "KyyyyyyyyYY",
+        ".KYYYYYYYY.",
+    ]
+    /// One sleeping z, drawn at half size.
+    public static let z: [String] = ["zzzz", "..z.", ".z..", "zzzz"]
+    /// One eye laid over the idle body: shut for a blink, happy, and wide open.
+    public static let shutEye: [String] = ["gg", "bb"]
+    public static let happyEye: [String] = ["gbg", "bgb"]
+    public static let wideEye: [String] = ["www", "wbw", "www"]
+
     /// The color for a sprite character, or nil for see-through.
     public static func color(_ c: Character) -> RGB? {
         switch c {

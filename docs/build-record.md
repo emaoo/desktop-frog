@@ -18,6 +18,11 @@ One mistake worth studying: Claude wrote Swift into the design before the owner 
 
 The owner approved the design and the [plan](superpowers/plans/2026-12-12-desktop-frog.md) on 2026-12-12.
 
+## Agents, skills and tools
+
+The [workflow log](workflow-log.md) lists every subagent, skill and tool used, with why and what came of it.
+
 ## Milestones
 
 - [Milestone 1: On the screen](record/milestone-1.md)
+- [Milestone 2: Alive](record/milestone-2.md)

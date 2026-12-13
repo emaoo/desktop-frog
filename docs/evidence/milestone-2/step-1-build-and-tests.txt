@@ -1,0 +1,414 @@
+# Milestone 2, step 1: clean build, tests and app checks, complete and unfiltered
+App commit: 531c78f6bba5144e049ccf480d135b6675cb215d
+Sun Dec 13 00:26:21 PST 2026
+
+$ swift build --build-tests
+Building for debugging...
+[0/16] /Users/eileenmao/Desktop/projects/desktop_pet/.build/arm64-apple-macosx/debug/FrogPackageTests.derived/runner.swift
+[1/16] Write sources
+[9/16] Write Frog-entitlement.plist
+[10/16] Write swift-version--1AB21518FC5DEDBE.txt
+[12/21] Compiling FrogArt Animator.swift
+[13/21] Compiling FrogArt Sprites.swift
+[14/21] Compiling FrogArt PoseSheet.swift
+[15/21] Emitting module FrogArt
+[16/21] Compiling FrogArt Frame.swift
+[17/30] Compiling FrogArtTests PoseSheetTests.swift
+[18/30] Compiling FrogArtTests SpritesTests.swift
+[19/30] Emitting module FrogArtTests
+[20/30] Compiling FrogArtTests AnimatorTests.swift
+[21/30] Compiling FrogBody FrogView.swift
+[22/30] Compiling FrogBody Placement.swift
+[23/30] Compiling FrogBody FrogPlayer.swift
+[24/30] Emitting module FrogBody
+[25/30] Compiling FrogBody FrogPanel.swift
+[26/44] Compiling FrogApp PoseDemo.swift
+[27/44] Compiling FrogApp Launcher.swift
+[28/44] Compiling FrogApp LoginItem.swift
+[29/44] Compiling FrogApp AppParts.swift
+[30/44] Compiling FrogApp EventLog.swift
+[31/44] Compiling FrogApp LaunchOptions.swift
+[32/44] Compiling FrogApp FrogMenu.swift
+[33/44] Compiling FrogApp AppController.swift
+[34/44] Emitting module FrogApp
+[35/44] Compiling FrogBodyTests PlacementTests.swift
+[36/44] Compiling FrogBodyTests FrogPanelTests.swift
+[37/56] Compiling Frog main.swift
+[38/56] Emitting module Frog
+[38/56] Write Objects.LinkFileList
+[39/56] Linking Frog
+[40/56] Applying Frog
+[42/56] Compiling FrogAppTests LoginItemTests.swift
+[43/56] Compiling FrogAppTests PoseDemoTests.swift
+[44/56] Compiling FrogAppTests LauncherTests.swift
+[45/56] Compiling FrogAppTests LaunchOptionsTests.swift
+[46/56] Compiling FrogAppTests AppPartsTests.swift
+[47/56] Emitting module FrogAppTests
+[48/56] Compiling FrogAppTests EventLogTests.swift
+[49/56] Compiling FrogAppTests Fakes.swift
+[50/56] Compiling FrogAppTests FrogMenuTests.swift
+[51/56] Emitting module FrogBodyTests
+[52/56] Compiling FrogBodyTests FrogPlayerTests.swift
+[53/56] Compiling FrogBodyTests FrogViewTests.swift
+[54/56] Compiling FrogAppTests AppControllerTests.swift
+[55/58] Compiling FrogPackageTests runner.swift
+[56/58] Emitting module FrogPackageTests
+[56/58] Write Objects.LinkFileList
+[57/58] Linking FrogPackageTests
+Build complete! (31.10s)
+exit 0
+
+$ swift test
+[0/1] Planning build
+Building for debugging...
+[0/4] Write swift-version--1AB21518FC5DEDBE.txt
+Build complete! (0.14s)
+◇ Test run started.
+↳ Testing Library Version: 124.4
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test everyCharacterHasAColor() started.
+◇ Test bodyNeverShifts(_:) started.
+◇ Test blinkCroakAndSwapBoundariesAreReachedHalfAMicrosecondEarly() started.
+◇ Test jumpBoundariesAreReachedHalfAMicrosecondEarly() started.
+◇ Test aStillJumpShowsTheHeartAndHappyFaceForItsWholeLength() started.
+◇ Test boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:) started.
+◇ Test sleepingFrogBreathesEvery1_7Seconds() started.
+◇ Test colorsMatchTheReferenceBothWays() started.
+◇ Test jumpEndpoints() started.
+◇ Test windowStaysClose(_:) started.
+◇ Test theQuietPosesTellTheTruthAboutWhenTheyChange() started.
+◇ Test stillMeansStill(_:) started.
+◇ Test detailsCannotReplaceTheTimeOrTheEvent() started.
+◇ Test jumpPositions() started.
+◇ Test poseSheetHasTheRightSizeAndEveryKindOfPicture() started.
+◇ Test poseSheetPicturesAreTheRightWayUpAndNotMirrored() started.
+◇ Test dangling() started.
+◇ Test blinkShutsTheEyesForTheBlinkLength() started.
+◇ Test theLogAddsToAnExistingFile() started.
+◇ Test showPoseNeedsAValue() started.
+◇ Test theHeartRisesIntoPlaceThenGoes() started.
+◇ Test airborneCadence() started.
+◇ Test aCancelledLiveActionNeverFires() started.
+◇ Test zsAppearOneByOne() started.
+◇ Test croakPuffsTheThroatOnOffOn() started.
+◇ Test poseSheetWritesAReadableImageAndExitsWithoutOpeningTheApp() started.
+◇ Test failureLeavesItOff() started.
+◇ Test frameBoundsCoverEveryLayer() started.
+◇ Test onlyTheRealAppCanUseTheStartupService(id:) started.
+◇ Test typingHandsSwapEveryQuarterSecond() started.
+◇ Test nextChangeIsNeverLate(_:) started.
+◇ Test readsSpeedAndLog() started.
+◇ Test idleSpriteIsTwentyByFourteen() started.
+◇ Test hideAndQuitItemsCallTheirOwnClosures() started.
+◇ Test checkmarkFollowsTheRealSetting() started.
+◇ Test startsBesideARightDock() started.
+◇ Test croakPlaysItsPhases() started.
+◇ Test notAvailableInTheDevelopmentCopy() started.
+◇ Test launchShowsHidingRemovesAndReopeningRestoresTheWindow() started.
+◇ Test anOptionNameIsNotAValue(_:) started.
+◇ Test menuHasThreeItemsInOrder() started.
+◇ Test allGridsMatchTheReference() started.
+◇ Test startsAboveABottomDock() started.
+◇ Test sittingBlinksEveryFourSecondsAndCroaksEveryTen() started.
+◇ Test laptopBlinksAndCroaksToo() started.
+◇ Test theLiveScheduleIsPreciseEnoughForThirtyRedrawsASecond() started.
+◇ Test theLiveAppWiresTheDevelopmentCopyOutOfTheStartupSetting() started.
+◇ Test unpausingRedrawsEvenWhenThePictureIsTheSame() started.
+◇ Test stillShowsOnePictureAndNoTimers() started.
+◇ Test theRealAppPassesEverythingToTheSystem() started.
+◇ Test windowMovesButTheBodyDoesNot() started.
+◇ Test realAppItemsStayEnabledWithNoChangeToTheirTitles() started.
+◇ Test drawingNeverPutsTheWindowOnScreenButShowingDoes() started.
+◇ Test showPoseHoldsThatPoseOnTheRealWindow() started.
+◇ Test noLogPathWritesNothing() started.
+◇ Test showPoseTakesThePoseNames(name:pose:) started.
+◇ Test unchangedFrameIsNotRedrawn() started.
+◇ Test showingAgainFindsTheStartingCornerOfTheScreensThatAreThereNow(reopen:) started.
+◇ Test samePoseDoesNotRestart() started.
+◇ Test aValueThatMerelyStartsWithOneDashIsStillAValue() started.
+◇ Test unpausingDrawsOnce() started.
+◇ Test newPoseRestarts() started.
+◇ Test theDevelopmentTimingsAreTheOnesAskedFor() started.
+◇ Test windowChangesWithThePicture() started.
+◇ Test pausingMidJumpThenResumingShowsTheCurrentMoment() started.
+◇ Test iconCoversExactlyTheArtRows() started.
+◇ Test aFileThatCannotBeOpenedThrows() started.
+◇ Test startsOnTheBottomEdgeWithALeftOrHiddenDock() started.
+◇ Test pausedDrawsNothing() started.
+◇ Test aLogThatCannotBeOpenedStopsTheLaunchWithAReadableMessage() started.
+◇ Test theWindowKeepsItsFeetStillWhenItsSizeChanges() started.
+◇ Test jumpOnScreen() started.
+◇ Test aCancelledActionNeverFires() started.
+◇ Test theLiveAppLogStartsWithTheCommitAndUsesTheAnimationClock() started.
+◇ Test oneActionAtATime() started.
+◇ Test drawsEveryArtPixelRightWayUpAndSharp(scale:) started.
+◇ Test theMenuBarIconOpensTheMenu() started.
+◇ Test aHiddenFrogStaysHiddenWhateverIsPlayed() started.
+◇ Test blinkPlaysOnceThenStops() started.
+◇ Test aVisibleFrogIsNotMovedWhenTheScreenChanges() started.
+◇ Test theLiveScheduleFiresOnceAndNotEarly() started.
+◇ Test validOptionsStartTheApp() started.
+◇ Test maxLiftShapesTheWholeJump() started.
+◇ Test aBlinkDoesNotCarryOverToANewPose() started.
+◇ Test jumpingRepeatsWithOneSecondOfSittingBetween() started.
+◇ Test anActionAlreadyQueuedWhenItIsCancelledNeverRuns() started.
+◇ Test theLiveScheduleKeepsWorkingWhileAMenuIsOpen() started.
+◇ Test theLogShowsWhatWasDrawnAndWhereTheWindowIs() started.
+◇ Test oneLinePerEventWhateverTheDetails() started.
+◇ Test invalidOrNotBuiltOptionsAreRefused(_:) started.
+◇ Test becomingActiveIsLogged() started.
+◇ Test aFrogOpenedWithNoScreenAppearsOnceThereIsOne(hideFirst:) started.
+◇ Test needsApprovalOpensSettings() started.
+◇ Test normalLaunchHasNoDevelopmentOptions() started.
+◇ Test theDemoKeepsRunningPastItsFirstStep() started.
+◇ Test theLiveAppPassesShowPoseOn() started.
+◇ Test sleepingAndDanglingJustPlay() started.
+◇ Test normalLaunchPlaysSittingWithNoLog() started.
+◇ Test hideBecomesShow() started.
+◇ Passing 1 argument pose → .sitting to bodyNeverShifts(_:)
+◇ Test showPoseRejectsAnyOtherName(_:) started.
+◇ Passing 1 argument pose → .laptop to bodyNeverShifts(_:)
+◇ Test choosingTurnsTheSettingOnThenOff() started.
+◇ Test poseSheetReportsAFileItCannotWrite() started.
+◇ Passing 2 arguments pose → .laptop, maxLift → 4 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
+◇ Passing 2 arguments pose → .sitting, maxLift → 0 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
+◇ Passing 2 arguments pose → .laptop, maxLift → 0 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
+◇ Passing 2 arguments pose → .sitting, maxLift → 15 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
+◇ Passing 2 arguments pose → .laptop, maxLift → 15 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
+◇ Passing 2 arguments pose → .sitting, maxLift → 4 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
+◇ Passing 2 arguments pose → .sleeping, maxLift → 0 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
+◇ Passing 2 arguments pose → .sleeping, maxLift → 4 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
+◇ Passing 2 arguments pose → .sleeping, maxLift → 15 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
+◇ Passing 2 arguments pose → .jumping, maxLift → 0 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
+◇ Passing 2 arguments pose → .jumping, maxLift → 4 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
+◇ Passing 2 arguments pose → .jumping, maxLift → 15 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
+◇ Passing 2 arguments pose → .dangling, maxLift → 0 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
+◇ Passing 2 arguments pose → .dangling, maxLift → 4 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
+◇ Passing 2 arguments pose → .dangling, maxLift → 15 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
+◇ Test reopeningShowsAHiddenFrog() started.
+◇ Test rejectsBadOptions(_:) started.
+◇ Test logLinesAreJSON() started.
+◇ Passing 1 argument pose → .sitting to windowStaysClose(_:)
+◇ Passing 1 argument pose → .laptop to windowStaysClose(_:)
+◇ Passing 1 argument pose → .sleeping to windowStaysClose(_:)
+◇ Passing 1 argument pose → .dangling to windowStaysClose(_:)
+◇ Passing 1 argument pose → .sitting to stillMeansStill(_:)
+◇ Passing 1 argument pose → .laptop to stillMeansStill(_:)
+◇ Passing 1 argument pose → .sleeping to stillMeansStill(_:)
+◇ Passing 1 argument pose → .jumping to stillMeansStill(_:)
+◇ Passing 1 argument pose → .dangling to stillMeansStill(_:)
+◇ Passing 1 argument id → nil to onlyTheRealAppCanUseTheStartupService(id:)
+◇ Passing 1 argument id → "" to onlyTheRealAppCanUseTheStartupService(id:)
+◇ Passing 1 argument id → "local.desktop-frog.dev" to onlyTheRealAppCanUseTheStartupService(id:)
+◇ Passing 1 argument id → "local.desktop-frog2" to onlyTheRealAppCanUseTheStartupService(id:)
+◇ Passing 1 argument id → "Local.Desktop-Frog" to onlyTheRealAppCanUseTheStartupService(id:)
+◇ Passing 1 argument id → "local.desktop-frog " to onlyTheRealAppCanUseTheStartupService(id:)
+◇ Passing 1 argument id → "com.example.other" to onlyTheRealAppCanUseTheStartupService(id:)
+◇ Passing 1 argument pose → .sitting to nextChangeIsNeverLate(_:)
+◇ Passing 1 argument pose → .laptop to nextChangeIsNeverLate(_:)
+◇ Passing 1 argument pose → .sleeping to nextChangeIsNeverLate(_:)
+◇ Passing 1 argument pose → .jumping to nextChangeIsNeverLate(_:)
+◇ Passing 1 argument pose → .dangling to nextChangeIsNeverLate(_:)
+◇ Passing 1 argument option → "--speed" to anOptionNameIsNotAValue(_:)
+◇ Passing 1 argument option → "--log" to anOptionNameIsNotAValue(_:)
+◇ Passing 1 argument option → "--pose-sheet" to anOptionNameIsNotAValue(_:)
+◇ Passing 1 argument option → "--check-log" to anOptionNameIsNotAValue(_:)
+◇ Passing 1 argument option → "--show-pose" to anOptionNameIsNotAValue(_:)
+◇ Passing 2 arguments name → "sitting", pose → .sitting to showPoseTakesThePoseNames(name:pose:)
+◇ Passing 2 arguments name → "laptop", pose → .laptop to showPoseTakesThePoseNames(name:pose:)
+◇ Passing 2 arguments name → "sleeping", pose → .sleeping to showPoseTakesThePoseNames(name:pose:)
+◇ Passing 2 arguments name → "jumping", pose → .jumping to showPoseTakesThePoseNames(name:pose:)
+◇ Passing 2 arguments name → "dangling", pose → .dangling to showPoseTakesThePoseNames(name:pose:)
+◇ Passing 1 argument reopen → false to showingAgainFindsTheStartingCornerOfTheScreensThatAreThereNow(reopen:)
+◇ Passing 1 argument reopen → true to showingAgainFindsTheStartingCornerOfTheScreensThatAreThereNow(reopen:)
+◇ Passing 1 argument scale → 1 to drawsEveryArtPixelRightWayUpAndSharp(scale:)
+◇ Passing 1 argument scale → 2 to drawsEveryArtPixelRightWayUpAndSharp(scale:)
+◇ Passing 1 argument options → ["--check-log", "x.log"] to invalidOrNotBuiltOptionsAreRefused(_:)
+◇ Passing 1 argument options → ["--speed", "60"] to invalidOrNotBuiltOptionsAreRefused(_:)
+◇ Passing 1 argument options → ["--speed", "0.5"] to invalidOrNotBuiltOptionsAreRefused(_:)
+◇ Passing 1 argument options → ["--speed", "fast"] to invalidOrNotBuiltOptionsAreRefused(_:)
+◇ Passing 1 argument options → ["--speed", "0"] to invalidOrNotBuiltOptionsAreRefused(_:)
+◇ Passing 1 argument options → ["--speed"] to invalidOrNotBuiltOptionsAreRefused(_:)
+◇ Passing 1 argument options → ["--speed", "--log"] to invalidOrNotBuiltOptionsAreRefused(_:)
+◇ Passing 1 argument options → ["--speed", "2", "--pose-sheet", "unused.png"] to invalidOrNotBuiltOptionsAreRefused(_:)
+◇ Passing 1 argument options → ["--log", "--check-log"] to invalidOrNotBuiltOptionsAreRefused(_:)
+◇ Passing 1 argument options → ["--log", "--check-log", "x.log"] to invalidOrNotBuiltOptionsAreRefused(_:)
+◇ Passing 1 argument options → ["--log"] to invalidOrNotBuiltOptionsAreRefused(_:)
+◇ Passing 1 argument options → ["--show-pose", "nap"] to invalidOrNotBuiltOptionsAreRefused(_:)
+◇ Passing 1 argument options → ["--show-pose", "awaySleep"] to invalidOrNotBuiltOptionsAreRefused(_:)
+◇ Passing 1 argument options → ["--show-pose"] to invalidOrNotBuiltOptionsAreRefused(_:)
+◇ Passing 1 argument options → ["--show-pose", "--log"] to invalidOrNotBuiltOptionsAreRefused(_:)
+◇ Passing 1 argument options → ["--show-pose", "sitting", "--speed", "60"] to invalidOrNotBuiltOptionsAreRefused(_:)
+◇ Passing 1 argument options → ["--show-pose", "nap", "--pose-sheet", "unused.png"] to invalidOrNotBuiltOptionsAreRefused(_:)
+◇ Passing 1 argument options → ["--what"] to invalidOrNotBuiltOptionsAreRefused(_:)
+◇ Passing 1 argument options → ["--pose-sheet"] to invalidOrNotBuiltOptionsAreRefused(_:)
+◇ Passing 1 argument hideFirst → false to aFrogOpenedWithNoScreenAppearsOnceThereIsOne(hideFirst:)
+◇ Passing 1 argument hideFirst → true to aFrogOpenedWithNoScreenAppearsOnceThereIsOne(hideFirst:)
+◇ Passing 1 argument name → "" to showPoseRejectsAnyOtherName(_:)
+◇ Passing 1 argument name → "Sitting" to showPoseRejectsAnyOtherName(_:)
+◇ Passing 1 argument name → "nap" to showPoseRejectsAnyOtherName(_:)
+◇ Passing 1 argument name → "awaySleep" to showPoseRejectsAnyOtherName(_:)
+◇ Passing 1 argument name → "sit" to showPoseRejectsAnyOtherName(_:)
+◇ Passing 1 argument name → "jump " to showPoseRejectsAnyOtherName(_:)
+◇ Passing 1 argument name → "all" to showPoseRejectsAnyOtherName(_:)
+◇ Passing 1 argument name → "--log" to showPoseRejectsAnyOtherName(_:)
+✔ Test blinkCroakAndSwapBoundariesAreReachedHalfAMicrosecondEarly() passed after 0.799 seconds.
+✔ Test jumpBoundariesAreReachedHalfAMicrosecondEarly() passed after 0.799 seconds.
+✔ Test everyCharacterHasAColor() passed after 0.799 seconds.
+✔ Test aStillJumpShowsTheHeartAndHappyFaceForItsWholeLength() passed after 0.799 seconds.
+✔ Test bodyNeverShifts(_:) passed after 0.799 seconds.
+✔ Test sleepingFrogBreathesEvery1_7Seconds() passed after 0.799 seconds.
+◇ Passing 1 argument a → ["--speed", "0"] to rejectsBadOptions(_:)
+◇ Passing 1 argument a → ["--speed", "-1"] to rejectsBadOptions(_:)
+◇ Passing 1 argument a → ["--speed", "fast"] to rejectsBadOptions(_:)
+◇ Passing 1 argument a → ["--speed"] to rejectsBadOptions(_:)
+◇ Passing 1 argument a → ["--what"] to rejectsBadOptions(_:)
+✔ Test colorsMatchTheReferenceBothWays() passed after 0.799 seconds.
+✔ Test jumpEndpoints() passed after 0.799 seconds.
+✔ Test windowStaysClose(_:) passed after 0.799 seconds.
+✔ Test theQuietPosesTellTheTruthAboutWhenTheyChange() passed after 0.799 seconds.
+✔ Test stillMeansStill(_:) passed after 0.799 seconds.
+✔ Test dangling() passed after 0.799 seconds.
+✔ Test blinkShutsTheEyesForTheBlinkLength() passed after 0.799 seconds.
+✔ Test showPoseNeedsAValue() passed after 0.799 seconds.
+✔ Test theHeartRisesIntoPlaceThenGoes() passed after 0.799 seconds.
+✔ Test airborneCadence() passed after 0.799 seconds.
+✔ Test zsAppearOneByOne() passed after 0.799 seconds.
+✔ Test croakPuffsTheThroatOnOffOn() passed after 0.799 seconds.
+✔ Test frameBoundsCoverEveryLayer() passed after 0.799 seconds.
+✔ Test typingHandsSwapEveryQuarterSecond() passed after 0.799 seconds.
+✔ Test jumpPositions() passed after 0.800 seconds.
+✔ Test readsSpeedAndLog() passed after 0.799 seconds.
+✔ Test idleSpriteIsTwentyByFourteen() passed after 0.799 seconds.
+✔ Test startsBesideARightDock() passed after 0.799 seconds.
+✔ Test anOptionNameIsNotAValue(_:) passed after 0.799 seconds.
+✔ Test startsAboveABottomDock() passed after 0.799 seconds.
+✔ Test windowMovesButTheBodyDoesNot() passed after 0.799 seconds.
+✔ Test showPoseTakesThePoseNames(name:pose:) passed after 0.799 seconds.
+✔ Test aValueThatMerelyStartsWithOneDashIsStillAValue() passed after 0.799 seconds.
+✔ Test startsOnTheBottomEdgeWithALeftOrHiddenDock() passed after 0.799 seconds.
+✔ Test normalLaunchHasNoDevelopmentOptions() passed after 0.799 seconds.
+✔ Test showPoseRejectsAnyOtherName(_:) passed after 0.799 seconds.
+✔ Test rejectsBadOptions(_:) passed after 0.186 seconds.
+✔ Test detailsCannotReplaceTheTimeOrTheEvent() passed after 0.800 seconds.
+✔ Test theLogAddsToAnExistingFile() passed after 0.800 seconds.
+✔ Test allGridsMatchTheReference() passed after 0.800 seconds.
+✔ Test nextChangeIsNeverLate(_:) passed after 0.878 seconds.
+✔ Test boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:) passed after 0.927 seconds.
+✔ Test aCancelledLiveActionNeverFires() passed after 1.021 seconds.
+✔ Test poseSheetWritesAReadableImageAndExitsWithoutOpeningTheApp() passed after 1.227 seconds.
+✔ Test failureLeavesItOff() passed after 1.280 seconds.
+✔ Test onlyTheRealAppCanUseTheStartupService(id:) passed after 1.280 seconds.
+✔ Test poseSheetHasTheRightSizeAndEveryKindOfPicture() passed after 1.377 seconds.
+✔ Test hideAndQuitItemsCallTheirOwnClosures() passed after 1.415 seconds.
+✔ Test checkmarkFollowsTheRealSetting() passed after 1.415 seconds.
+✔ Test croakPlaysItsPhases() passed after 1.416 seconds.
+✔ Test notAvailableInTheDevelopmentCopy() passed after 1.482 seconds.
+✔ Test launchShowsHidingRemovesAndReopeningRestoresTheWindow() passed after 1.503 seconds.
+✔ Test menuHasThreeItemsInOrder() passed after 1.503 seconds.
+✔ Test sittingBlinksEveryFourSecondsAndCroaksEveryTen() passed after 1.504 seconds.
+✔ Test laptopBlinksAndCroaksToo() passed after 1.509 seconds.
+✔ Test poseSheetPicturesAreTheRightWayUpAndNotMirrored() passed after 1.771 seconds.
+✔ Test theLiveScheduleIsPreciseEnoughForThirtyRedrawsASecond() passed after 2.523 seconds.
+✔ Test theLiveAppWiresTheDevelopmentCopyOutOfTheStartupSetting() passed after 2.523 seconds.
+✔ Test unpausingRedrawsEvenWhenThePictureIsTheSame() passed after 2.524 seconds.
+✔ Test stillShowsOnePictureAndNoTimers() passed after 2.524 seconds.
+✔ Test theRealAppPassesEverythingToTheSystem() passed after 2.524 seconds.
+✔ Test realAppItemsStayEnabledWithNoChangeToTheirTitles() passed after 2.524 seconds.
+✔ Test drawingNeverPutsTheWindowOnScreenButShowingDoes() passed after 2.531 seconds.
+✔ Test showPoseHoldsThatPoseOnTheRealWindow() passed after 2.545 seconds.
+✔ Test noLogPathWritesNothing() passed after 2.545 seconds.
+✔ Test unchangedFrameIsNotRedrawn() passed after 2.546 seconds.
+✔ Test showingAgainFindsTheStartingCornerOfTheScreensThatAreThereNow(reopen:) passed after 2.566 seconds.
+✔ Test samePoseDoesNotRestart() passed after 2.567 seconds.
+✔ Test unpausingDrawsOnce() passed after 2.567 seconds.
+✔ Test newPoseRestarts() passed after 2.568 seconds.
+✔ Test theDevelopmentTimingsAreTheOnesAskedFor() passed after 2.569 seconds.
+✔ Test windowChangesWithThePicture() passed after 2.579 seconds.
+✔ Test pausingMidJumpThenResumingShowsTheCurrentMoment() passed after 2.580 seconds.
+✔ Test iconCoversExactlyTheArtRows() passed after 2.582 seconds.
+✔ Test aFileThatCannotBeOpenedThrows() passed after 2.583 seconds.
+✔ Test pausedDrawsNothing() passed after 2.583 seconds.
+✔ Test aLogThatCannotBeOpenedStopsTheLaunchWithAReadableMessage() passed after 2.583 seconds.
+✔ Test theWindowKeepsItsFeetStillWhenItsSizeChanges() passed after 2.585 seconds.
+✔ Test jumpOnScreen() passed after 2.593 seconds.
+✔ Test aCancelledActionNeverFires() passed after 2.593 seconds.
+✔ Test theLiveAppLogStartsWithTheCommitAndUsesTheAnimationClock() passed after 2.594 seconds.
+✔ Test oneActionAtATime() passed after 2.595 seconds.
+✔ Test drawsEveryArtPixelRightWayUpAndSharp(scale:) passed after 2.637 seconds.
+✔ Test theMenuBarIconOpensTheMenu() passed after 4.449 seconds.
+✔ Test aHiddenFrogStaysHiddenWhateverIsPlayed() passed after 4.472 seconds.
+✔ Test blinkPlaysOnceThenStops() passed after 4.473 seconds.
+✔ Test aVisibleFrogIsNotMovedWhenTheScreenChanges() passed after 4.493 seconds.
+✔ Test theLiveScheduleFiresOnceAndNotEarly() passed after 4.801 seconds.
+✔ Test validOptionsStartTheApp() passed after 4.803 seconds.
+✔ Test maxLiftShapesTheWholeJump() passed after 4.812 seconds.
+✔ Test aBlinkDoesNotCarryOverToANewPose() passed after 4.817 seconds.
+✔ Test jumpingRepeatsWithOneSecondOfSittingBetween() passed after 4.831 seconds.
+✔ Test anActionAlreadyQueuedWhenItIsCancelledNeverRuns() passed after 5.192 seconds.
+✔ Test theLiveScheduleKeepsWorkingWhileAMenuIsOpen() passed after 5.249 seconds.
+✔ Test theLogShowsWhatWasDrawnAndWhereTheWindowIs() passed after 5.270 seconds.
+✔ Test oneLinePerEventWhateverTheDetails() passed after 5.272 seconds.
+✔ Test invalidOrNotBuiltOptionsAreRefused(_:) passed after 5.272 seconds.
+✔ Test becomingActiveIsLogged() passed after 5.281 seconds.
+✔ Test aFrogOpenedWithNoScreenAppearsOnceThereIsOne(hideFirst:) passed after 5.301 seconds.
+✔ Test needsApprovalOpensSettings() passed after 5.337 seconds.
+✔ Test theDemoKeepsRunningPastItsFirstStep() passed after 5.363 seconds.
+✔ Test theLiveAppPassesShowPoseOn() passed after 5.363 seconds.
+✔ Test sleepingAndDanglingJustPlay() passed after 5.370 seconds.
+✔ Test normalLaunchPlaysSittingWithNoLog() passed after 5.374 seconds.
+✔ Test hideBecomesShow() passed after 5.375 seconds.
+✔ Test choosingTurnsTheSettingOnThenOff() passed after 5.475 seconds.
+✔ Test poseSheetReportsAFileItCannotWrite() passed after 5.880 seconds.
+✔ Test reopeningShowsAHiddenFrog() passed after 5.269 seconds.
+✔ Test logLinesAreJSON() passed after 5.269 seconds.
+✔ Test run with 105 tests passed after 5.884 seconds.
+exit 0
+
+$ scripts/build-app.sh 
+Building for production...
+[0/7] Write sources
+[4/7] Write swift-version--1AB21518FC5DEDBE.txt
+[6/8] Compiling FrogArt Animator.swift
+[7/9] Compiling FrogBody FrogPanel.swift
+[8/10] Compiling FrogApp AppController.swift
+[9/11] Compiling Frog main.swift
+[9/11] Write Objects.LinkFileList
+[10/11] Linking Frog
+Build complete! (29.11s)
+build/Frog.app: replacing existing signature
+Built build/Frog.app (commit 531c78f6bba5144e049ccf480d135b6675cb215d)
+exit 0
+
+$ scripts/build-app.sh --dev
+[0/1] Planning build
+Building for production...
+[0/2] Write swift-version--1AB21518FC5DEDBE.txt
+Build complete! (0.15s)
+build/Frog Dev.app: replacing existing signature
+Built build/Frog Dev.app (commit 531c78f6bba5144e049ccf480d135b6675cb215d)
+exit 0
+
+$ scripts/check-app.sh "build/Frog.app" 531c78f6bba5144e049ccf480d135b6675cb215d
+PASS: signature is valid and sealed
+PASS: signed by an Apple Development authority
+PASS: has a team and is not ad hoc
+PASS: app settings are valid
+PASS: built from commit 531c78f6bba5144e049ccf480d135b6675cb215d
+exit 0
+
+$ scripts/check-app.sh "build/Frog Dev.app" 531c78f6bba5144e049ccf480d135b6675cb215d
+PASS: signature is valid and sealed
+PASS: signed by an Apple Development authority
+PASS: has a team and is not ad hoc
+PASS: app settings are valid
+PASS: built from commit 531c78f6bba5144e049ccf480d135b6675cb215d
+exit 0
+
+$ scripts/check-app.sh "build/milestones/M2/Frog.app" 531c78f6bba5144e049ccf480d135b6675cb215d
+PASS: signature is valid and sealed
+PASS: signed by an Apple Development authority
+PASS: has a team and is not ad hoc
+PASS: app settings are valid
+PASS: built from commit 531c78f6bba5144e049ccf480d135b6675cb215d
+exit 0
