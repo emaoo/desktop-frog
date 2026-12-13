@@ -14,7 +14,7 @@ States: `not started`, `building`, `in review`, `fixing`, `waiting for owner`, `
 | M1 steps 4–6: evidence, pull request, tell the owner | `m1-on-screen` | done | – | – | – | M1 step 3 | [Pull request 1](https://github.com/emaoo/desktop-frog/pull/1) |
 | M1 startup checks, R4–R6 | `m1-on-screen` | done | – | `1dd277c` | – | M1 pull request | All passed |
 | M1 step 7: owner's approval and merge | `m1-on-screen` | done | – | – | – | – | Merged by the owner as `0548cb4` |
-| Task 4: All the artwork | `m2-artwork` | building | `BASE4` | – | 0 | M1 merged | Builder is working |
+| Task 4: All the artwork | `m2-artwork` | building | `22f5539` | – | 0 | M1 merged | Builder is working |
 | Task 5: The frog moves on the screen | `m2-artwork` | not started | – | – | 0 | Task 4 | – |
 | M2 end steps 1–7 | `m2-artwork` | not started | – | – | 0 | Tasks 4–5 | – |
 | Task 6: The routine | `m3-routine` | not started | – | – | 0 | M2 merged | – |

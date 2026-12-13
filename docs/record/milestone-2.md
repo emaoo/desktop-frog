@@ -41,3 +41,5 @@ In date order. Every entry is something that happened: an agent started or retur
 | MR-M5, the startup setting in Frog Dev | Task 5 |
 | T3-M5 and RR-M1, tests flash a frog on the screen | Moved from Task 5 to Task 10, which lets tests supply their own screens, so a test's frog can be placed out of sight. Harmless until then. |
 | MR-M3, T1-M3, T1-M8, T3-M4, installer and startup gaps | Before M3's install |
+
+**Agent started: Task 4 builder** (Sonnet). Assignment: every pose's artwork, the animation timing, and the pose sheet, plus the three M1 leftovers above. Why this model: the plan gives every position and timing, and it handled tasks of this kind well in M1.
