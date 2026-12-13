@@ -95,7 +95,7 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 |---|---|---|---|---|---|---|---|---|
 | 21 | 05:57 | Builder, Task 6 | Sonnet | The routine: what the frog does next, and when | Done | 17 | 101,000 | 7 |
 | | 06:08 | woken for fix round 1 | | Six findings | *Working* | | | |
-| 22 | 06:04 | Reviewer, Task 6 | Opus | Check against plan, then quality | **Needs fixes:** 1 Important, 5 Minor | U22 | T22 | N22 |
+| 22 | 06:04 | Reviewer, Task 6 | Opus | Check against plan, then quality | **Needs fixes:** 1 Important, 5 Minor | 9 | 99,000 | 4 |
 
 ## Each subagent, explained
 
