@@ -75,8 +75,8 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | # | When | Role | Model | Assignment | Result | Uses | Tokens | Minutes |
 |---|---|---|---|---|---|---|---|---|
 | 12 | 23:20 | Builder, Task 4 | Sonnet | All the artwork and animation | Done, with concerns | 39 | 164,000 | 14 |
-| | 23:44 | woken for fix round 1 | | Five findings | Working | | | |
-| 13 | 23:35 | Reviewer, Task 4 | Opus | Check against plan, then quality | **Approved:** 10 Minor | PENDING | | |
+| | 23:39 | woken for fix round 1 | | Five findings | Working | | | |
+| 13 | 23:34 | Reviewer, Task 4 | Opus | Check against plan, then quality | **Approved:** 10 Minor | 11 | 125,000 | 4 |
 
 ## Tools
 

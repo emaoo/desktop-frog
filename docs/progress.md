@@ -2,7 +2,7 @@
 
 ## Right now
 
-*Updated Dec 12, 23:44*
+*Updated Dec 12, 23:39*
 
 **Working on:** Milestone 2, Task 4: drawing and animating every pose. It's built and approved by a reviewer. The builder is now fixing five small things it found. [See every pose](evidence/milestone-2/pose-sheet.png).
 
