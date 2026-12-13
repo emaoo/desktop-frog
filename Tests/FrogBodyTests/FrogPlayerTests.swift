@@ -11,17 +11,17 @@ import FrogBody
     var now: TimeInterval = 0
     private(set) var pending: [Pending] = []
     /// Every time the player asked for something: when it was asked for, and when it falls due.
-    private(set) var requests: [(asked: TimeInterval, due: TimeInterval)] = []
+    private(set) var requests: [(asked: TimeInterval, due: TimeInterval, tolerance: TimeInterval)] = []
     private(set) var cancels = 0
     /// How many actions have actually run.
     private(set) var ran = 0
     private var nextID = 0
 
     var schedule: Schedule {
-        { [self] after, action in
+        { [self] after, tolerance, action in
             nextID += 1
             let id = nextID
-            requests.append((now, now + after))
+            requests.append((now, now + after, tolerance))
             pending.append(Pending(id: id, due: now + after, action: action))
             return { [self] in
                 cancels += 1
@@ -296,4 +296,39 @@ private func laptopAt(_ t: TimeInterval) -> Frame { Animator.frame(Scene(pose: .
     }
     // and it is not the same jump as the full-height one
     #expect(drawn.list.contains { $0.frame != Animator.frame(Scene(pose: .jumping, elapsed: $0.at, maxLift: 15)) })
+}
+
+@MainActor @Test func aWaitMayRunLateByATenthOfItSelfAndNeverMoreThanATenthOfASecond() {
+    // Worked out by hand: a tenth of the wait, capped at 0.1 s; a jump allows nothing.
+    let cases: [(wait: TimeInterval, tolerance: TimeInterval)] = [(0.18, 0.018), (0.5, 0.05), (1, 0.1), (1.0001, 0.1), (5, 0.1), (600, 0.1), (0, 0)]
+    for c in cases {
+        #expect(abs(FrogPlayer.tolerance(forWait: c.wait, jumping: false) - c.tolerance) < 1e-12, "wait \(c.wait)")
+        #expect(FrogPlayer.tolerance(forWait: c.wait, jumping: true) == 0, "wait \(c.wait) in a jump")
+    }
+    #expect(FrogPlayer.tolerance(forWait: -3, jumping: false) == 0)
+}
+
+@MainActor @Test func everyWaitDuringAJumpIsStrict() {
+    let (player, time, _) = makePlayer()
+    player.play(.jumping)
+    time.advance(to: 4)
+    #expect(time.requests.count > 40)
+    #expect(time.requests.allSatisfy { $0.tolerance == 0 }, "\(time.requests)")
+}
+
+@MainActor @Test func otherWaitsCarryTheirTolerance() {
+    let (player, time, _) = makePlayer()
+    player.play(.laptop)                // the hands swap 0.25 s in
+    #expect(time.requests.count == 1 && abs(time.requests[0].due - 0.25) < 1e-9 && abs(time.requests[0].tolerance - 0.025) < 1e-9)
+    player.blink()                      // the blink ends 0.18 s from now
+    #expect(abs(time.requests.last!.tolerance - 0.018) < 1e-9, "\(time.requests)")
+    player.play(.sleeping)              // the first z, 0.54 s in
+    #expect(abs(time.requests.last!.due - 0.54) < 1e-9 && abs(time.requests.last!.tolerance - 0.054) < 1e-9)
+    // a jump is strict, and the frog sitting again afterwards is loose again
+    player.play(.jumping)
+    #expect(time.requests.last!.tolerance == 0)
+    time.advance(to: 10)
+    player.play(.sitting)
+    player.blink()
+    #expect(abs(time.requests.last!.tolerance - 0.018) < 1e-9)
 }

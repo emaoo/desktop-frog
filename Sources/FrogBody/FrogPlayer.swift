@@ -1,9 +1,11 @@
 import Foundation
 import FrogArt
 
-/// Runs `action` after `after` seconds. The result cancels it, and is safe to call
-/// after the action has run.
-public typealias Schedule = @MainActor (_ after: TimeInterval, _ action: @escaping @MainActor () -> Void) -> (@MainActor () -> Void)
+/// Runs `action` after `after` seconds. `tolerance` is how late it may run, in seconds, and it
+/// never runs early: 0 asks for the strictest timer there is, above 0 lets the Mac group the wait
+/// with others. The result cancels it, and is safe to call after the action has run.
+public typealias Schedule = @MainActor (_ after: TimeInterval, _ tolerance: TimeInterval,
+                                        _ action: @escaping @MainActor () -> Void) -> (@MainActor () -> Void)
 
 /// Plays one pose at a time: works out the picture for now, draws it only if it
 /// changed, and keeps exactly one timer for the next change. Nothing runs at a
@@ -70,11 +72,18 @@ public typealias Schedule = @MainActor (_ after: TimeInterval, _ action: @escapi
             draw(frame, bounds)
         }
         if let delay = Animator.nextChange(scene) {
-            cancelNext = schedule(max(0, delay)) { [weak self] in
+            let wait = max(0, delay)
+            cancelNext = schedule(wait, Self.tolerance(forWait: wait, jumping: pose == .jumping)) { [weak self] in
                 self?.cancelNext = nil
                 self?.refresh()
             }
         }
+    }
+
+    /// How late a wait of `delay` seconds may run: nothing during a jump, whose redraws must be
+    /// exact, otherwise a tenth of the wait and at most 0.1 s.
+    public static func tolerance(forWait delay: TimeInterval, jumping: Bool) -> TimeInterval {
+        jumping ? 0 : min(max(0, delay) / 10, 0.1)
     }
 
     private func stopTimer() {

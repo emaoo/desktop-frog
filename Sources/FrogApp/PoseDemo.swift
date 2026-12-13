@@ -34,7 +34,7 @@ import FrogBody
     }
 
     private func every(_ seconds: TimeInterval, _ action: @escaping @MainActor () -> Void) {
-        _ = schedule(seconds) { [weak self] in
+        _ = schedule(seconds, FrogPlayer.tolerance(forWait: seconds, jumping: false)) { [weak self] in
             action()
             self?.every(seconds, action)
         }
@@ -42,10 +42,11 @@ import FrogBody
 
     private func jump() {
         player.play(.jumping)
-        _ = schedule(Animator.jumpLength) { [weak self] in
+        _ = schedule(Animator.jumpLength, FrogPlayer.tolerance(forWait: Animator.jumpLength, jumping: true)) { [weak self] in
             guard let self else { return }
             player.play(.sitting)
-            _ = schedule(Self.sittingBetweenJumps) { [weak self] in self?.jump() }
+            let rest = Self.sittingBetweenJumps
+            _ = schedule(rest, FrogPlayer.tolerance(forWait: rest, jumping: false)) { [weak self] in self?.jump() }
         }
     }
 }

@@ -77,3 +77,16 @@ private func near(_ a: [TimeInterval], _ b: [TimeInterval]) -> Bool {
         }
     }
 }
+
+@MainActor @Test func theDemosOwnWaitsFollowTheSameToleranceRule() {
+    withDemo(.jumping) { time, _ in
+        time.advance(to: 5)
+        // the jump's 3.2 s is strict, the 1 s of sitting may be 0.1 s late
+        #expect(time.requests.contains { $0.after == 3.2 && $0.tolerance == 0 }, "\(time.requests)")
+        #expect(time.requests.contains { $0.after == 1 && abs($0.tolerance - 0.1) < 1e-12 }, "\(time.requests)")
+    }
+    withDemo(.sitting) { time, _ in
+        #expect(time.requests.contains { $0.after == 4 && abs($0.tolerance - 0.1) < 1e-12 }, "\(time.requests)")
+        #expect(time.requests.contains { $0.after == 10 && abs($0.tolerance - 0.1) < 1e-12 }, "\(time.requests)")
+    }
+}

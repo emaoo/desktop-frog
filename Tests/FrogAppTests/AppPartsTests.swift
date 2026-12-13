@@ -13,7 +13,7 @@ import FrogApp
     let clock = AppParts.liveClock
     let start = clock()
     var firedAt: [TimeInterval] = []
-    _ = schedule(0.1) { firedAt.append(clock()) }
+    _ = schedule(0.1, 0) { firedAt.append(clock()) }
     spin(.default, for: 1) { !firedAt.isEmpty }
     spin(.default, for: 0.2)
     #expect(firedAt.count == 1)
@@ -23,7 +23,7 @@ import FrogApp
 
 @MainActor @Test func aCancelledLiveActionNeverFires() {
     var fired = 0
-    let cancel = AppParts.liveSchedule(0.05) { fired += 1 }
+    let cancel = AppParts.liveSchedule(0.05, 0) { fired += 1 }
     cancel()
     spin(.default, for: 0.3)
     #expect(fired == 0)
@@ -34,7 +34,7 @@ import FrogApp
     // Menus run the loop in the event-tracking mode. Everything else in the app has to keep going.
     _ = NSApplication.shared            // the app has AppKit loaded, which is what makes this a run loop mode of its own
     var fired = false
-    _ = AppParts.liveSchedule(0.05) { fired = true }
+    _ = AppParts.liveSchedule(0.05, 0) { fired = true }
     spin(.eventTracking, for: 1) { fired }
     #expect(fired)
 }
@@ -44,7 +44,7 @@ import FrogApp
     let beat = 1.0 / 30
     var stamps = [clock()]
     func next() {
-        _ = AppParts.liveSchedule(beat) {
+        _ = AppParts.liveSchedule(beat, 0) {
             stamps.append(clock())
             if stamps.count < 31 { next() }
         }
@@ -61,7 +61,7 @@ import FrogApp
 @MainActor @Test func anActionAlreadyQueuedWhenItIsCancelledNeverRuns() {
     _ = NSApplication.shared
     var fired = 0
-    let cancel = AppParts.liveSchedule(0.02) { fired += 1 }
+    let cancel = AppParts.liveSchedule(0.02, 0) { fired += 1 }
     Thread.sleep(forTimeInterval: 0.15)         // the timer has gone off and its action is waiting in the run loop
     cancel()
     spin(.default, for: 0.2)
@@ -77,4 +77,28 @@ import FrogApp
     #expect(try AppParts.live(try LaunchOptions([])).showPose == nil)
     #expect(try AppParts.live(try LaunchOptions(["--show-pose", "laptop"])).showPose == .laptop)
     #expect(try AppParts.live(try LaunchOptions(["--show-pose", "dangling"])).showPose == .dangling)
+}
+
+@MainActor @Test func aLooseWaitIsNeverEarlyAndRunsWithinItsToleranceAndMenusDoNotStopIt() {
+    _ = NSApplication.shared
+    let clock = AppParts.liveClock
+    for mode in [RunLoop.Mode.default, .eventTracking] {
+        let start = clock()
+        var firedAt: [TimeInterval] = []
+        _ = AppParts.liveSchedule(0.2, 0.1) { firedAt.append(clock()) }
+        spin(mode, for: 2) { !firedAt.isEmpty }
+        spin(mode, for: 0.3)
+        #expect(firedAt.count == 1)
+        let took = (firedAt.first ?? 0) - start
+        #expect(took >= 0.2, "fired early: \(took)")
+        #expect(took < 0.2 + 0.1 + 0.15, "fired late: \(took)")      // 0.15 s for the main loop's own delay
+    }
+}
+
+@MainActor @Test func aLooseWaitCanBeCancelledToo() {
+    var fired = 0
+    let cancel = AppParts.liveSchedule(0.05, 0.1) { fired += 1 }
+    cancel()
+    spin(.default, for: 0.4)
+    #expect(fired == 0)
 }

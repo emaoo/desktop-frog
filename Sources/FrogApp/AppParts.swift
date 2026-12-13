@@ -19,16 +19,18 @@ import FrogBody
 
     public static let liveClock: () -> TimeInterval = { ProcessInfo.processInfo.systemUptime }
 
-    /// One-shot timer, exact enough for redraws 1/30 s apart and still running while a menu is open.
-    /// A run loop `Timer` is too loose for that. Measured on this Mac with 60 chained 1/30 s waits:
-    /// in a plain program it lands 41.7 ms apart (1/24 s) and, inside a running NSApplication like
-    /// this one, 35.4 ms apart at the median, about 2 ms late each time with 6 to 9 ms worst cases.
-    /// So the wait is done by a strict dispatch timer without leeway, which was about 0.1 ms late
-    /// (33.4 ms median). Its action then runs on the main run loop in every common mode, which
-    /// includes the menu's.
-    public static let liveSchedule: Schedule = { after, action in
+    /// One-shot timer that still runs while a menu is open. A run loop `Timer` is too loose for
+    /// redraws 1/30 s apart. Measured on this Mac with 60 chained 1/30 s waits: in a plain program
+    /// it lands 41.7 ms apart (1/24 s) and, inside a running NSApplication like this one, 35.4 ms
+    /// apart at the median, about 2 ms late each time with 6 to 9 ms worst cases.
+    /// With `tolerance` 0 the wait is done by a strict dispatch timer without leeway, which was
+    /// about 0.1 ms late (33.4 ms median). With a tolerance above 0 it is an ordinary dispatch
+    /// timer with that much leeway, so the Mac may run it up to about the tolerance late, never
+    /// early, and group it with other work. The action then runs on the main run loop in every
+    /// common mode, which includes the menu's.
+    public static let liveSchedule: Schedule = { after, tolerance, action in
         let token = Token()
-        let timer = startTimer(after: after) {
+        let timer = startTimer(after: after, tolerance: tolerance) {
             MainActor.assumeIsolated {
                 guard !token.cancelled else { return }
                 action()
@@ -42,10 +44,13 @@ import FrogBody
 
     /// Runs `onMainLoop` once, on the main run loop in every common mode, `after` seconds from now.
     /// Not isolated to the main actor: the wait happens on another thread.
-    private nonisolated static func startTimer(after: TimeInterval,
+    private nonisolated static func startTimer(after: TimeInterval, tolerance: TimeInterval,
                                                onMainLoop: @escaping @Sendable () -> Void) -> DispatchSourceTimer {
-        let timer = DispatchSource.makeTimerSource(flags: .strict, queue: DispatchQueue.global(qos: .userInteractive))
-        timer.schedule(deadline: .now() + max(0, after), leeway: .nanoseconds(0))
+        let strict = !(tolerance > 0)
+        let timer = DispatchSource.makeTimerSource(flags: strict ? .strict : [],
+                                                   queue: DispatchQueue.global(qos: .userInteractive))
+        timer.schedule(deadline: .now() + max(0, after),
+                       leeway: strict ? .nanoseconds(0) : .nanoseconds(Int(min(tolerance, 3600) * 1e9)))
         timer.setEventHandler {
             timer.cancel()
             let main = CFRunLoopGetMain()

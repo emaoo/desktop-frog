@@ -26,16 +26,19 @@ import FrogApp
 /// A made-up clock and a made-up `schedule`. Moving the clock runs every action
 /// that has come due, in order. Cancelled actions never run.
 @MainActor final class FakeTime {
-    struct Pending { let id: Int; let due: TimeInterval; let action: @MainActor () -> Void }
+    struct Pending { let id: Int; let due: TimeInterval; let tolerance: TimeInterval; let action: @MainActor () -> Void }
     var now: TimeInterval = 0
     private(set) var pending: [Pending] = []
+    /// Every wait anyone asked for: how long, and how late it may run.
+    private(set) var requests: [(after: TimeInterval, tolerance: TimeInterval)] = []
     private var nextID = 0
 
     var schedule: Schedule {
-        { [self] after, action in
+        { [self] after, tolerance, action in
             nextID += 1
             let id = nextID
-            pending.append(Pending(id: id, due: now + after, action: action))
+            requests.append((after, tolerance))
+            pending.append(Pending(id: id, due: now + after, tolerance: tolerance, action: action))
             return { [self] in pending.removeAll { $0.id == id } }
         }
     }
