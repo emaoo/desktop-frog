@@ -95,7 +95,7 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 
 ### Used by subagents
 
-Nearly everything went through terminal commands: 152 of 166 uses in M1. The rest were 13 file reads and 1 file edit. None could start another agent; their assignments forbade it.
+Nearly everything went through terminal commands: 152 of 168 uses in M1. The rest were 15 file reads and 1 file edit. None could start another agent; their assignments forbade it.
 
 ### Used in planning
 

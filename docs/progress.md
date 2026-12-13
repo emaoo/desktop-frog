@@ -1,5 +1,42 @@
 # Progress
 
+## Right now
+
+*Updated Dec 12, 23:35*
+
+**Working on:** Milestone 2, Task 4: drawing and animating every pose. A builder agent is writing it.
+
+**Needs you:** nothing until the M2 pull request.
+
+### Milestone 2: Alive
+
+| | Item | What you get |
+|---|---|---|
+| ✅ | Start the branch, settle how to check a moving frog | An agent can look at the frog on your real screen |
+| 🔨 | **Task 4: all the artwork** | Every pose, plus one picture showing them all |
+| | · Builder writes it | *in progress* |
+| | · New agent reviews it | |
+| | · Fixes, if needed, checked by another agent | |
+| ⬜ | Task 5: the frog moves on your screen | Poses play in the real window |
+| ⬜ | Checks on the real app | R1 signing, R2 it runs, R7 it looks right |
+| ⬜ | Review of the whole milestone | |
+| ⬜ | Pull request | **Your turn:** approve the look, then merge |
+
+### The whole project
+
+| | Milestone | What it adds |
+|---|---|---|
+| ✅ | M1. On the screen | A still frog, a menu and a startup setting. Merged Dec 12. |
+| 🔨 | **M2. Alive** | Every pose, moving |
+| ⬜ | M3. A life of its own | It sits, works, naps and croaks by itself, and notices when you leave |
+| ⬜ | M4. Yours | Click it, drag it, and it remembers its place |
+
+✅ done · 🔨 in progress · ⛔ blocked · ⬜ not started
+
+**More:** [what happened and why](build-record.md) · [agents, skills and tools](workflow-log.md) · [M2 review findings](reviews/milestone-2.md)
+
+## Details, for resuming
+
 States: `not started`, `building`, `in review`, `fixing`, `waiting for owner`, `blocked`, `accepted by the owner`, `done`.
 
 | Item | Branch | State | Start commit | Last reviewed commit | Fix round | Depends on | Next action |

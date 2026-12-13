@@ -17,3 +17,4 @@ Rules that are easy to miss:
 - Never weaken, skip or delete a check to make it pass. Only the owner can accept a failure.
 - Never type a password.
 - The owner studies how this is built. Log every subagent, skill and tool in `docs/workflow-log.md` as it is used, including skills that fitted but weren't loaded.
+- The owner should always know what is being worked on. Update **Right now** at the top of `docs/progress.md` at every change of state, and say in chat what is done, in progress and next.

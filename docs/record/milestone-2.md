@@ -45,3 +45,5 @@ In date order. Every entry is something that happened: an agent started or retur
 **Agent started: Task 4 builder** (Sonnet). Assignment: every pose's artwork, the animation timing, and the pose sheet, plus the three M1 leftovers above. Why this model: the plan gives every position and timing, and it handled tasks of this kind well in M1.
 
 **The owner asked for all agent, skill and tool use to be documented.** The [workflow log](../workflow-log.md) was added, with planning and M1 filled in from the saved session files. A first count was wrong because those files hold some entries twice; it was redone by entry ID and then matched the record. Writing it showed a miss: `superpowers:systematic-debugging` fitted two problems in M1 and was never loaded. A rule was added to `CLAUDE.md` so later sessions keep the log.
+
+**The owner asked to always know what is being worked on.** `docs/progress.md` now starts with a plain-language **Right now** section: the current task, the milestone's main items, the whole project, and whether anything needs them. The detailed table for resuming is below it. The rule is in `CLAUDE.md`.
