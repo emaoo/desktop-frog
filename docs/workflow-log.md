@@ -83,7 +83,8 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 16 | 00:09 | Reviewer, Task 5 | Opus | Check against plan, then quality | **Approved:** 11 Minor | 15 | 164,000 | 7 |
 | 17 | 00:23 | Re-reviewer, Task 5 | Sonnet | Only the seven fixes, repeating the breaks | All fixed | 11 | 89,000 | 3 |
 | 18 | 00:28 | App evaluator, M2 | Opus | Look at the real app, without the builders' claims | R1, R2 passed; **R7 blocked** partway | 38 | 175,000 | 9 |
-| 19 | 00:37 | Milestone reviewer, M2 | Opus | The whole branch together | Working | | | |
+| 19 | 00:37 | Milestone reviewer, M2 | Opus | The whole branch together | Cut off partway | | | |
+| | 03:12 | woken to finish | | Continue the same review | Working | | | |
 
 ## Each subagent, explained
 

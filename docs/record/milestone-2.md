@@ -142,3 +142,5 @@ The coordinator looked at the pose sheet: every pose matches the reference, with
 **Decision by the coordinator:** *the z's count as part of the sleeping pose*, so the window may stay large enough for all three. Why: the plan's window test says the same, and changing the window's size with every z would mean more work for the Mac. If wrong: the window changes size more often.
 
 **Agent started: M2 milestone reviewer** (Opus). Assignment: review the whole branch against the plan and design, read-only, and decide which deferred Minor findings must be fixed before merging. It doesn't depend on the blocked check.
+
+**M2 milestone reviewer cut off, then continued at 03:12.** The app stopped it partway, before it had reported anything. It was woken with its memory intact, and told to redo whatever it couldn't confirm had finished. The coordinator first checked that nothing had changed: no uncommitted work, the app commit still stands, no test frog running, and no pull request open.

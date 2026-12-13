@@ -2,9 +2,9 @@
 
 ## Right now
 
-*Updated Dec 13, 00:37*
+*Updated Dec 13, 03:12*
 
-**Working on:** Milestone 2, the review of the whole milestone. An agent is reading all of it together. [See the app beside the approved artwork](evidence/milestone-2/side-by-side.png).
+**Working on:** Milestone 2, the review of the whole milestone. An agent is reading all of it together. It was cut off partway and is now continuing. [See the app beside the approved artwork](evidence/milestone-2/side-by-side.png).
 
 **Time left:** about 25 minutes until the M2 pull request, if the reviews find nothing big. This is an estimate from how long M1's steps took.
 
