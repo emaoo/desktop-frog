@@ -194,7 +194,7 @@ private func isAwake(_ a: Activity) -> Bool { a == .sitting || a == .laptop }
         let share = Double(laptops) / Double(seeds)
         if share > 0.65 { return .active }
         if share < 0.35 { return .quiet }
-        return share > 0.35 && share < 0.65 ? .between : nil
+        return .between
     }
     /// Input on the ticks `ticksBeforeEnd` says, counted back from the tick where the activity ends (0).
     private func levelWithInput(timings: Timings = routineOnly(), _ onTick: @escaping (_ ticksBeforeEnd: Int) -> Bool) -> OwnerLevel? {
@@ -374,10 +374,11 @@ private func isAwake(_ a: Activity) -> Bool { a == .sitting || a == .laptop }
         #expect(sitting.min()! <= 5 && sitting.max()! >= 7)
         #expect(laptop.min()! <= 8 && laptop.max()! >= 12)
         // A gap rounded up to a whole second is equally likely 5, 6 or 7 s sitting (mean 6, deviation
-        // 0.82, so over 1000 the mean's deviation is 0.026) and 8 to 12 s on the laptop (mean 10,
-        // deviation 1.41, so 0.045 over 1000). Limits of 0.15 and 0.25 are about five and a half.
-        #expect(abs(sitting.reduce(0, +) / Double(sitting.count) - 6) < 0.15)
-        #expect(abs(laptop.reduce(0, +) / Double(laptop.count) - 10) < 0.25)
+        // 0.82) and 8 to 12 s on the laptop (mean 10, deviation 1.41). Over about 20,900 sitting gaps
+        // and 7,800 laptop gaps the mean's deviation is 0.006 and 0.016, so limits of 0.05 and 0.1
+        // are about nine and six deviations.
+        #expect(abs(sitting.reduce(0, +) / Double(sitting.count) - 6) < 0.05)
+        #expect(abs(laptop.reduce(0, +) / Double(laptop.count) - 10) < 0.1)
     }
 
     @Test func inputExactlyOneTickAgoCountsAsInput() {
