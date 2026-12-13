@@ -94,8 +94,9 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | # | When | Role | Model | Assignment | Result | Uses | Tokens | Minutes |
 |---|---|---|---|---|---|---|---|---|
 | 21 | 05:57 | Builder, Task 6 | Sonnet | The routine: what the frog does next, and when | Done | 17 | 101,000 | 7 |
-| | 06:08 | woken for fix round 1 | | Six findings | *Working* | | | |
+| | 06:08 | woken for fix round 1 | | Six findings | Done, says all six are fixed | 9 | 128,000 | 4 |
 | 22 | 06:04 | Reviewer, Task 6 | Opus | Check against plan, then quality | **Needs fixes:** 1 Important, 5 Minor | 9 | 99,000 | 4 |
+| 23 | 06:13 | Re-reviewer, Task 6 | Sonnet | Only the six fixes, repeating the breaks | *Working* | | | |
 
 ## Each subagent, explained
 
@@ -279,6 +280,7 @@ The tables above are a summary. This section says what each agent was asked, wha
 - **Asked to:** build the part of the frog that decides what it does next: sitting, working on its laptop or napping, how long for, and when it blinks and croaks. It works with a made-up clock, so a test can run thousands of hours in seconds.
 - **Did:** built it, with 37 new tests. One of them plays 2,000 hours of frog life in about 4 seconds. Of about 25 deliberate breaks, three went unnoticed at first, so it added tests for them.
 - **Said openly:** two breaks still go unnoticed, because they change nothing anyone could observe. It also added two small public pieces that the plan didn't list, for the reviewer to judge.
+- **Woken once, to fix six findings** from agent 22. It added eight tests, and one starts the clock at a large, uneven time like a real Mac's.
 - [Read the full transcript](../.superpowers/transcripts/21-task-6-builder.md)
 
 #### 22. Task 6 reviewer
@@ -288,6 +290,12 @@ The tables above are a summary. This section says what each agent was asked, wha
 - **Also found:** 12 of its 18 breaks went unnoticed. One reason is that every test starts the clock at zero, while a real Mac's clock starts at a large number.
 - **Why it matters:** it looked one task ahead. The helper is harmless by itself and wrong for what comes next.
 - [Read the full transcript](../.superpowers/transcripts/22-task-6-reviewer.md)
+
+#### 23. Task 6 re-reviewer
+
+- **Asked to:** judge only the six fixes, by repeating the breaks on its own copy, and decide whether the builder is right that one of them can't be noticed by any test.
+- *Still working.*
+- [Read the full transcript](../.superpowers/transcripts/23-task-6-re-reviewer.md)
 
 ## Tools
 

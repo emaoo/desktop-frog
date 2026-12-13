@@ -67,3 +67,7 @@ In date order. Every entry is something that happened: an agent started or retur
 **Decision by the coordinator:** the five Minor findings are fixed in the same round. Why: Task 7 builds on these tests, and 10 unseen breaks in the frog's decisions are too many. If wrong: a slightly longer round.
 
 **Fix round 1 of 5 started for Task 6,** at 06:08. The same builder was woken with the findings word for word.
+
+**Builder returned from Task 6 fix round 1.** Commit `e10e21f`: tests and the helper, plus one word in `Timings.swift`. Claimed: 150 of 150 tests pass from a clean build, and each named break is now caught, except one. It says that one ("the level read for 60 s earlier") changes nothing, because the meter has already forgotten the older seconds. The re-reviewer is asked to check that.
+
+**Agent started: Task 6 re-reviewer** (Sonnet), at 06:13. Assignment: judge only the six fixes, repeating the breaks on its own copy.
