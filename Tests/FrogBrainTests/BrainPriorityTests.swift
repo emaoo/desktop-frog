@@ -42,6 +42,22 @@ func driverIn(_ target: Activity, idleThen: Int) -> BrainDriver? {
     return nil
 }
 
+/// A driver in `target` (reached with an owner who is always active), one tick before that activity's time is up.
+func driverJustBeforeEnd(of target: Activity) -> BrainDriver? {
+    for seed in 0..<UInt64(200) {
+        var d = BrainDriver(seed: seed, timings: routineOnly())
+        // Go through activities until `target` begins.
+        var guardCount = 0
+        while d.brain.activity != target, guardCount < 6 { _ = d.runToFirstChange(input: { _ in true }); guardCount += 1 }
+        guard d.brain.activity == target else { continue }
+        var probe = d
+        guard probe.runToFirstChange(input: { _ in true }) != nil else { continue }
+        for _ in 1..<(probe.tickCount - d.tickCount) { d.step(input: true) }
+        return d
+    }
+    return nil
+}
+
 /// The brain at its start with the owner away: the first tick reports no input ever.
 func awayDriver(seed: UInt64) -> BrainDriver {
     var d = BrainDriver(seed: seed)
@@ -131,7 +147,7 @@ func awayDriver(seed: UInt64) -> BrainDriver {
             d.step(input: true)
             let returned = d.now
             let ended = d.runToFirstChange(input: { _ in true })
-        let end = try #require(ended)
+            let end = try #require(ended)
             #expect(end.from == .sitting && end.reason == .timeUp)
             shortest = min(shortest, end.time - returned)
             longest = max(longest, end.time - returned)
@@ -243,18 +259,81 @@ func awayDriver(seed: UInt64) -> BrainDriver {
     }
 
     @Test func nothingInterruptsADrag() {
-        var d = BrainDriver(seed: 11)
-        d.step(input: true)
-        d.hand { $0.dragBegan(now: $1) }
-        // Worst case for the frog: the system says nobody has touched anything for a long time.
-        for j in 1...400 { #expect(activityChanges(d.step(idle: 400 + Double(j))).isEmpty) }
-        #expect(d.brain.activity == .dragging)
-        #expect(activityChanges(d.hand { $0.dropped(now: $1) }) == [change(.dragging, .sitting, .dropped)])
-        let dropped = d.now
-        // Away sleep can begin only 300 s after the drop.
-        for j in 1...299 { #expect(activityChanges(d.step(idle: 1000 + Double(j))).isEmpty) }
-        #expect(activityChanges(d.step(idle: 1300)) == [change(.sitting, .awaySleep, .ownerAway)])
-        #expect(d.now - dropped == 300)
+        // 700 s is past the longest routine activity, so a drag given a routine end would be cut short.
+        for seed in 0..<UInt64(40) {
+            var d = BrainDriver(seed: seed)
+            d.step(input: true)
+            d.hand { $0.dragBegan(now: $1) }
+            // Worst case for the frog: the system says nobody has touched anything for a long time.
+            for j in 1...700 { #expect(activityChanges(d.step(idle: 400 + Double(j))).isEmpty, "seed \(seed)") }
+            #expect(d.brain.activity == .dragging)
+            #expect(activityChanges(d.hand { $0.dropped(now: $1) }) == [change(.dragging, .sitting, .dropped)])
+            let dropped = d.now
+            // Away sleep can begin only 300 s after the drop.
+            for j in 1...299 { #expect(activityChanges(d.step(idle: 1000 + Double(j))).isEmpty) }
+            #expect(activityChanges(d.step(idle: 1300)) == [change(.sitting, .awaySleep, .ownerAway)])
+            #expect(d.now - dropped == 300)
+        }
+    }
+
+    @Test func nothingInterruptsAJump() {
+        // A click lands one tick before the routine's end; the jump must not inherit that end.
+        for target in [Activity.sitting, .laptop, .nap] {
+            for _ in 0..<1 {
+                guard var d = driverJustBeforeEnd(of: target) else { Issue.record("no \(target)"); continue }
+                #expect(activityChanges(d.hand { $0.clicked(now: $1) }) == [change(target, .jumping, .clicked)])
+                let end = d.brain.jumpEndsAt!
+                for _ in 1...3 { #expect(activityChanges(d.step(input: true)).isEmpty) }
+                #expect(activityChanges(d.brain.tick(now: end, secondsSinceInput: 1)) == [change(.jumping, .sitting, .jumpEnded)])
+            }
+        }
+    }
+
+    @Test func aStrayDropChangesNothing() {
+        // The owner began a drag during a jump (ignored) and lets go later. The drop is ignored too:
+        // it may not end a nap, a laptop or an away sleep, nor let a due routine change or a blink in.
+        for target in [Activity.sitting, .laptop, .nap] {
+            guard var d = driverJustBeforeEnd(of: target) else { Issue.record("no \(target)"); continue }
+            #expect(d.hand { $0.dropped(now: $1) }.isEmpty, "\(target)")        // time is up on this call
+            #expect(d.brain.activity == target)
+            #expect(activityChanges(d.step(input: true)).first.map { if case .changed(let f, _, .timeUp) = $0 { f == target } else { false } } == true)
+        }
+        var away = awayDriver(seed: 4)
+        for _ in 1...5 { away.step(idle: noInputYet) }
+        #expect(away.hand { $0.dropped(now: $1) }.isEmpty)
+        #expect(away.brain.activity == .awaySleep)
+        // The next check does the rest: the drop was a sign of the owner.
+        #expect(activityChanges(away.step(idle: noInputYet)) == [change(.awaySleep, .sitting, .ownerReturned)])
+    }
+
+    @Test func ignoredCallsMakeNoBlinkOrCroak() {
+        var t = routineOnly()
+        t.sittingBlinkGap = 5...5
+        t.croakGap = 5...5
+        var d = BrainDriver(seed: 1, timings: t)
+        for _ in 1...4 { #expect(d.step(input: true).isEmpty) }
+        #expect(d.hand { $0.dropped(now: $1) }.isEmpty)       // a blink and a croak are due, but the call does nothing
+        #expect(d.step(input: true) == [.blink, .croak])
+    }
+
+    @Test func inputBetweenChecksStillCountsAsInput() {
+        // Every check reports input exactly one check ago (so the owner is active), and a stray call lands
+        // just before each check. The meter measures from the last check, not from that call.
+        var laptops = 0
+        let seeds = 300
+        for seed in 0..<UInt64(seeds) {
+            var b = Brain(now: 0, timings: routineOnly(), seed: seed)
+            var t = 0.0
+            search: while t < 1000 {
+                t += 1
+                _ = b.dropped(now: t - 0.1)
+                for case .changed(_, let to, _) in b.tick(now: t, secondsSinceInput: 1) {
+                    if to == .laptop { laptops += 1 }
+                    break search
+                }
+            }
+        }
+        #expect(Double(laptops) / Double(seeds) > 0.65)
     }
 
     @Test func dropStartsSitting() throws {
@@ -363,7 +442,7 @@ func awayDriver(seed: UInt64) -> BrainDriver {
             #expect(activityChanges(d.hand(isInput: false) { $0.macWoke(now: $1) }) == [change(.sitting, .sitting, .macWoke)])
             let woke = d.now
             let ended = d.runToFirstChange(input: { _ in true })
-        let end = try #require(ended)
+            let end = try #require(ended)
             #expect(end.time - woke >= 300 && end.time - woke <= 600)
         }
         #expect(checked > 5)

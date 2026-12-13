@@ -20,6 +20,10 @@ struct DayModel {
 
     var routine: Bool { current == .sitting || current == .laptop || current == .nap }
 
+    /// How long the current stretch between two checks is, so how late the next check may make things.
+    var checkGap = 1.0
+    var tickFinishedAJump = false
+
     /// Reads one call's events. `call` is what this file asked for.
     mutating func observe(_ events: [BrainEvent], at now: Double, call: String) {
         for event in events {
@@ -27,6 +31,13 @@ struct DayModel {
             case .changed(let from, let to, let reason):
                 if from != current { problem("changed from \(from) but the frog was \(current)", at: now) }
                 if to == .jumping && !(call == "click" && reason == .clicked) { problem("jumped after \(call)", at: now) }
+                // Nothing cuts a jump or a drag short: only the end of the jump and the drop end them.
+                if from == .jumping && reason != .jumpEnded { problem("jump ended by \(reason)", at: now) }
+                if from == .dragging && reason != .dropped { problem("drag ended by \(reason)", at: now) }
+                if from == .jumping && (now - since < 3.2 - 1e-9 || now - since > 3.2 + checkGap) {
+                    problem("jump lasted \(now - since) with checks \(checkGap) apart", at: now)
+                }
+                if reason == .jumpEnded && call == "tick" { tickFinishedAJump = true }
                 if to == .awaySleep {
                     if now - lastSign < 300 { problem("away sleep after only \(now - lastSign) s", at: now) }
                     if reason != .ownerAway { problem("away sleep for \(reason)", at: now) }
@@ -35,8 +46,10 @@ struct DayModel {
                 if from == .awaySleep && to == .sitting && reason == .ownerReturned && now - lastSign >= 300 {
                     problem("returned though idle was \(now - lastSign)", at: now)
                 }
-                if from == .jumping && now - since > 4.2 { problem("jump lasted \(now - since)", at: now) }
                 if from == .awaySleep && reason == .timeUp { problem("away sleep timed out", at: now) }
+                if reason == .timeUp && (now - since < 300 || now - since > 600 + checkGap) {
+                    problem("\(from) ended by time after \(now - since) with checks \(checkGap) apart", at: now)
+                }
                 if to == .jumping { jumps += 1 }
                 if to == .nap { naps += 1 }
                 if to == .laptop { laptops += 1 }
@@ -51,17 +64,21 @@ struct DayModel {
         }
     }
 
-    /// Checks at the end of each second.
+    /// Checks after each check (tick). A tick that finishes a jump leaves the five-minute rule to the next one.
     mutating func checkRest(at now: Double) {
-        if routine && now - since > 601 { problem("\(current) lasted \(now - since)", at: now) }
-        if current == .jumping && now - since > 4.2 { problem("still jumping after \(now - since)", at: now) }
-        if routine && now - lastSign >= 300 { problem("\(current) with idle \(now - lastSign)", at: now) }
-        if current == .awaySleep && now - lastSign < 300 { problem("away with idle \(now - lastSign)", at: now) }
+        if routine && now - since > 600 { problem("\(current) still going after \(now - since)", at: now) }
+        if current == .jumping && now - since >= 3.2 { problem("still jumping after \(now - since)", at: now) }
+        if !tickFinishedAJump {
+            if routine && now - lastSign >= 300 { problem("\(current) with idle \(now - lastSign)", at: now) }
+            if current == .awaySleep && now - lastSign < 300 { problem("away with idle \(now - lastSign)", at: now) }
+        }
+        tickFinishedAJump = false
     }
 }
 
 /// One simulated day. The owner alternates between working at some pace and breaks, and now and then
-/// clicks, drags or closes and opens the lid. Ticks are exactly one second apart.
+/// clicks, drags or closes and opens the lid. Those calls come at any moment, between checks. The checks
+/// are a second apart, now and then a few seconds late and rarely minutes late.
 func simulateADay(seed: UInt64, hours: Int = 24) -> DayModel {
     var rng = SeededRandom(seed: seed &+ 7_000_000)
     func chance(_ p: Double) -> Bool { Double.random(in: 0..<1, using: &rng) < p }
@@ -71,9 +88,11 @@ func simulateADay(seed: UInt64, hours: Int = 24) -> DayModel {
     var lastInput = 0.0, sleepBonus = 0.0       // what the system would call idle: since input, plus hours asleep
     var breakLeft = 0, dragLeft = 0
     var pace = 0.3
+    var nextCheck = 1.0
 
     for second in 1...(hours * 3600) {
-        let now = Double(second)
+        let end = Double(second)
+        let now = end - Double.random(in: 0..<1, using: &rng)       // when the owner's input and hand calls happen
         var inputNow = false
 
         // The owner's own pace and breaks.
@@ -125,9 +144,15 @@ func simulateADay(seed: UInt64, hours: Int = 24) -> DayModel {
             if !jumpUnderWay && model.current != .sitting { model.problem("wake left \(model.current)", at: now) }
         }
 
-        let events = brain.tick(now: now, secondsSinceInput: now - lastInput + sleepBonus)
-        model.observe(events, at: now, call: "tick")
-        model.checkRest(at: now)
+        // The check, unless this one is late.
+        guard end >= nextCheck else { continue }
+        let events = brain.tick(now: end, secondsSinceInput: end - lastInput + sleepBonus)
+        model.observe(events, at: end, call: "tick")
+        model.checkRest(at: end)
+        let late = chance(1.0 / 20_000) ? Double(Int.random(in: 60...300, using: &rng))
+            : chance(1.0 / 300) ? Double(Int.random(in: 2...5, using: &rng)) : 1.0
+        nextCheck = end + late
+        model.checkGap = late
     }
     return model
 }
@@ -148,12 +173,12 @@ func simulateADay(seed: UInt64, hours: Int = 24) -> DayModel {
             d.run(ticks: 50, input: { _ in true })
             d.now += 8 * 3600
             let first = d.step(input: true)
-            #expect(first.filter { if case .changed = $0 { true } else { false } }.count <= 1, "seed \(seed)")
+            #expect(activityChanges(first).count <= 1, "seed \(seed)")
             #expect(first.filter { $0 == .blink }.count <= 1 && first.filter { $0 == .croak }.count <= 1)
             // Then calm: no second change, no croak (the next is 300 s away), and blinks no closer than 4 s.
             var blinks = 0
             d.run(ticks: 10, input: { _ in true }, observe: { _, _, events in
-                #expect(events.filter { if case .changed = $0 { true } else { false } }.isEmpty)
+                #expect(activityChanges(events).isEmpty)
                 blinks += events.filter { $0 == .blink }.count
                 #expect(!events.contains(.croak))
             })
@@ -171,21 +196,21 @@ func simulateADay(seed: UInt64, hours: Int = 24) -> DayModel {
         #expect(activityChanges(b.tick(now: gap + 1, secondsSinceInput: 8 * 3600 + 1)) == [change(.sitting, .awaySleep, .ownerAway)])
     }
 
-    @Test func aWakeDoesNotCountHoursAsAwakeTime() {
-        // The next croak is due after 400 awake seconds; 100 passed, then the Mac slept 8 hours.
+    @Test func wakesLoseNoAwakeTime() {
+        // The next croak is due after 400 awake seconds. The app's clock stops while the Mac sleeps, so
+        // ten wakes along the way (each its own second) change nothing: the croak comes at 400 s.
         var t = routineOnly()
         t.croakGap = 400...400
         t.activityLength = 99_999...99_999
         t.sittingBlinkGap = 99_999...99_999
         var d = BrainDriver(seed: 1, timings: t)
-        d.run(ticks: 100, input: { _ in true })
-        d.now += 8 * 3600
-        d.hand(isInput: false) { $0.macWoke(now: $1) }
-        let woke = d.now
         var croaks: [Double] = []
-        d.run(ticks: 600, input: { _ in true }, observe: { time, _, events in
-            if events.contains(.croak) { croaks.append(time - woke) }
-        })
-        #expect(croaks == [300])
+        for second in 1...500 {
+            let events = second % 40 == 0
+                ? d.hand(isInput: false) { $0.macWoke(now: $1) }
+                : d.step(input: true)
+            if events.contains(.croak) { croaks.append(d.now) }
+        }
+        #expect(croaks == [400])
     }
 }
