@@ -80,3 +80,19 @@ Reviewed `b8f5371..37bcd29`. **All 20 fixed, nothing new broken.** The re-review
 | T8R-M3 | `scripts/test.sh` | "0 tests passed" would count as a pass | Given to the installer task |
 | T8R-M4 | `AppControllerTests` | A leftover function nothing uses | Given to the installer task |
 | T8R-M5 | `LogChecker` | Some long silences are either an honest stall or a fault, and the log can't tell which. The report doesn't mention them. | Given to the installer task: the report will show them |
+
+## Installer and startup gaps
+
+Reviewed `6ecdad7..25d4d7f`. **Needs fixes:** 0 Critical, 5 Important, 9 Minor. Single interruptions and ordinary failures were safe in every try, including 120 tries of closing a real terminal in the middle.
+
+| ID | Where | Finding | State |
+|---|---|---|---|
+| IG-I1 | `install.sh` | A second interruption right after the first, or one just after a failure, can leave no Frog and say nothing. 9 of 41 tries. | In fix round 1 |
+| IG-I2 | `install.sh` | If something else appears where Frog belongs during the swap, it is deleted without a word | In fix round 1 |
+| IG-I3 | `install.sh` | It can say "the running Frog was stopped" while it is still running | In fix round 1 |
+| IG-I4 | `FrogMenu` | If macOS refuses but the setting changed anyway, the menu says "Couldn't Change" | In fix round 1 |
+| IG-I5 | `test-install.sh` | The rule for which Frog to stop, as it will really run, has no test. The rule itself is right. | In fix round 1 |
+| IG-M1 to M8 | `install.sh` | A name clash with an old leftover, messages that leave something out, one more way to interrupt, leftovers that aren't mentioned, an unused variable | In fix round 1 |
+| IG-M9 | Tests | Seven breaks in the installer and one in the log checker that no test noticed | In fix round 1 |
+
+**Cannot verify without touching the owner's Frog:** the real swap in `/Applications`. The reviewer compared that path with the tested one: only the place, one check of that place, and the wider rule for stopping a Frog differ.

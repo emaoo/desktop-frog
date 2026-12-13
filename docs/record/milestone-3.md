@@ -165,3 +165,13 @@ Both lessons are now in the rules every later reviewer gets.
 **Check (coordinator):** `scripts/test.sh` on `25d4d7f` gave exit code 0 and "Test run with 351 tests passed". The owner's Frog is the same one as before the builder started: same folder, build `1dd277c`, not running.
 
 **Agent started: installer and startup reviewer** (Opus), at 11:11. Assignment: check `6ecdad7..25d4d7f` against the assignment, then its quality, read-only. Why the most capable model: this script could delete something of the owner's.
+
+**Agent returned: installer and startup reviewer.** Result: **needs fixes**. 0 Critical, 5 Important, 9 Minor, in the [review file](../reviews/milestone-3.md). The ordinary failures and interruptions are safe. Rare ones could still leave the owner without a Frog and without a message, delete something that isn't this project's, or say a Frog was stopped when it wasn't.
+
+**Decision by the coordinator**
+
+30. *All fourteen are fixed now, Minor ones too.* Why: this script works on the owner's own app, and M3 ends by asking to run it there. If wrong: one more fix round.
+
+**Fix round 1 of 5 started for the installer and startup gaps,** at 11:27. The same builder was woken with the findings word for word.
+
+**Asked the owner in chat,** at 11:12, for permission to use the screen for R2, R8 and R10. No answer yet; nothing that uses the screen starts without one.

@@ -109,7 +109,8 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 28 | 08:40 | Reviewer, Task 8 | Opus | Check against plan, then quality | **Needs fixes:** 5 Important, 15 Minor | 36 | 210,000 | 30 |
 | 29 | 10:25 | Re-reviewer, Task 8 | Sonnet | Only the twenty fixes, repeating every break | All fixed, 5 new Minor | 42 | 174,000 | 22 |
 | 30 | 10:48 | Builder, installer and startup gaps | Sonnet | Four gaps from M1, and five leftovers from Task 8 | Done, with concerns | 61 | 234,000 | 23 |
-| 31 | 11:11 | Reviewer, installer and startup gaps | Opus | Check against the assignment, then quality | *Working* | | | |
+| | 11:27 | woken for fix round 1 | | Fourteen findings | *Working* | | | |
+| 31 | 11:11 | Reviewer, installer and startup gaps | Opus | Check against the assignment, then quality | **Needs fixes:** 5 Important, 9 Minor | 24 | 157,000 | 15 |
 
 ## Each subagent, explained
 
@@ -382,7 +383,9 @@ The tables above are a summary. This section says what each agent was asked, wha
 
 - **Asked to:** check the installer as the one script that could delete something of yours. It must look at the moments the tests don't name, and compare what the script says with what really happened.
 - **Why the most capable model:** a mistake here could lose your app, and the real path can't be tried without touching it.
-- *Working.*
+- **Found five Important problems** that 46 passing tests had missed. The worst: two interruptions a fraction of a thousandth of a second apart could leave you with no Frog and no message. Another: the installer could delete something that wasn't its own.
+- **How it found them:** it attacked the moments *between* the tested ones, hundreds of times. It also broke the installer in seven ways of its own that no test noticed.
+- **It disagreed with the builder:** the builder wrote that one rule can't be tested without touching a real Frog. The reviewer showed how, by only listing what would be stopped.
 - [Read the full transcript](../.superpowers/transcripts/31-installer-reviewer.md)
 
 ## Tools
