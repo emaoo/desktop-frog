@@ -153,3 +153,7 @@ One oddity, allowed by the design: opening Frog a second time brought it to the 
 **Fix round 1 of 5 started for the milestone review.** The Task 3 builder was resumed to write the missing test. Only a test changes, so the app commit should still stand.
 
 **Paused at the owner's request**, because their battery is low. No new agents start until they return. Still running when this was written: the builder adding the test for MR-I1. Left to do in M1: re-check that fix, send the owner the by-eye checklist for R2, open the pull request, then R4–R6 with the owner.
+
+**Builder returned from milestone fix round 1**, after the pause was requested. Commit `157662b`, tests only. One new test checks the frog's real window after launching, hiding and reopening. Another clicks the real menu bar button and checks that the menu opens. Builder's claim: each of four deliberate breaks made a test fail, and 22 of 22 tests pass, 20 runs in a row. Full output of a clean build and test run: [clean-build-and-tests.txt](../evidence/milestone-1/clean-build-and-tests.txt). Its concern: a frog, an icon and an open menu flash on the screen while the tests run.
+
+**Not yet re-checked by another agent.** That is the first thing to do when the owner returns.
