@@ -2,9 +2,9 @@
 
 ## Right now
 
-*Updated Dec 12, 23:35*
+*Updated Dec 12, 23:36*
 
-**Working on:** Milestone 2, Task 4: drawing and animating every pose. A builder agent is writing it.
+**Working on:** Milestone 2, Task 4: drawing and animating every pose. It's built, and a new agent is reviewing it. [See every pose](evidence/milestone-2/pose-sheet.png).
 
 **Needs you:** nothing until the M2 pull request.
 
@@ -14,8 +14,8 @@
 |---|---|---|
 | ✅ | Start the branch, settle how to check a moving frog | An agent can look at the frog on your real screen |
 | 🔨 | **Task 4: all the artwork** | Every pose, plus one picture showing them all |
-| | · Builder writes it | *in progress* |
-| | · New agent reviews it | |
+| ✅ | · Builder writes it | Done, 45 tests pass |
+| 🔨 | · New agent reviews it | *in progress* |
 | | · Fixes, if needed, checked by another agent | |
 | ⬜ | Task 5: the frog moves on your screen | Poses play in the real window |
 | ⬜ | Checks on the real app | R1 signing, R2 it runs, R7 it looks right |
@@ -51,7 +51,7 @@ States: `not started`, `building`, `in review`, `fixing`, `waiting for owner`, `
 | M1 steps 4–6: evidence, pull request, tell the owner | `m1-on-screen` | done | – | – | – | M1 step 3 | [Pull request 1](https://github.com/emaoo/desktop-frog/pull/1) |
 | M1 startup checks, R4–R6 | `m1-on-screen` | done | – | `1dd277c` | – | M1 pull request | All passed |
 | M1 step 7: owner's approval and merge | `m1-on-screen` | done | – | – | – | – | Merged by the owner as `0548cb4` |
-| Task 4: All the artwork | `m2-artwork` | building | `22f5539` | – | 0 | M1 merged | Builder is working |
+| Task 4: All the artwork | `m2-artwork` | in review | `517c224` | – | 0 | M1 merged | Reviewer is checking `e088e02` |
 | Task 5: The frog moves on the screen | `m2-artwork` | not started | – | – | 0 | Task 4 | – |
 | M2 end steps 1–7 | `m2-artwork` | not started | – | – | 0 | Tasks 4–5 | – |
 | Task 6: The routine | `m3-routine` | not started | – | – | 0 | M2 merged | – |

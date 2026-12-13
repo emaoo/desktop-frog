@@ -47,3 +47,18 @@ In date order. Every entry is something that happened: an agent started or retur
 **The owner asked for all agent, skill and tool use to be documented.** The [workflow log](../workflow-log.md) was added, with planning and M1 filled in from the saved session files. A first count was wrong because those files hold some entries twice; it was redone by entry ID and then matched the record. Writing it showed a miss: `superpowers:systematic-debugging` fitted two problems in M1 and was never loaded. A rule was added to `CLAUDE.md` so later sessions keep the log.
 
 **The owner asked to always know what is being worked on.** `docs/progress.md` now starts with a plain-language **Right now** section: the current task, the milestone's main items, the whole project, and whether anything needs them. The detailed table for resuming is below it. The rule is in `CLAUDE.md`.
+
+**Agent returned: Task 4 builder.** Result: done, with concerns. Commit `e088e02`. Claimed, not yet independently reviewed:
+
+- 45 of 45 tests pass from a clean build, with no warnings. Failing runs were saved first, except for two refusal tests: before the change, those options would have started the real app inside the test.
+- About 50 deliberate breaks, each now caught. Two first went unnoticed: cutting off the jump height instead of rounding it, and a slower jump cadence, because that test read its expected number from the code it was testing. Both tests were strengthened.
+- The [pose sheet](../evidence/milestone-2/pose-sheet.png) has 27 labeled frames.
+
+The coordinator looked at the pose sheet: every pose matches the reference, with hard edges and nothing cut off.
+
+**The coordinator's answers to its concerns**
+
+- *The reference's heart fades out; ours disappears at the midpoint of that fade.* The plan chose this. The owner sees it before approving the look.
+- *The reference draws the dangling frog 5 pixels higher.* That only raised it inside its picture frame. Where a dragged frog goes is decided in Task 9.
+
+**Agent started: Task 4 reviewer** (Opus). Assignment: check `517c224..e088e02` against the plan and design, then its quality, read-only, and try breaks the builder didn't. Why this model: the timing has many edge cases.
