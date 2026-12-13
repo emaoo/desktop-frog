@@ -41,13 +41,30 @@ private let smallWindow = CGRect(x: far + 476, y: far, width: 84, height: 56)
 @MainActor func panels() -> [FrogPanel] { NSApplication.shared.windows.compactMap { $0 as? FrogPanel } }
 
 /// True if any part of `frame` is on a real screen.
-@MainActor private func touchesARealScreen(_ frame: CGRect) -> Bool {
+@MainActor func touchesARealScreen(_ frame: CGRect) -> Bool {
     !frame.isEmpty && NSScreen.screens.contains { $0.frame.intersects(frame) }
+}
+
+/// Remembers every time a window moved or changed size onto a real screen, however briefly.
+@MainActor final class RealScreenWatcher {
+    private(set) var offenders: [CGRect] = []
+    private var tokens: [NSObjectProtocol] = []
+    init(_ window: NSWindow) {
+        for name in [NSWindow.didMoveNotification, NSWindow.didResizeNotification] {
+            tokens.append(NotificationCenter.default.addObserver(forName: name, object: window, queue: nil) { [weak self, weak window] _ in
+                MainActor.assumeIsolated {
+                    guard let frame = window?.frame else { return }
+                    if touchesARealScreen(frame) { self?.offenders.append(frame) }
+                }
+            })
+        }
+    }
+    func stop() { tokens.forEach(NotificationCenter.default.removeObserver); tokens = [] }
 }
 
 /// Launches a controller the way the app does and finds its own window, not one
 /// left by another test. The frog starts on a made-up screen far from every real one, and the
-/// test fails if its window is ever on a real screen. Closes the window afterwards; the menu bar
+/// test fails if its window is on a real screen at any moment (a watcher sees every move and resize). Closes the window afterwards; the menu bar
 /// icon goes when the controller is released.
 @MainActor func withLaunchedFrog(login: FakeLogin = FakeLogin(), time: FakeTime = FakeTime(),
                                  logPath: String? = nil, showPose: Pose? = nil, screens: ScreenBox? = nil,
@@ -65,9 +82,12 @@ private let smallWindow = CGRect(x: far + 476, y: far, width: 84, height: 56)
     #expect(mine.count == 1)
     guard let panel = mine.first else { return }
     defer { panel.orderOut(nil); panel.close() }
+    let watcher = RealScreenWatcher(panel)         // sees every move and resize, not only the first and last frame
     #expect(!touchesARealScreen(panel.frame), "the frog's window is on a real screen: \(panel.frame)")
     body(controller, panel)
     #expect(!touchesARealScreen(panel.frame), "the frog's window ended on a real screen: \(panel.frame)")
+    watcher.stop()
+    #expect(watcher.offenders.isEmpty, "the frog's window was on a real screen at some moment: \(watcher.offenders)")
 }
 
 @MainActor @Test func launchShowsHidingRemovesAndReopeningRestoresTheWindow() {
@@ -305,4 +325,19 @@ private func events(_ path: String) throws -> [String] { try readLog(path).map {
         }
         #expect(poses == ["jumping", "sitting", "jumping", "sitting", "jumping"], "\(poses)")
     }
+}
+
+
+@MainActor @Test func theRealScreenWatcherSeesAWindowMovingOntoARealScreenEvenIfItLeavesAtOnce() throws {
+    // The window is never shown here, so nothing flashes; the watcher must still notice the frame.
+    _ = NSApplication.shared
+    guard let screen = NSScreen.screens.first else { return }
+    let panel = FrogPanel()
+    defer { panel.close() }
+    let watcher = RealScreenWatcher(panel)
+    defer { watcher.stop() }
+    panel.setFrame(CGRect(x: screen.frame.minX + 10, y: screen.frame.minY + 10, width: 84, height: 56), display: false)
+    panel.setFrame(CGRect(x: far, y: far, width: 84, height: 56), display: false)     // gone again before anyone could look
+    #expect(!touchesARealScreen(panel.frame))
+    #expect(!watcher.offenders.isEmpty, "the watcher missed a move onto a real screen")
 }

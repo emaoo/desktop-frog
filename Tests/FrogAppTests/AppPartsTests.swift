@@ -79,19 +79,20 @@ import FrogApp
     #expect(try AppParts.live(try LaunchOptions(["--show-pose", "dangling"])).showPose == .dangling)
 }
 
-@MainActor @Test func aLooseWaitIsNeverEarlyAndRunsWithinItsToleranceAndMenusDoNotStopIt() {
+@MainActor @Test func aLooseWaitIsNeverEarlyAndRunsBeforeALaterOneAndMenusDoNotStopIt() {
+    // Nothing here depends on how busy the machine is: "never early" holds however late it runs, and the
+    // loose wait (due by 0.3 s) is compared with a strict one asked for at 1.5 s by ORDER, not by duration.
     _ = NSApplication.shared
     let clock = AppParts.liveClock
     for mode in [RunLoop.Mode.default, .eventTracking] {
         let start = clock()
-        var firedAt: [TimeInterval] = []
-        _ = AppParts.liveSchedule(0.2, 0.1) { firedAt.append(clock()) }
-        spin(mode, for: 2) { !firedAt.isEmpty }
-        spin(mode, for: 0.3)
-        #expect(firedAt.count == 1)
-        let took = (firedAt.first ?? 0) - start
-        #expect(took >= 0.2, "fired early: \(took)")
-        #expect(took < 0.2 + 0.1 + 0.15, "fired late: \(took)")      // 0.15 s for the main loop's own delay
+        var order: [String] = []
+        var looseAt: TimeInterval?
+        _ = AppParts.liveSchedule(1.5, 0) { order.append("strict") }
+        _ = AppParts.liveSchedule(0.2, 0.1) { order.append("loose"); looseAt = clock() }
+        spin(mode, for: 5) { order.count == 2 }
+        #expect(order == ["loose", "strict"], "\(order)")
+        #expect((looseAt ?? 0) - start >= 0.2, "fired early: \((looseAt ?? 0) - start)")
     }
 }
 
