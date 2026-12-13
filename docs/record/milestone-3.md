@@ -106,3 +106,7 @@ Both lessons are now in the rules every later reviewer gets.
 **Task 7 done**, after one fix round. Reviewed up to `ca59529`.
 
 **Agent started: Task 8 builder** (Sonnet), at 06:57. Assignment, in three parts with a commit each: move test frogs out of sight and stop stray files; let long waits be loose; then connect the brain to the real app, with the log, the log checker and `--speed`. It may open Frog Dev for a few minutes to measure it. It may not capture the screen, click or type.
+
+**Task 8 builder cut off at 07:09** by the owner's usage limit, which reset at 08:10. Its first two parts were already committed: `e95cf9c`, test frogs out of sight, and `b744be6`, loose waits. The third was partly written and not committed. Because an interrupted agent misses the app's automatic safety check, the coordinator read all its source changes and commands before going on: only what was asked, with no network use, and nothing touching the owner's Frog or the startup setting. No process was left running.
+
+**Task 8 builder woken at 08:11** with its memory intact, to carry on from its own uncommitted work.

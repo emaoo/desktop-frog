@@ -2,9 +2,9 @@
 
 ## Right now
 
-*Updated Dec 13, 06:57*
+*Updated Dec 13, 08:11*
 
-**Working on:** milestone 3, "A life of its own". Task 8 is being built: it connects the frog's brain to the frog on your screen. A test frog, Frog Dev, may appear on your screen for a few minutes.
+**Working on:** milestone 3, "A life of its own". Task 8 is being built: it connects the frog's brain to the frog on your screen. The builder was stopped by the usage limit from 07:09 to 08:10 and has carried on. A test frog, Frog Dev, may appear on your screen for a few minutes.
 
 **Needs you:** nothing yet. Near the end I'll ask before using your screen and before installing anything.
 
