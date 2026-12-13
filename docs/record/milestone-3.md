@@ -82,3 +82,11 @@ Both lessons are now in the rules every later reviewer gets.
 **Task 6 done**, after one fix round. Reviewed up to `e10e21f`.
 
 **Agent started: Task 7 builder** (Sonnet), at 06:18. Assignment: what may interrupt what, the two kinds of sleep, the Mac waking, and 200 simulated days. It also gets decisions 13 to 16 and the two Minor notes. Why a new agent: each task gets a fresh one, which must work from what is written down.
+
+**Agent returned: Task 7 builder.** Result: done, with one concern. Commits `44085f1` (the two Minor notes) and `aaadea3`. Claimed, not yet independently reviewed:
+
+- 181 of 181 tests pass from a clean build, with no warnings. The 200 simulated days take about 3 seconds.
+- About 26 deliberate breaks, all now caught, including swapping each neighboring pair in the order of priority. Two got past the first version of the tests and got new ones.
+- Its doubt: in one check, the simulated-days test works out the owner's last sign with the same rule as the brain, so that check isn't fully independent.
+
+**Agent started: Task 7 reviewer** (Opus), at 06:34. Assignment: check `07fd35c..aaadea3` against the plan and design, then its quality, read-only, with its own breaks and its own independent model of the rules. Why: this is the part the owner specified most closely.

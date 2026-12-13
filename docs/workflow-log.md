@@ -98,7 +98,8 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 22 | 06:04 | Reviewer, Task 6 | Opus | Check against plan, then quality | **Needs fixes:** 1 Important, 5 Minor | 9 | 99,000 | 4 |
 | 23 | 06:13 | Re-reviewer, Task 6 | Sonnet | Only the six fixes, repeating the breaks | All fixed, after being sent back | 9 | 87,000 | 3 |
 | | 06:16 | woken to finish | | Four breaks it hadn't run | Each is noticed | 3 | 92,000 | 1 |
-| 24 | 06:18 | Builder, Task 7 | Sonnet | Priorities, naps, away sleep | *Working* | | | |
+| 24 | 06:18 | Builder, Task 7 | Sonnet | Priorities, naps, away sleep | Done, with one concern | U24 | T24 | N24 |
+| 25 | 06:34 | Reviewer, Task 7 | Opus | Check against plan, then quality | *Working* | | | |
 
 ## Each subagent, explained
 
@@ -305,8 +306,16 @@ The tables above are a summary. This section says what each agent was asked, wha
 #### 24. Task 7 builder
 
 - **Asked to:** add the order of priority to the frog's brain: your hand first, then the five-minute rule, then the routine. It also builds the two kinds of sleep, what happens when the Mac wakes, and a test that plays 200 random days.
-- *Still working.*
+- **Did:** put the whole order of priority in one place in the code, where the steps can be read top to bottom. The 200 random days run in about 3 seconds.
+- **Breaks:** about 26, including swapping each neighboring pair of rules. Two went unnoticed at first. One of them would have counted the hours the Mac slept as time the frog was awake.
+- **Doubt:** part of the 200-day test uses the same rule as the code it tests, so both could be wrong together. Agent 25 was told.
 - [Read the full transcript](../.superpowers/transcripts/24-task-7-builder.md)
+
+#### 25. Task 7 reviewer
+
+- **Asked to:** check the rules you specified most closely, by writing its own version of them and comparing the two over random days.
+- *Still working.*
+- [Read the full transcript](../.superpowers/transcripts/25-task-7-reviewer.md)
 
 ## Tools
 
