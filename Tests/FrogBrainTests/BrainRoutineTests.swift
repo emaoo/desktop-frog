@@ -2,7 +2,7 @@ import Foundation
 import Testing
 import FrogBrain
 
-private let napTable: [OwnerLevel: [Activity: Double]] = [
+private let weightTable: [OwnerLevel: [Activity: Double]] = [
     .active: [.sitting: 2, .laptop: 4, .nap: 1],
     .between: [.sitting: 1, .laptop: 1, .nap: 1],
     .quiet: [.sitting: 2, .laptop: 1, .nap: 4],
@@ -40,7 +40,7 @@ private func isAwake(_ a: Activity) -> Bool { a == .sitting || a == .laptop }
     }
     @Test func weightsMatchTheTable() {
         for level in [OwnerLevel.active, .between, .quiet] {
-            for a in routine { #expect(Timings.standard.weight(a, level) == napTable[level]![a]!) }
+            for a in routine { #expect(Timings.standard.weight(a, level) == weightTable[level]![a]!) }
         }
     }
     @Test func spedUpDividesExactlyFourFields() {
@@ -64,7 +64,7 @@ private func isAwake(_ a: Activity) -> Bool { a == .sitting || a == .laptop }
         var d = BrainDriver(seed: 5, timings: routineOnly(Timings.standard.spedUp(by: 60)))
         var last = 0.0
         var lengths: [Double] = []
-        d.run(seconds: 5000, observe: { t, _, events in
+        d.run(ticks: 5000, observe: { t, _, events in
             if events.contains(where: { if case .changed = $0 { return true } else { return false } }) {
                 lengths.append(t - last); last = t
             }
@@ -93,6 +93,14 @@ private func isAwake(_ a: Activity) -> Bool { a == .sitting || a == .laptop }
         #expect(lengths.max()! <= 601)
         #expect(lengths.min()! < 310)          // the whole range is used, not one length
         #expect(lengths.max()! > 590)
+        // Spread, not only extremes. A length rounded up to a whole second is 450.5 s on
+        // average (uniform 300 to 600 has mean 450, rounding adds 0.5); the mean of 1000
+        // has a standard deviation of 86.6 / sqrt(1000) = 2.7 s, so 15 s is over five of them.
+        // Half of them fall at or below 450 s: a count of 500 with deviation 15.8, so 0.42 to 0.58 is five.
+        let mean = lengths.reduce(0, +) / Double(lengths.count)
+        #expect(abs(mean - 450.5) < 15)
+        let lower = Double(lengths.filter { $0 <= 450 }.count) / Double(lengths.count)
+        #expect(lower > 0.42 && lower < 0.58)
     }
 
     @Test func neverRepeats() {
@@ -136,10 +144,10 @@ private func isAwake(_ a: Activity) -> Bool { a == .sitting || a == .laptop }
                     counts[Brain.choose(after: start, level: level, timings: .standard, using: &random), default: 0] += 1
                 }
                 let offered = routine.filter { $0 != start }
-                let total = offered.reduce(0.0) { $0 + napTable[level]![$1]! }
+                let total = offered.reduce(0.0) { $0 + weightTable[level]![$1]! }
                 for a in routine {
                     let share = Double(counts[a] ?? 0) / 20_000
-                    let expected = offered.contains(a) ? napTable[level]![a]! / total : 0
+                    let expected = offered.contains(a) ? weightTable[level]![a]! / total : 0
                     #expect(abs(share - expected) <= 0.02, "after \(start), \(level), \(a): \(share) vs \(expected)")
                 }
             }
@@ -171,35 +179,126 @@ private func isAwake(_ a: Activity) -> Bool { a == .sitting || a == .laptop }
         }
     }
 
-    @Test func choiceUsesTheLastTwoMinutes() {
-        // Find when each seed's first activity ends, then replay with input
-        // only before the last two minutes (quiet at the end) or only inside them (active).
-        var napsAfterQuiet = 0, laptopsAfterActive = 0
-        let seeds = 400
+    // The first choice is sitting to laptop or nap. Laptop is 4 of 5 for an active owner
+    // (weights 4 and 1), 1 of 2 in between, and 1 of 5 for a quiet one. Over 400 seeds the
+    // share has a deviation of at most 0.025, so these cut-offs sit six deviations from each case.
+    private func levelAtFirstChange(timings: Timings = routineOnly(), seeds: Int = 400,
+                                    drive: (inout BrainDriver, _ endTick: Int) -> Change?) -> OwnerLevel? {
+        var laptops = 0
         for seed in 0..<UInt64(seeds) {
-            var probe = BrainDriver(seed: seed, timings: routineOnly())
-            guard let end = probe.runToFirstChange() else { Issue.record("no change"); return }
-            let endTick = Int(end.time)
-            var wasActive = BrainDriver(seed: seed, timings: routineOnly())
-            if wasActive.runToFirstChange(input: { $0 < endTick - 120 })?.to == .nap { napsAfterQuiet += 1 }
-            var nowActive = BrainDriver(seed: seed, timings: routineOnly())
-            if nowActive.runToFirstChange(input: { $0 >= endTick - 119 })?.to == .laptop { laptopsAfterActive += 1 }
+            var probe = BrainDriver(seed: seed, timings: timings)
+            guard probe.runToFirstChange() != nil else { Issue.record("no change"); return nil }
+            var d = BrainDriver(seed: seed, timings: timings)
+            if drive(&d, probe.tickCount)?.to == .laptop { laptops += 1 }
         }
-        // Quiet at the end: nap is 4 of 5 (80%), not the 20% that busy-before would give.
-        // Active at the end: laptop is 4 of 5 for the same reason. Seeds that start
-        // with a laptop-or-nap choice only: sitting is the start, so both are offered.
-        #expect(napsAfterQuiet > seeds * 65 / 100)
-        #expect(laptopsAfterActive > seeds * 65 / 100)
+        let share = Double(laptops) / Double(seeds)
+        if share > 0.65 { return .active }
+        if share < 0.35 { return .quiet }
+        return share > 0.35 && share < 0.65 ? .between : nil
+    }
+    /// Input on the ticks `ticksBeforeEnd` says, counted back from the tick where the activity ends (0).
+    private func levelWithInput(timings: Timings = routineOnly(), _ onTick: @escaping (_ ticksBeforeEnd: Int) -> Bool) -> OwnerLevel? {
+        levelAtFirstChange(timings: timings) { d, endTick in d.runToFirstChange(input: { onTick(endTick - $0) }) }
+    }
+
+    @Test func choiceUsesTheLastTwoMinutes() {
+        // The window at the end tick holds the ticks 0 to 119 back from it: 120 records.
+        #expect(levelWithInput { $0 > 120 } == .quiet)          // input only before the window
+        #expect(levelWithInput { $0 < 120 } == .active)         // input all through it
+        #expect(levelWithInput { $0 == 0 } == .between)         // one second of input
+    }
+
+    @Test func halfTheWindowIsActiveAndOneSecondLessIsNot() {
+        // Input only in the older half, then only in the newer half; 60 of 120 and 59 of 120.
+        #expect(levelWithInput { (60...119).contains($0) } == .active)
+        #expect(levelWithInput { (61...119).contains($0) } == .between)
+        #expect(levelWithInput { (0...59).contains($0) } == .active)
+        #expect(levelWithInput { (0...58).contains($0) } == .between)
+    }
+
+    @Test func inputJustOutsideTheWindowDoesNotCount() {
+        #expect(levelWithInput { (120...179).contains($0) } == .quiet)
+        #expect(levelWithInput { (119...179).contains($0) } == .between)    // one second inside
+    }
+
+    @Test func eachInputIsCountedOnce() {
+        // Every third second is 40 of 120: between. Counted twice it would be 80 of 120: active.
+        #expect(levelWithInput { $0 < 120 && $0 % 3 == 0 } == .between)
+    }
+
+    @Test func idleExactlyOneTickAgoCountsAndJustOverDoesNot() {
+        #expect(levelAtFirstChange { d, _ in d.runToFirstChange(idle: { _ in 1.0 }) } == .active)
+        #expect(levelAtFirstChange { d, _ in d.runToFirstChange(idle: { _ in 1.01 }) } == .quiet)
+    }
+
+    @Test func atSpeedSixtyTheWindowIsTwoSeconds() {
+        // Window 2 s: the records are the end tick and the one before it.
+        let fast = routineOnly(Timings.standard.spedUp(by: 60))
+        #expect(levelWithInput(timings: fast) { $0 == 0 } == .active)             // 1 of 2
+        #expect(levelWithInput(timings: fast) { $0 == 1 } == .active)
+        #expect(levelWithInput(timings: fast) { $0 >= 2 && $0 <= 60 } == .quiet)  // a 120 s window would see it
+        #expect(levelWithInput(timings: fast) { $0 < 2 } == .active)
+    }
+
+    @Test func routineOnlyIsOutOfReachOfTheFiveMinuteRule() {
+        #expect(routineOnly().awayAfter > noInputYet)
+    }
+
+    @Test func inputNeverShortensAnyActivity() {
+        // Not only the first sitting: every laptop, nap and sitting after it, whatever the input.
+        let patterns: [(String, (Int) -> Bool)] = [
+            ("every second", { _ in true }), ("every 7th", { $0 % 7 == 0 }), ("first half of each ten minutes", { $0 % 600 < 300 }),
+        ]
+        for (name, input) in patterns {
+            var d = BrainDriver(seed: 17, timings: routineOnly())
+            var last = 0.0
+            var seen = Set<Activity>()
+            for _ in 0..<400 {
+                guard let change = d.runToFirstChange(input: input) else { Issue.record("no change"); return }
+                #expect(change.time - last >= 300 && change.time - last <= 601, "\(name): \(change.from) lasted \(change.time - last)")
+                #expect(change.reason == .timeUp)
+                seen.insert(change.from)
+                last = change.time
+            }
+            #expect(seen == Set(routine))
+        }
+    }
+
+    @Test func aLargeFractionalStartAndOddTicksChangeNothing() {
+        // The app passes system uptime, so the clock starts large and ticks are not whole seconds.
+        let start = 1_234_567.3, tick = 0.7
+        var d = BrainDriver(seed: 41, timings: routineOnly(), start: start, tick: tick)
+        var lastChange = start, mark = start, awake = 0.0
+        var activityLengths = 0
+        d.run(ticks: 300_000, observe: { t, before, events in
+            if isAwake(before) { awake += tick }
+            var current = before
+            for e in events {
+                switch e {
+                case .changed(_, let to, _):
+                    #expect(t - lastChange >= 300 - 1e-6 && t - lastChange <= 600 + tick + 1e-6)
+                    lastChange = t; mark = t; current = to; activityLengths += 1
+                case .blink:
+                    let gap = current == .sitting ? 4.0...(7 + tick) : 7.0...(12 + tick)
+                    #expect(current != .nap && gap.contains(t - mark + 1e-6) && gap.contains(t - mark - 1e-6), "blink after \(t - mark)")
+                    mark = t
+                case .croak:
+                    #expect(awake >= 300 - 1e-6 && awake <= 600 + tick + 1e-6, "croak after \(awake) awake seconds")
+                    awake = 0
+                }
+            }
+        })
+        #expect(activityLengths > 100)
     }
 
     @Test func croaksEvery300To600AwakeSeconds() {
         var d = BrainDriver(seed: 11, timings: routineOnly())
         var awake = 0.0
         var gaps: [Double] = []
-        d.run(seconds: 200 * 3600, observe: { _, before, events in
+        d.run(ticks: 200 * 3600, observe: { _, before, events in
             if isAwake(before) { awake += 1 }
             if events.contains(.croak) {
-                #expect(isAwake(d_activity(events, before)))
+                #expect(isAwake(activityAfter(events, before)))
                 gaps.append(awake); awake = 0
             }
         })
@@ -207,6 +306,12 @@ private func isAwake(_ a: Activity) -> Bool { a == .sitting || a == .laptop }
         #expect(gaps.min()! >= 300)
         #expect(gaps.max()! <= 601)
         #expect(gaps.min()! < 310 && gaps.max()! > 590)
+        // Same arithmetic as the activity lengths: mean 450.5, and over 800 gaps the mean's
+        // deviation is 86.6 / sqrt(800) = 3.1 s, so 15 s is almost five of them.
+        let mean = gaps.reduce(0, +) / Double(gaps.count)
+        #expect(abs(mean - 450.5) < 15)
+        let lower = Double(gaps.filter { $0 <= 450 }.count) / Double(gaps.count)
+        #expect(lower > 0.40 && lower < 0.60)       // deviation 0.018 over 800, so 0.1 is five and a half
     }
 
     @Test func aCroakDueAtTheStartOfANapWaitsForTheEndOfIt() {
@@ -217,14 +322,14 @@ private func isAwake(_ a: Activity) -> Bool { a == .sitting || a == .laptop }
         t.croakGap = 300...300
         var d = BrainDriver(seed: 31, timings: t)
         var afterNap = 0, croaks = 0
-        d.run(seconds: 400 * 300, observe: { time, before, events in
+        d.run(ticks: 400 * 300, observe: { time, before, events in
             if before == .nap, case .changed? = events.first, !events.contains(.croak) {
                 // A nap that ends may only skip the croak if the next period is a nap again.
-                #expect(d_activity(events, before) == .nap)
+                #expect(activityAfter(events, before) == .nap)
             }
             if events.contains(.croak) {
                 croaks += 1
-                #expect(isAwake(d_activity(events, before)))
+                #expect(isAwake(activityAfter(events, before)))
                 if before == .nap { afterNap += 1 }
             }
         })
@@ -249,7 +354,7 @@ private func isAwake(_ a: Activity) -> Bool { a == .sitting || a == .laptop }
         var d = BrainDriver(seed: 13, timings: routineOnly())
         var mark = 0.0      // last blink or activity start
         var sitting: [Double] = [], laptop: [Double] = []
-        d.run(seconds: 100 * 3600, observe: { t, before, events in
+        d.run(ticks: 100 * 3600, observe: { t, before, events in
             var current = before
             for e in events {
                 switch e {
@@ -268,6 +373,11 @@ private func isAwake(_ a: Activity) -> Bool { a == .sitting || a == .laptop }
         #expect(laptop.min()! >= 7 && laptop.max()! <= 13)
         #expect(sitting.min()! <= 5 && sitting.max()! >= 7)
         #expect(laptop.min()! <= 8 && laptop.max()! >= 12)
+        // A gap rounded up to a whole second is equally likely 5, 6 or 7 s sitting (mean 6, deviation
+        // 0.82, so over 1000 the mean's deviation is 0.026) and 8 to 12 s on the laptop (mean 10,
+        // deviation 1.41, so 0.045 over 1000). Limits of 0.15 and 0.25 are about five and a half.
+        #expect(abs(sitting.reduce(0, +) / Double(sitting.count) - 6) < 0.15)
+        #expect(abs(laptop.reduce(0, +) / Double(laptop.count) - 10) < 0.25)
     }
 
     @Test func inputExactlyOneTickAgoCountsAsInput() {
@@ -311,7 +421,7 @@ private func isAwake(_ a: Activity) -> Bool { a == .sitting || a == .laptop }
         var croaked = 0
         for seed in 0..<40 as Range<UInt64> {
             var brain = Brain(now: 0, timings: routineOnly(), seed: seed)
-            let events = brain.tick(now: 100_000, secondsSinceInput: 1e9)
+            let events = brain.tick(now: 100_000, secondsSinceInput: noInputYet)
             let changes = events.filter { if case .changed = $0 { return true } else { return false } }
             #expect(changes.count == 1)
             #expect(events.filter { $0 == .blink }.count == 0)     // the new activity starts a fresh gap
@@ -322,7 +432,7 @@ private func isAwake(_ a: Activity) -> Bool { a == .sitting || a == .laptop }
             var firstChange: Double?, firstBlink: Double?, laterCroak: Double?
             while t < 100_299 {
                 t += 1
-                for e in brain.tick(now: t, secondsSinceInput: 1e9) {
+                for e in brain.tick(now: t, secondsSinceInput: noInputYet) {
                     if case .changed = e, firstChange == nil { firstChange = t }
                     if e == .blink, firstBlink == nil { firstBlink = t }
                     if e == .croak, laterCroak == nil { laterCroak = t }
@@ -338,16 +448,16 @@ private func isAwake(_ a: Activity) -> Bool { a == .sitting || a == .laptop }
     @Test func aLateTickMidActivityBlinksOnceAndTimesTheNextFromNow() {
         for seed in 0..<40 as Range<UInt64> {
             var brain = Brain(now: 0, timings: routineOnly(), seed: seed)
-            for t in 1...3 { _ = brain.tick(now: Double(t) * 0.5, secondsSinceInput: 1e9) }   // too early for a blink (4 s minimum)
-            let events = brain.tick(now: 100, secondsSinceInput: 1e9)
+            for t in 1...3 { _ = brain.tick(now: Double(t) * 0.5, secondsSinceInput: noInputYet) }   // too early for a blink (4 s minimum)
+            let events = brain.tick(now: 100, secondsSinceInput: noInputYet)
             #expect(events == [.blink])             // sitting, at most 7 s gap: one blink, not a burst
-            for t in 101...103 { #expect(brain.tick(now: Double(t), secondsSinceInput: 1e9).isEmpty) }
+            for t in 101...103 { #expect(brain.tick(now: Double(t), secondsSinceInput: noInputYet).isEmpty) }
         }
     }
 }
 
 /// The activity after the tick's events, given the one before.
-private func d_activity(_ events: [BrainEvent], _ before: Activity) -> Activity {
+private func activityAfter(_ events: [BrainEvent], _ before: Activity) -> Activity {
     var a = before
     for case .changed(_, let to, _) in events { a = to }
     return a

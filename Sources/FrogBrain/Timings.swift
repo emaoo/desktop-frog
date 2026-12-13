@@ -26,7 +26,7 @@ public struct Timings: Sendable, Equatable {
     }
 
     /// The gap between blinks while doing `a`, or nil if it doesn't blink.
-    public func blinkGap(for a: Activity) -> ClosedRange<Double>? {
+    func blinkGap(for a: Activity) -> ClosedRange<Double>? {
         switch a {
         case .sitting: sittingBlinkGap
         case .laptop: laptopBlinkGap
