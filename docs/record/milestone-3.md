@@ -71,3 +71,14 @@ In date order. Every entry is something that happened: an agent started or retur
 **Builder returned from Task 6 fix round 1.** Commit `e10e21f`: tests and the helper, plus one word in `Timings.swift`. Claimed: 150 of 150 tests pass from a clean build, and each named break is now caught, except one. It says that one ("the level read for 60 s earlier") changes nothing, because the meter has already forgotten the older seconds. The re-reviewer is asked to check that.
 
 **Agent started: Task 6 re-reviewer** (Sonnet), at 06:13. Assignment: judge only the six fixes, repeating the breaks on its own copy.
+
+**Agent returned: Task 6 re-reviewer.** Result: all six fixed, nothing new broken, two new Minor notes. **The coordinator didn't accept this at first,** for two reasons the agent had stated itself:
+
+- It called two findings fixed without running four of the breaks they name. It was woken to run them in a proper copy. Each made a test fail, and it corrected one wrong sentence.
+- Its first experiments ran in the real project folder, because a `cd` had failed. It put everything back. The coordinator checked: no uncommitted change, and the code is identical to the builder's commit.
+
+Both lessons are now in the rules every later reviewer gets.
+
+**Task 6 done**, after one fix round. Reviewed up to `e10e21f`.
+
+**Agent started: Task 7 builder** (Sonnet), at 06:18. Assignment: what may interrupt what, the two kinds of sleep, the Mac waking, and 200 simulated days. It also gets decisions 13 to 16 and the two Minor notes. Why a new agent: each task gets a fresh one, which must work from what is written down.

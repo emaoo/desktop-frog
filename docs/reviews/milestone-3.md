@@ -8,13 +8,22 @@ The app code is correct, including with uneven, real-life check times: the revie
 
 | ID | Where | Finding | State |
 |---|---|---|---|
-| T6-I1 | `BrainDriver` | A shared test helper says it switches off the five-minute rule, and doesn't. A correct Task 7 would have broken at least 10 of Task 6's tests. | In fix round 1 |
-| T6-M1 | `BrainDriver` | Every test starts the clock at 0; the real one starts at a large number. Three breaks that ignore the starting time went unnoticed. | In fix round 1 |
-| T6-M2 | `BrainRoutineTests` | The brain could measure the owner's activity over the wrong time, or with the wrong limit, unnoticed | In fix round 1 |
-| T6-M3 | `BrainRoutineTests` | Four smaller gaps: input counted twice, input ending a laptop period early, lengths leaning short, and only whole seconds | In fix round 1 |
-| T6-M4 | `Timings` | `blinkGap(for:)` needn't be public | In fix round 1 |
-| T6-M5 | `BrainRoutineTests` | Two unclear names and a comment about something that isn't there | In fix round 1 |
+| T6-I1 | `BrainDriver` | A shared test helper says it switches off the five-minute rule, and doesn't. A correct Task 7 would have broken at least 10 of Task 6's tests. | **Fixed** in `e10e21f`, confirmed by a new reviewer |
+| T6-M1 | `BrainDriver` | Every test starts the clock at 0; the real one starts at a large number. Three breaks that ignore the starting time went unnoticed. | **Fixed** in `e10e21f`, confirmed by a new reviewer |
+| T6-M2 | `BrainRoutineTests` | The brain could measure the owner's activity over the wrong time, or with the wrong limit, unnoticed | **Fixed** in `e10e21f`, confirmed by a new reviewer |
+| T6-M3 | `BrainRoutineTests` | Four smaller gaps: input counted twice, input ending a laptop period early, lengths leaning short, and only whole seconds | **Fixed** in `e10e21f`, confirmed by a new reviewer |
+| T6-M4 | `Timings` | `blinkGap(for:)` needn't be public | **Fixed** in `e10e21f`, confirmed by a new reviewer |
+| T6-M5 | `BrainRoutineTests` | Two unclear names and a comment about something that isn't there | **Fixed** in `e10e21f`, confirmed by a new reviewer |
 
 It judged the builder's two extras: comparing `Timings` is justified, and `blinkGap` is in the right place.
 
 **Worth knowing:** at `--speed 60` the "last two minutes" shrink to 2 seconds, so the frog almost never sees "in between". The equal-share rule can only be judged at normal speed.
+
+## Task 6, re-review of fix round 1 (`7edc7d9..e10e21f`): all six fixed
+
+| ID | Where | Finding | State |
+|---|---|---|---|
+| T6-M6 | `BrainRoutineTests` | The limits for blink gaps are looser than their comment says | Goes to Task 7 |
+| T6-M7 | `BrainRoutineTests` | One check in a helper is already settled by the lines before it | Goes to Task 7 |
+
+It confirmed the builder's claim that one break ("the level read for 60 s earlier") changes nothing: 900,000 comparisons, no difference.

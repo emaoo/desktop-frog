@@ -96,7 +96,9 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 21 | 05:57 | Builder, Task 6 | Sonnet | The routine: what the frog does next, and when | Done | 17 | 101,000 | 7 |
 | | 06:08 | woken for fix round 1 | | Six findings | Done, says all six are fixed | 9 | 128,000 | 4 |
 | 22 | 06:04 | Reviewer, Task 6 | Opus | Check against plan, then quality | **Needs fixes:** 1 Important, 5 Minor | 9 | 99,000 | 4 |
-| 23 | 06:13 | Re-reviewer, Task 6 | Sonnet | Only the six fixes, repeating the breaks | *Working* | | | |
+| 23 | 06:13 | Re-reviewer, Task 6 | Sonnet | Only the six fixes, repeating the breaks | All fixed, after being sent back | 9 | 87,000 | 3 |
+| | 06:17 | woken to finish | | Four breaks it hadn't run | Each is noticed | U23 | T23 | N23 |
+| 24 | 06:18 | Builder, Task 7 | Sonnet | Priorities, naps, away sleep | *Working* | | | |
 
 ## Each subagent, explained
 
@@ -294,8 +296,17 @@ The tables above are a summary. This section says what each agent was asked, wha
 #### 23. Task 6 re-reviewer
 
 - **Asked to:** judge only the six fixes, by repeating the breaks on its own copy, and decide whether the builder is right that one of them can't be noticed by any test.
-- *Still working.*
+- **Found:** all six are fixed, and the builder was right about that one break. It proved it with 900,000 comparisons.
+- **Sent back once.** It had called two findings fixed without running four of the breaks. It said so openly, which is how the coordinator knew. It then ran all four.
+- **A mistake it reported itself:** its first experiments changed files in the real project, because a command to move into its own copy had failed. It restored them, and the coordinator checked that nothing was left.
+- **Worth noticing:** "I only read it" and "I ran it" look the same in a one-line verdict. The details showed the difference.
 - [Read the full transcript](../.superpowers/transcripts/23-task-6-re-reviewer.md)
+
+#### 24. Task 7 builder
+
+- **Asked to:** add the order of priority to the frog's brain: your hand first, then the five-minute rule, then the routine. It also builds the two kinds of sleep, what happens when the Mac wakes, and a test that plays 200 random days.
+- *Still working.*
+- [Read the full transcript](../.superpowers/transcripts/24-task-7-builder.md)
 
 ## Tools
 
