@@ -21,7 +21,7 @@ private func scratchFolder() throws -> URL {
     let source = try #require(CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, nil))
     #expect(CGImageSourceGetType(source) as String? == "public.png")
     let image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
-    #expect(image.width > 400 && image.height > 300)
+    #expect(image.width == 1352 && image.height == 756, "size \(image.width) x \(image.height)")   // every frame, at 4x
 }
 
 @MainActor @Test func poseSheetReportsAFileItCannotWrite() throws {

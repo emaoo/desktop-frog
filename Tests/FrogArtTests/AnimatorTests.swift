@@ -112,7 +112,8 @@ func boundsCoverEveryFrameIncludingBlinkAndCroak(_ pose: Pose, _ maxLift: Int) {
     }
     let f = frame(.laptop, 0)
     #expect(only(f, Sprites.laptop)?.x == -24 && only(f, Sprites.laptop)?.bottom == 0)
-    #expect(f.layers.map(\.rows) == [Sprites.idle, Sprites.laptop, Sprites.hands], "drawing order")
+    #expect(f.layers == [Layer(rows: Sprites.idle, x: 0, bottom: 0), Layer(rows: Sprites.laptop, x: -24, bottom: 0),
+                         Layer(rows: Sprites.hands, x: -4, bottom: 2)], "whole layers, in drawing order")
 }
 
 @Test func sleepingFrogBreathesEvery1_7Seconds() {
@@ -120,15 +121,17 @@ func boundsCoverEveryFrameIncludingBlinkAndCroak(_ pose: Pose, _ maxLift: Int) {
     for (t, bottom) in [(0.0, 6), (1.69, 6), (1.7, 4), (3.39, 4), (3.4, 6), (5.0, 6), (5.1, 4), (340.0, 6), (341.7, 4), (3400.0, 6)] {
         #expect(upper(t)?.x == 0 && upper(t)?.bottom == bottom, "upper body at \(t)")
     }
-    let f = frame(.sleeping, 0.1)
-    #expect(f.layers.map(\.rows) == [Array(Sprites.sleep.suffix(3)), Array(Sprites.sleep.prefix(7))], "drawing order")
-    #expect(f.layers[0].bottom == 0)
+    // whole layers, in drawing order, in both breathing states
+    let lower = Array(Sprites.sleep.suffix(3)), upper = Array(Sprites.sleep.prefix(7))
+    #expect(frame(.sleeping, 0.1).layers == [Layer(rows: lower, x: 0, bottom: 0), Layer(rows: upper, x: 0, bottom: 6)])
+    #expect(frame(.sleeping, 8.7).layers == [Layer(rows: lower, x: 0, bottom: 0), Layer(rows: upper, x: 0, bottom: 4)])
 }
 
 @Test func dangling() {
     func legs(_ t: Double) -> [String]? { frame(.dangling, t).layers[1].rows }
     #expect(legs(0) == Sprites.legsA && legs(0.449) == Sprites.legsA)
     #expect(legs(0.45) == Sprites.legsB && legs(0.899) == Sprites.legsB)
+    #expect(frame(.dangling, 0.45).layers[1] == Layer(rows: Sprites.legsB, x: 0, bottom: 0))
     #expect(legs(0.9) == Sprites.legsA && legs(90.0) == Sprites.legsA && legs(90.45) == Sprites.legsB)
     let f = frame(.dangling, 0)
     #expect(f.layers == [
@@ -177,9 +180,13 @@ func boundsCoverEveryFrameIncludingBlinkAndCroak(_ pose: Pose, _ maxLift: Int) {
     for t in [0.6, 0.736, 1.056, 1.216, 1.5, 1.79] {
         let f = frame(.jumping, t)
         let lift = bodyHeight(f)!
-        #expect(only(f, Sprites.legsA)?.bottom == lift, "legs at \(t)")
-        #expect(layers(f, Sprites.happyEye).map { [$0.x, $0.bottom] } == [[4, 26 + lift], [18, 26 + lift]], "eyes at \(t)")
-        #expect(f.layers.prefix(4).map(\.rows) == [Sprites.hang, Sprites.legsA, Sprites.happyEye, Sprites.happyEye], "order at \(t)")
+        // whole layers, so a sideways slip of any one of them is seen too
+        #expect(Array(f.layers.prefix(4)) == [
+            Layer(rows: Sprites.hang, x: 0, bottom: 8 + lift),
+            Layer(rows: Sprites.legsA, x: 0, bottom: lift),
+            Layer(rows: Sprites.happyEye, x: 4, bottom: 26 + lift),
+            Layer(rows: Sprites.happyEye, x: 18, bottom: 26 + lift),
+        ], "air layers at \(t)")
     }
 }
 
@@ -204,6 +211,9 @@ func boundsCoverEveryFrameIncludingBlinkAndCroak(_ pose: Pose, _ maxLift: Int) {
 @Test func theHeartRisesIntoPlaceThenGoes() {
     func heartBottom(_ t: Double) -> Int? { only(frame(.jumping, t), Sprites.heart)?.bottom }
     #expect(heartBottom(0.76) == nil && heartBottom(0.5) == nil)
+    for (t, bottom) in [(0.77, 28), (1.09, 34), (2.0, 34)] {
+        #expect(only(frame(.jumping, t), Sprites.heart) == heart(bottom: bottom), "whole heart layer at \(t)")
+    }
     #expect(heartBottom(0.77) == 28)                    // 3 art pixels (6 cells) low
     #expect(heartBottom(1.09) == 34 && heartBottom(1.5) == 34 && heartBottom(2.55) == 34)
     #expect(heartBottom(2.56) == nil && heartBottom(3.0) == nil)
@@ -236,6 +246,55 @@ func boundsCoverEveryFrameIncludingBlinkAndCroak(_ pose: Pose, _ maxLift: Int) {
     // just before and after the air
     #expect(abs(Animator.nextChange(scene(.jumping, 0.5))! - 0.076) < 1e-9)
     #expect(abs(Animator.nextChange(scene(.jumping, 1.8))! - 0.184) < 1e-9)
+}
+
+// MARK: - Boundaries reached a hair early
+
+/// A time within a millionth of a second of a change counts as having reached
+/// it: the new picture shows, and no sliver of a redraw is asked for.
+private let early = 5e-7
+
+@Test func jumpBoundariesAreReachedHalfAMicrosecondEarly() {
+    // (boundary, the time until the next real change after it; nil for none)
+    let boundaries: [(Double, Double?)] = [
+        (0.32, 0.256), (0.576, 1.0 / 30), (1.792, 0.192), (1.984, 0.576), (2.56, nil),
+    ]
+    for (b, next) in boundaries {
+        let s = scene(.jumping, b - early)
+        let n = Animator.nextChange(s)
+        if let next {
+            #expect(n != nil && abs(n! - next) < 1e-4, "next change after \(b): \(String(describing: n)), expected \(next)")
+        } else {
+            #expect(n == nil, "nothing is due after \(b)")
+        }
+        // the picture is the one that shows a moment after the boundary
+        let after = Animator.frame(scene(.jumping, b + 0.0005))
+        if b == 0.576 {
+            #expect(Animator.frame(s).layers.first?.rows == Sprites.hang && after.layers.first?.rows == Sprites.hang)
+        } else {
+            #expect(Animator.frame(s) == after, "picture at \(b) - 0.5 µs")
+        }
+    }
+    // the heart appears 6 cells low
+    #expect(only(Animator.frame(scene(.jumping, 0.77 - early)), Sprites.heart) == heart(bottom: 28))
+}
+
+@Test func blinkCroakAndSwapBoundariesAreReachedHalfAMicrosecondEarly() {
+    #expect(layers(frame(.sitting, 5, blink: 0.18 - early), Sprites.shutEye).isEmpty)
+    #expect(Animator.nextChange(scene(.sitting, 5, blink: 0.18 - early)) == nil)
+    func puffed(_ s: Double) -> Bool { only(frame(.sitting, 5, croak: s), Sprites.puff) != nil }
+    #expect(!puffed(0.47 - early) && puffed(0.68 - early) && !puffed(1.26 - early))
+    for (s, next) in [(0.47, 0.21), (0.68, 0.58), (1.26, nil)] as [(Double, Double?)] {
+        let n = Animator.nextChange(scene(.sitting, 5, croak: s - early))
+        if let next { #expect(n != nil && abs(n! - next) < 1e-4, "after croak \(s): \(String(describing: n))") }
+        else { #expect(n == nil, "nothing is due after croak \(s)") }
+    }
+    // repeating swaps and z's, too
+    #expect(only(frame(.laptop, 0.25 - early), Sprites.hands)?.bottom == 4)
+    #expect(only(frame(.sleeping, 1.7 - early), Array(Sprites.sleep.prefix(7)))?.bottom == 4)
+    #expect(frame(.dangling, 0.45 - early).layers[1].rows == Sprites.legsB)
+    #expect(zCount(frame(.sleeping, 0.54 - early)) == 1 && zCount(frame(.sleeping, 3.96 - early)) == 0)
+    #expect(Animator.nextChange(scene(.laptop, 0.25 - early))! > 0.2)
 }
 
 // MARK: - z's

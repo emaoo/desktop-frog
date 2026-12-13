@@ -35,11 +35,14 @@ public enum PoseSheet {
                 ("STILL", s(.sitting, 0)),
                 ("BLINK", s(.sitting, 0, blink: 0.05)),
                 ("CROAK", s(.sitting, 0, croak: 0.2)),
+                ("BLINK CROAK", s(.sitting, 0, blink: 0.05, croak: 0.2)),
             ]),
             Group(title: "LAPTOP", pose: .laptop, shots: [
                 ("A", s(.laptop, 0.1)), ("B", s(.laptop, 0.35)),
                 ("A BLINK", s(.laptop, 0.1, blink: 0.05)), ("B BLINK", s(.laptop, 0.35, blink: 0.05)),
                 ("A CROAK", s(.laptop, 0.1, croak: 0.2)), ("B CROAK", s(.laptop, 0.35, croak: 0.2)),
+                ("A BLINK CROAK", s(.laptop, 0.1, blink: 0.05, croak: 0.2)),
+                ("B BLINK CROAK", s(.laptop, 0.35, blink: 0.05, croak: 0.2)),
             ]),
             Group(title: "SLEEPING", pose: .sleeping, shots: sleeping.map { ($0.0, s(.sleeping, $0.1)) }),
             Group(title: "DANGLING", pose: .dangling, shots: [
@@ -104,7 +107,7 @@ public enum PoseSheet {
     }
 
     private static func textWidth(_ text: String, _ size: Int) -> Int {
-        text.isEmpty ? 0 : text.count * 4 * size - size
+        text.isEmpty ? 0 : text.reduce(0) { $0 + Font.advance($1) * size } - size
     }
 
     // MARK: PNG
@@ -173,28 +176,32 @@ private struct Canvas {
                     fill(x: cursor + c * size, y: y + r * size, w: size, h: size, color: color)
                 }
             }
-            cursor += 4 * size
+            cursor += Font.advance(ch) * size
         }
     }
 }
 
-/// A 3 by 5 dot font for the labels: capitals, digits, space and point.
+/// A 5 dot tall font for the labels: capitals, digits, space and point. Most
+/// letters are 3 dots wide; M, N and W are 5, because 3 is too narrow to tell
+/// an N from a Π.
 private enum Font {
     static func glyph(_ c: Character) -> [[Character]] {
         (table[c] ?? table[" "]!).split(separator: "/").map { Array($0) }
     }
+    /// Dots across plus one dot of space.
+    static func advance(_ c: Character) -> Int { glyph(c)[0].count + 1 }
     private static let table: [Character: String] = [
         " ": ".../.../.../.../...", ".": ".../.../.../.../.X.",
         "A": ".X./X.X/XXX/X.X/X.X", "B": "XX./X.X/XX./X.X/XX.", "C": ".XX/X../X../X../.XX",
         "D": "XX./X.X/X.X/X.X/XX.", "E": "XXX/X../XX./X../XXX", "F": "XXX/X../XX./X../X..",
         "G": ".XX/X../X.X/X.X/.XX", "H": "X.X/X.X/XXX/X.X/X.X", "I": "XXX/.X./.X./.X./XXX",
-        "J": "..X/..X/..X/X.X/.X.", "K": "X.X/X.X/XX./X.X/X.X", "L": "X../X../X../X../XXX",
-        "M": "X.X/XXX/XXX/X.X/X.X", "N": "XXX/X.X/X.X/X.X/X.X", "O": ".X./X.X/X.X/X.X/.X.",
+        "J": "..X/..X/..X/X.X/.X.", "K": "X.X/XX./X../XX./X.X", "L": "X../X../X../X../XXX",
+        "M": "X...X/XX.XX/X.X.X/X...X/X...X", "N": "X...X/XX..X/X.X.X/X..XX/X...X", "O": ".X./X.X/X.X/X.X/.X.",
         "P": "XX./X.X/XX./X../X..", "Q": ".X./X.X/X.X/XX./.XX", "R": "XX./X.X/XX./X.X/X.X",
         "S": ".XX/X../.X./..X/XX.", "T": "XXX/.X./.X./.X./.X.", "U": "X.X/X.X/X.X/X.X/XXX",
-        "V": "X.X/X.X/X.X/X.X/.X.", "W": "X.X/X.X/XXX/XXX/X.X", "X": "X.X/X.X/.X./X.X/X.X",
+        "V": "X.X/X.X/X.X/X.X/.X.", "W": "X...X/X...X/X.X.X/XX.XX/X...X", "X": "X.X/X.X/.X./X.X/X.X",
         "Y": "X.X/X.X/.X./.X./.X.", "Z": "XXX/..X/.X./X../XXX",
-        "0": "XXX/X.X/X.X/X.X/XXX", "1": ".X./XX./.X./.X./XXX", "2": "XX./..X/.X./X../XXX",
+        "0": "XXX/X.X/X.X/X.X/XXX", "1": ".X./XX./.X./.X./XXX", "2": ".X./X.X/..X/.X./XXX",
         "3": "XX./..X/.XX/..X/XX.", "4": "X.X/X.X/XXX/..X/..X", "5": "XXX/X../XX./..X/XX.",
         "6": ".XX/X../XXX/X.X/XXX", "7": "XXX/..X/.X./.X./.X.", "8": "XXX/X.X/XXX/X.X/XXX",
         "9": "XXX/X.X/XXX/..X/XX.",
