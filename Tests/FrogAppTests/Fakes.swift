@@ -10,17 +10,23 @@ import FrogBrain
     /// How many times the app asked for the real status (it asks each time the menu opens).
     private(set) var statusReads = 0
     var status: LoginStatus { get { statusReads += 1; return current } set { current = newValue } }
-    var failOnTurnOn = false
+    var failOnTurnOn = false, failOnTurnOff = false
+    /// What the system says right after it refuses a change (it may say something new, like "needs approval").
+    var statusAfterRefusal: LoginStatus?
     var turnedOn = 0, turnedOff = 0, settingsOpened = 0
-    var turnOnAttempts = 0
+    var turnOnAttempts = 0, turnOffAttempts = 0
     struct Refused: Error {}
     init(_ status: LoginStatus = .off) { current = status }
     func turnOn() throws {
         turnOnAttempts += 1
-        if failOnTurnOn { throw Refused() }
+        if failOnTurnOn { if let s = statusAfterRefusal { status = s }; throw Refused() }
         turnedOn += 1; status = .on
     }
-    func turnOff() throws { turnedOff += 1; status = .off }
+    func turnOff() throws {
+        turnOffAttempts += 1
+        if failOnTurnOff { if let s = statusAfterRefusal { status = s }; throw Refused() }
+        turnedOff += 1; status = .off
+    }
     func openSettings() { settingsOpened += 1 }
 }
 

@@ -126,3 +126,138 @@ import FrogApp
                 "scale \(scale): rows \(rows.min() ?? -1)...\(rows.max() ?? -1)")
     }
 }
+
+// MARK: When macOS refuses a startup change (T3-M4)
+
+private let refusedTitle = "Open When Mac Starts (Couldn't Change, Try Again)"
+
+@MainActor @Test func aRefusedTurnOnSaysSoWhenTheMenuNextOpensAndTheCheckmarkStaysOff() {
+    let login = FakeLogin(.off)
+    login.failOnTurnOn = true
+    let m = makeMenu(login)
+    m.menuWillOpen(m.menu)
+    #expect(titles(m)[1] == "Open When Mac Starts")             // nothing refused yet
+    choose(m, 1)
+    m.menuWillOpen(m.menu)
+    #expect(titles(m)[1] == refusedTitle, "titles: \(titles(m))")
+    #expect(m.menu.items[1].state == .off && m.menu.items[1].isEnabled)
+}
+
+@MainActor @Test func aRefusedTurnOffSaysSoAndTheCheckmarkStaysOn() {
+    let login = FakeLogin(.on)
+    login.failOnTurnOff = true
+    let m = makeMenu(login)
+    m.menuWillOpen(m.menu)
+    choose(m, 1)
+    #expect(login.turnOffAttempts == 1)
+    m.menuWillOpen(m.menu)
+    #expect(titles(m)[1] == refusedTitle, "titles: \(titles(m))")
+    #expect(m.menu.items[1].state == .on && m.menu.items[1].isEnabled)
+}
+
+@MainActor @Test func theNoteStaysThroughSeveralOpensAndChoosingItTriesAgain() {
+    let login = FakeLogin(.off)
+    login.failOnTurnOn = true
+    let m = makeMenu(login)
+    m.menuWillOpen(m.menu)
+    choose(m, 1)
+    for _ in 0..<3 { m.menuWillOpen(m.menu); #expect(titles(m)[1] == refusedTitle) }
+    choose(m, 1)                                                 // refused again: still the note
+    #expect(login.turnOnAttempts == 2)
+    m.menuWillOpen(m.menu)
+    #expect(titles(m)[1] == refusedTitle && m.menu.items[1].state == .off)
+    login.failOnTurnOn = false
+    choose(m, 1)                                                 // and now it works
+    #expect(login.turnOnAttempts == 3 && login.turnedOn == 1)
+    m.menuWillOpen(m.menu)
+    #expect(titles(m)[1] == "Open When Mac Starts" && m.menu.items[1].state == .on, "titles: \(titles(m))")
+}
+
+@MainActor @Test func theNoteGoesAwayOnceTheOtherWayIsChosenAndSucceeds() {
+    let login = FakeLogin(.off)
+    login.failOnTurnOn = true
+    let m = makeMenu(login)
+    m.menuWillOpen(m.menu)
+    choose(m, 1)
+    login.status = .on                  // the owner turned it on in System Settings
+    login.failOnTurnOff = false
+    choose(m, 1)                        // the menu now offers to turn it off, and that works
+    #expect(login.turnedOff == 1)
+    m.menuWillOpen(m.menu)
+    #expect(titles(m)[1] == "Open When Mac Starts" && m.menu.items[1].state == .off, "titles: \(titles(m))")
+}
+
+@MainActor @Test(arguments: [true, false])
+func theNoteGoesAwayWhenTheRealSettingChangedSinceTheRefusal(startsOn: Bool) {
+    let start: LoginStatus = startsOn ? .on : .off, then: LoginStatus = startsOn ? .off : .on
+    let login = FakeLogin(start)
+    login.failOnTurnOn = true; login.failOnTurnOff = true
+    let m = makeMenu(login)
+    m.menuWillOpen(m.menu)
+    choose(m, 1)
+    m.menuWillOpen(m.menu)
+    #expect(titles(m)[1] == refusedTitle)
+    login.status = then                 // the owner did it in System Settings
+    m.menuWillOpen(m.menu)
+    #expect(titles(m)[1] == "Open When Mac Starts", "titles: \(titles(m))")
+    #expect(m.menu.items[1].state == (then == .on ? .on : .off))
+    login.status = start                // and if it changes back later, the old refusal is not brought back
+    m.menuWillOpen(m.menu)
+    #expect(titles(m)[1] == "Open When Mac Starts", "titles: \(titles(m))")
+}
+
+@MainActor @Test func approvalAndUnavailableKeepTheirOwnTitlesAfterARefusal() {
+    let login = FakeLogin(.off)
+    login.failOnTurnOn = true
+    let m = makeMenu(login)
+    m.menuWillOpen(m.menu)
+    choose(m, 1)
+    login.status = .needsApproval
+    m.menuWillOpen(m.menu)
+    #expect(titles(m)[1] == "Open When Mac Starts (Allow in System Settings…)", "titles: \(titles(m))")
+    choose(m, 1)
+    #expect(login.settingsOpened == 1)
+    login.status = .unavailable
+    m.menuWillOpen(m.menu)
+    #expect(titles(m)[1] == "Open When Mac Starts (Not in Frog Dev)" && !m.menu.items[1].isEnabled, "titles: \(titles(m))")
+}
+
+@MainActor @Test func aRefusalChangesNothingElseInTheMenu() {
+    let login = FakeLogin(.on)
+    login.failOnTurnOff = true
+    let clicks = Clicks()
+    let m = makeMenu(login, clicks: clicks)
+    m.menuWillOpen(m.menu)
+    choose(m, 1)
+    m.menuWillOpen(m.menu)
+    #expect(titles(m) == ["Hide Frog", refusedTitle, "Quit Frog"], "titles: \(titles(m))")
+    #expect(m.menu.items.count == 4 && m.menu.items[0].isEnabled && m.menu.items[3].isEnabled)
+    #expect(clicks.hide == 0 && clicks.quit == 0 && login.settingsOpened == 0)
+}
+
+@MainActor @Test func theNoteIsAskedOfTheSystemNotRememberedAsTheSetting() {
+    // Only that a change was refused is kept; what the setting is comes from the system at every open.
+    let login = FakeLogin(.off)
+    login.failOnTurnOn = true
+    let m = makeMenu(login)
+    m.menuWillOpen(m.menu)
+    choose(m, 1)
+    let before = login.statusReads
+    m.menuWillOpen(m.menu)
+    #expect(login.statusReads > before)
+}
+
+@MainActor @Test(arguments: [true, false])
+func aRefusalThatLeavesTheSystemSayingApprovalOrUnavailableKeepsThatTitleNotTheNote(approval: Bool) {
+    // the system refuses, and what it now says is itself a status with its own title
+    let login = FakeLogin(.off)
+    login.failOnTurnOn = true
+    login.statusAfterRefusal = approval ? .needsApproval : .unavailable
+    let m = makeMenu(login)
+    m.menuWillOpen(m.menu)
+    choose(m, 1)
+    m.menuWillOpen(m.menu)
+    let want = approval ? "Open When Mac Starts (Allow in System Settings…)" : "Open When Mac Starts (Not in Frog Dev)"
+    #expect(titles(m)[1] == want, "titles: \(titles(m))")
+    #expect(m.menu.items[1].isEnabled == approval)
+}

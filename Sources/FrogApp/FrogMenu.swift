@@ -10,6 +10,10 @@ import FrogArt
     private let quit: () -> Void
     private let hideItem = NSMenuItem()
     private let loginItem = NSMenuItem()
+    /// Set when macOS refused a change: the real setting at that moment. The note shows only while the
+    /// system still says the same; once it differs (the owner changed it in System Settings) it is dropped.
+    /// This is all that is kept: what the setting is comes from the system each time.
+    private var refusedAt: LoginStatus?
     private let quitItem = NSMenuItem(title: "Quit Frog", action: nil, keyEquivalent: "")
 
     public init(login: LoginService, isHidden: @escaping () -> Bool,
@@ -37,11 +41,14 @@ import FrogArt
     private func refresh() {
         hideItem.title = isHidden() ? "Show Frog" : "Hide Frog"
         loginItem.isEnabled = true
-        switch login.status {       // always asked of the system, never remembered
+        let status = login.status   // always asked of the system, never remembered
+        if let refused = refusedAt, refused != status { refusedAt = nil }
+        let note = refusedAt != nil ? " (Couldn't Change, Try Again)" : ""
+        switch status {
         case .on:
-            loginItem.title = "Open When Mac Starts"; loginItem.state = .on
+            loginItem.title = "Open When Mac Starts" + note; loginItem.state = .on
         case .off:
-            loginItem.title = "Open When Mac Starts"; loginItem.state = .off
+            loginItem.title = "Open When Mac Starts" + note; loginItem.state = .off
         case .needsApproval:
             loginItem.title = "Open When Mac Starts (Allow in System Settings…)"; loginItem.state = .off
         case .unavailable:
@@ -54,12 +61,18 @@ import FrogArt
     @objc private func quitChosen() { quit() }
     @objc private func loginChosen() {
         switch login.status {
-        case .on: try? login.turnOff()
-        case .off: try? login.turnOn()      // on failure the next open shows the real status: off
+        case .on: attempt(login.turnOff)
+        case .off: attempt(login.turnOn)
         case .needsApproval: login.openSettings()
         case .unavailable: break
         }
         refresh()
+    }
+
+    /// A change macOS refuses leaves the checkmark as it was, which alone tells the owner nothing: so the
+    /// item says so at the next open, until a change works or the real setting is different.
+    private func attempt(_ change: () throws -> Void) {
+        do { try change(); refusedAt = nil } catch { refusedAt = login.status }
     }
 
     /// The idle frog's silhouette (eyes cut out) as an 18-point template image, drawn with
