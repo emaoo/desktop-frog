@@ -10,7 +10,7 @@ import FrogArt
     private let quit: () -> Void
     private let hideItem = NSMenuItem()
     private let loginItem = NSMenuItem()
-    /// Set when macOS refused a change: the real setting at that moment. The note shows only while the
+    /// Set when macOS refused a change: the real setting just before the attempt. The note shows only while the
     /// system still says the same; once it differs (the owner changed it in System Settings) it is dropped.
     /// This is all that is kept: what the setting is comes from the system each time.
     private var refusedAt: LoginStatus?
@@ -61,8 +61,8 @@ import FrogArt
     @objc private func quitChosen() { quit() }
     @objc private func loginChosen() {
         switch login.status {
-        case .on: attempt(login.turnOff)
-        case .off: attempt(login.turnOn)
+        case .on: attempt(from: .on, login.turnOff)
+        case .off: attempt(from: .off, login.turnOn)
         case .needsApproval: login.openSettings()
         case .unavailable: break
         }
@@ -71,8 +71,10 @@ import FrogArt
 
     /// A change macOS refuses leaves the checkmark as it was, which alone tells the owner nothing: so the
     /// item says so at the next open, until a change works or the real setting is different.
-    private func attempt(_ change: () throws -> Void) {
-        do { try change(); refusedAt = nil } catch { refusedAt = login.status }
+    /// `before` is the setting when the owner chose: if the system changed it after all, it differs from
+    /// that and nothing is said (a refusal that worked is no failure).
+    private func attempt(from before: LoginStatus, _ change: () throws -> Void) {
+        do { try change(); refusedAt = nil } catch { refusedAt = before }
     }
 
     /// The idle frog's silhouette (eyes cut out) as an 18-point template image, drawn with

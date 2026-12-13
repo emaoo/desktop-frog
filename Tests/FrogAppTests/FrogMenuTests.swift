@@ -261,3 +261,30 @@ func aRefusalThatLeavesTheSystemSayingApprovalOrUnavailableKeepsThatTitleNotTheN
     #expect(titles(m)[1] == want, "titles: \(titles(m))")
     #expect(m.menu.items[1].isEnabled == approval)
 }
+
+// MARK: Fix round 1 (IG-I4): a refusal when the setting changed anyway
+
+@MainActor @Test(arguments: [true, false])
+func aRefusalAfterWhichTheSettingIsWhatWasAskedForSaysNothing(turnOn: Bool) {
+    // macOS says it refused, but the system now shows the setting the owner chose: nothing failed
+    let login = FakeLogin(turnOn ? .off : .on)
+    login.failOnTurnOn = true; login.failOnTurnOff = true
+    login.statusAfterRefusal = turnOn ? .on : .off
+    let m = makeMenu(login)
+    m.menuWillOpen(m.menu)
+    choose(m, 1)
+    m.menuWillOpen(m.menu)
+    #expect(titles(m)[1] == "Open When Mac Starts", "titles: \(titles(m))")
+    #expect(m.menu.items[1].state == (turnOn ? .on : .off))
+}
+
+@MainActor @Test func aRefusalThatLeavesTheSettingAsItWasStillSaysSoEvenIfItIsAskedAgainAndWorks() {
+    let login = FakeLogin(.off)
+    login.failOnTurnOn = true
+    login.statusAfterRefusal = .off
+    let m = makeMenu(login)
+    m.menuWillOpen(m.menu)
+    choose(m, 1)
+    m.menuWillOpen(m.menu)
+    #expect(titles(m)[1] == "Open When Mac Starts (Couldn't Change, Try Again)")
+}

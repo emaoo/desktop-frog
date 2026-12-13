@@ -1507,3 +1507,19 @@ private func croakLog(sitting: Double = 0, croaksAt: [Double], end: Double) -> T
     #expect(log(early: 66.1, late: 496.1).contains { $0.contains("66.1 s") && $0.contains("middle of it") }, "violations: \(log(early: 66.1, late: 496.1))")
     #expect(log(early: 65.9, late: 495.9).contains { $0.contains("495.9 s") && $0.contains("middle of it") }, "violations: \(log(early: 65.9, late: 495.9))")
 }
+
+@Test func aLateLineThatTheMiddleOfTheStallRuleDisprovesIsNotCountedNorTheLongest() {
+    // a picture at 300 s in the middle of a claimed 438 s stall: that line is a violation and proves nothing
+    var l = TestLog.running(fill: false)
+    l.alive(62)
+    l.drew(300)
+    l.late(500, gap: 438)
+    #expect(strict(l).violations.contains { $0.contains("middle of it") }, "violations: \(strict(l).violations)")
+    #expect(strict(l).lateChecks == 0, "lateChecks: \(strict(l).lateChecks)")
+    #expect(strict(l).longestLate == 0, "longestLate: \(strict(l).longestLate)")
+    // the same stall without the picture is believed
+    var ok = TestLog.running(fill: false)
+    ok.alive(62)
+    ok.late(500, gap: 438)
+    #expect(strict(ok).longestLate == 438 && strict(ok).lateChecks == 1)
+}
