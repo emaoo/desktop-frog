@@ -86,6 +86,7 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 18 | 00:28 | App evaluator, M2 | Opus | Look at the real app, without the builders' claims | R1, R2 passed; **R7 blocked** partway | 38 | 175,000 | 9 |
 | 19 | 00:37 | Milestone reviewer, M2 | Opus | The whole branch together | Cut off partway | | | |
 | | 03:12 | woken to finish | | Continue the same review | **Ready with fixes:** 2 Important, 10 Minor | 12 | 270,000 | 3 |
+| 20 | 03:16 | Re-checker, M2 records | Sonnet | Only the corrected records and the owner's checklist | Working | | | |
 
 ## Each subagent, explained
 
@@ -255,6 +256,12 @@ The tables above are a summary. This section says what each agent was asked, wha
 - **Also found:** promises made to later tasks were scattered where those tasks might never look. They are now in [progress.md](progress.md).
 - **Worth noticing:** its own test first reported 38 wrong pictures. It checked, and its test was wrong, not the app.
 - [Read the full transcript](../.superpowers/transcripts/19-m2-milestone-reviewer.md)
+
+#### 20. M2 records re-checker
+
+- **Asked to:** check the coordinator's corrections against the transcripts, the commits and the code, and check that the owner's checklist would really work.
+- **Found:** still working.
+- [Read the full transcript](../.superpowers/transcripts/20-m2-records-re-checker.md)
 
 ## Tools
 

@@ -154,3 +154,5 @@ The coordinator looked at the pose sheet: every pose matches the reference, with
 9. *If the owner may have stopped something, close the app and ask.* This goes into every later assignment that uses the screen. Why: an interrupt might mean "stop everything", not only the captures. If wrong: a check finishes later than it could have.
 10. *Test frogs are moved out of sight in Task 8*, not Task 10. Why: about 15 now flash on the screen in each run. If wrong: nothing lost.
 11. *Every promise to a later task is listed in that task's row in `progress.md`.* Why: a later session reads that file first, and not the older review files. If wrong: one longer page.
+
+**Agent started: M2 records re-checker** (Sonnet). Assignment: judge only the corrections for M2R-I1, M2R-I2 and M2R-M1 to M2R-M4, against the transcripts, commits and code, and check that the owner's checklist would work.

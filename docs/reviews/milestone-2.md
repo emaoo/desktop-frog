@@ -73,4 +73,4 @@ No Critical or Important problem in the code. Both Important findings are in the
 | M2R-M9 | The tests | About 15 frogs flash on the screen in each run, up from about 3 | Deferred to Task 8 |
 | M2R-M10 | `EventLog` | If the log stopped working, a check that looks for *no* events would seem to pass | Deferred to Task 8 |
 
-It confirmed that every other deferred finding can wait, and closed eight older ones. It suggested telling the owner about the sleeping frog's window, which has about 30 points of empty space above it when no z's show. The z's count as part of the pose.
+It confirmed that every other deferred finding can wait, and closed nine older ones. It suggested telling the owner about the sleeping frog's window, which has about 30 points of empty space above it when no z's show. The z's count as part of the pose.
