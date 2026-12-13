@@ -90,30 +90,27 @@ private let smallWindow = CGRect(x: far + 476, y: far, width: 84, height: 56)
     return nil
 }
 
-@MainActor @Test func theMenuBarIconOpensTheMenu() {
+@MainActor @Test func theMenuBarIconIsConnectedToOurMenuAndOpeningItAsksTheSystem() {
+    // The menu is NOT opened for real. Real menu tracking makes AppKit stop the main run loop
+    // (`-[NSMenuTrackingSession _performPreDispatchDismissalActions]` posts an event at the start of
+    // the queue, which calls CFRunLoopStop on the main loop), and that made `swift test` exit early with
+    // code 0 and no summary. Instead: the icon's status item holds our menu, and the menu's own
+    // opening hook, which AppKit calls before showing it, asks the system for the real setting.
     let login = FakeLogin(.off)
-    withLaunchedFrog(login: login) { _, _ in
-        let buttons = NSApplication.shared.windows.compactMap { $0.contentView }.compactMap { statusButton(in: $0) }
-        // Other tests' icons may linger; every one belongs to a controller with its own fake,
-        // so look for the one whose click makes this test's fake report a status read.
+    withLaunchedFrog(login: login) { controller, _ in
+        let button = controller.menuBarButton
+        let menu = controller.menuBarMenu
+        #expect(button != nil && button?.image != nil)              // the icon is there, with its picture
+        #expect(menu?.items.map(\.title).contains("Quit Frog") == true || menu?.items.last?.title.contains("Quit") == true,
+                "\(menu?.items.map(\.title) ?? [])")
+        #expect(menu?.items.contains { $0.title.contains("Hide") || $0.title.contains("Show") } == true)
         let before = login.statusReads
-        for button in buttons where login.statusReads == before {
-            // Menu tracking blocks until it ends, so end it from a timer that also runs while tracking.
-            // It repeats until the click returns, and the `defer` stops it however the test goes,
-            // so no menu is left open on the owner's screen.
-            let escape = Timer(timeInterval: 0.2, repeats: true) { _ in MainActor.assumeIsolated {
-                guard let e = NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: [],
-                                               timestamp: ProcessInfo.processInfo.systemUptime,
-                                               windowNumber: 0, context: nil, characters: "\u{1b}",
-                                               charactersIgnoringModifiers: "\u{1b}", isARepeat: false,
-                                               keyCode: 53) else { return }
-                NSApplication.shared.postEvent(e, atStart: true)
-            } }
-            RunLoop.main.add(escape, forMode: .common)
-            defer { escape.invalidate() }
-            button.performClick(nil)
-        }
-        #expect(login.statusReads > before)         // the open menu asked the system for the real setting
+        menu?.delegate?.menuWillOpen?(menu!)
+        #expect(login.statusReads > before)         // opening it asks the system for the real setting
+        // and what it asked for is what it shows
+        login.status = .on
+        menu?.delegate?.menuWillOpen?(menu!)
+        #expect(menu?.items.contains { $0.state == .on } == true)
     }
 }
 

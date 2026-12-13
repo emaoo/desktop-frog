@@ -8,6 +8,9 @@ import FrogBrain
     private let parts: AppParts
     private let panel = FrogPanel()
     private var statusItem: NSStatusItem?     // held here, or the icon disappears
+    /// The menu bar icon and the menu it opens. Read only, for tests.
+    public var menuBarButton: NSStatusBarButton? { statusItem?.button }
+    public var menuBarMenu: NSMenu? { statusItem?.menu }
     private var frogMenu: FrogMenu?           // held here: a menu's delegate is weak
     public private(set) var isHidden = false  // never remembered between launches
     /// The screen the frog's starting corner is on: the main one, which has the menu bar and is
