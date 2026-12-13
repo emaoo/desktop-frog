@@ -90,3 +90,9 @@ Both lessons are now in the rules every later reviewer gets.
 - Its doubt: in one check, the simulated-days test works out the owner's last sign with the same rule as the brain, so that check isn't fully independent.
 
 **Agent started: Task 7 reviewer** (Opus), at 06:34. Assignment: check `07fd35c..aaadea3` against the plan and design, then its quality, read-only, with its own breaks and its own independent model of the rules. Why: this is the part the owner specified most closely.
+
+**Agent returned: Task 7 reviewer.** Result: **needs fixes**. 0 Critical, 2 Important, 5 Minor, in the [review file](../reviews/milestone-3.md). Its own model of the owner's rules agreed with the brain except in one small case. The bigger finding is about the tests: they wouldn't notice the routine interrupting a jump or a drag.
+
+**Decision by the coordinator:** all seven are fixed now. A call that is ignored only notes that the owner is there (T7-I2). The exception for waking Macs is removed (T7-M2), because the app's clock stops while the Mac sleeps. If wrong: a croak comes up to a second early or late.
+
+**Fix round 1 of 5 started for Task 7,** at 06:45. The same builder was woken with the findings word for word.

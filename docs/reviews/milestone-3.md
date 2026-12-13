@@ -27,3 +27,17 @@ It judged the builder's two extras: comparing `Timings` is justified, and `blink
 | T6-M7 | `BrainRoutineTests` | One check in a helper is already settled by the lines before it | Goes to Task 7 |
 
 It confirmed the builder's claim that one break ("the level read for 60 s earlier") changes nothing: 900,000 comparisons, no difference.
+
+## Task 7, first review (`07fd35c..aaadea3`): needs fixes
+
+The reviewer wrote its own model of the owner's rules from the design and compared the two in 1,200 random runs per setup, with uneven and very late checks, at two speeds. The only differences were T7-I2 and T7-M2. An idle reading that wobbles by a few thousandths of a second does no harm.
+
+| ID | Where | Finding | State |
+|---|---|---|---|
+| T7-I1 | `BrainLifetimeTests`, `BrainPriorityTests` | Two one-line mistakes would let the routine cut a jump or a drag short, against the owner's top rule, and no test would notice. The code is right today. | In fix round 1 |
+| T7-I2 | `Brain` | Letting go when the frog wasn't being dragged should do nothing, but it can wake the frog or end its activity a moment early | In fix round 1 |
+| T7-M1 | `Brain` | After a click, that second's input may not be counted | In fix round 1 |
+| T7-M2 | `Brain` | Each time the Mac wakes, up to a second of awake time isn't counted toward the next croak | In fix round 1 |
+| T7-M3 | `Brain` | The steps are numbered differently from the design's | In fix round 1 |
+| T7-M4 | `BrainLifetimeTests` | In the simulated days, every click lands exactly on a check and no check is ever late | In fix round 1 |
+| T7-M5 | Both test files | A repeated filter and two badly indented lines | In fix round 1 |

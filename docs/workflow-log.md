@@ -99,7 +99,8 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 23 | 06:13 | Re-reviewer, Task 6 | Sonnet | Only the six fixes, repeating the breaks | All fixed, after being sent back | 9 | 87,000 | 3 |
 | | 06:16 | woken to finish | | Four breaks it hadn't run | Each is noticed | 3 | 92,000 | 1 |
 | 24 | 06:18 | Builder, Task 7 | Sonnet | Priorities, naps, away sleep | Done, with one concern | 30 | 155,000 | 16 |
-| 25 | 06:34 | Reviewer, Task 7 | Opus | Check against plan, then quality | *Working* | | | |
+| | 06:45 | woken for fix round 1 | | Seven findings | *Working* | | | |
+| 25 | 06:34 | Reviewer, Task 7 | Opus | Check against plan, then quality | **Needs fixes:** 2 Important, 5 Minor | U25 | T25 | N25 |
 
 ## Each subagent, explained
 
@@ -314,7 +315,10 @@ The tables above are a summary. This section says what each agent was asked, wha
 #### 25. Task 7 reviewer
 
 - **Asked to:** check the rules you specified most closely, by writing its own version of them and comparing the two over random days.
-- *Still working.*
+- **Found:** its own version and the frog's brain agreed everywhere except one small case: letting go of the mouse when the frog wasn't being dragged.
+- **Most useful catch:** the code obeys your top rule, "nothing interrupts a jump or a drag", but the tests didn't protect it. Two one-line mistakes could have broken it unseen. One test passed only by luck, because it used a single random seed.
+- **Why it matters:** right today isn't the same as protected tomorrow, and Task 9 will change this code's surroundings.
+- **A good one to read,** to see how a second, independent version of the same rules is used as a check.
 - [Read the full transcript](../.superpowers/transcripts/25-task-7-reviewer.md)
 
 ## Tools
