@@ -294,7 +294,7 @@ func awayDriver(seed: UInt64) -> BrainDriver {
         // it may not end a nap, a laptop or an away sleep, nor let a due routine change or a blink in.
         for target in [Activity.sitting, .laptop, .nap] {
             guard var d = driverJustBeforeEnd(of: target) else { Issue.record("no \(target)"); continue }
-            #expect(d.hand { $0.dropped(now: $1) }.isEmpty, "\(target)")        // time is up on this call
+            #expect(d.hand { $0.dropped(now: $1) }.isEmpty, "details: \(target)")        // time is up on this call
             #expect(d.brain.activity == target)
             #expect(activityChanges(d.step(input: true)).first.map { if case .changed(let f, _, .timeUp) = $0 { f == target } else { false } } == true)
         }

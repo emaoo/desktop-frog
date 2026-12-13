@@ -164,7 +164,7 @@ private func broken(_ log: TestLog, speed: Double = 1, atLastLine: Bool = false,
     l.began(5)
     l.changed(305, "sitting", "laptop", "timeUp")
     let r = check(l)
-    #expect(r.violations.isEmpty, "\(r.violations)")
+    #expect(r.violations.isEmpty, "details: \(r.violations)")
     #expect(r.commit == "second")
     #expect(r.lasted == 300)                         // from the second run's started
 }
@@ -173,7 +173,7 @@ private func broken(_ log: TestLog, speed: Double = 1, atLastLine: Bool = false,
     var l = TestLog(); l.raw("{\"t\":1,\"event\":\"old\"}"); l.started(0); l.began(0)
     l.changed(10, "sitting", "nap", "timeUp")        // line 4
     let v = violations(l)
-    #expect(v.count == 1 && v[0].contains("line 4"), "\(v)")
+    #expect(v.count == 1 && v[0].contains("line 4"), "details: \(v)")
 }
 
 @Test func nothingIsReadAsAWholeButDamagedFilesStillGetAnAnswer() {
@@ -192,7 +192,7 @@ private func broken(_ log: TestLog, speed: Double = 1, atLastLine: Bool = false,
     l.raw(String(repeating: "{", count: 20_000))
     l.raw("\u{0}\u{1}\u{2}\u{FFFD}")
     let v = violations(l)
-    #expect(v.count == 13, "\(v)")                            // each bad line once, nothing else
+    #expect(v.count == 13, "details: \(v)")                            // each bad line once, nothing else
     for n in 3...15 { #expect(v.contains { $0.contains("line \(n)") }, "line \(n) missing from \(v)") }
 }
 
@@ -207,7 +207,7 @@ private func broken(_ log: TestLog, speed: Double = 1, atLastLine: Bool = false,
     l.raw("garbage")
     l.changed(10, "sitting", "jumping", "timeUp")            // never possible, whatever the damaged line said
     let v = violations(l)
-    #expect(v.count == 2, "\(v)")
+    #expect(v.count == 2, "details: \(v)")
     #expect(v.contains { $0.contains("line 3") } && v.contains { $0.contains("line 4") })
 }
 
@@ -217,7 +217,7 @@ private func broken(_ log: TestLog, speed: Double = 1, atLastLine: Bool = false,
     l.changed(900, "laptop", "nap", "timeUp")                   // 500 s after the lost line: fine, and "from" fits nothing we know
     l.changed(1300, "nap", "sitting", "timeUp")
     let v = violations(l)
-    #expect(v.count == 1 && v[0].contains("line 3"), "\(v)")
+    #expect(v.count == 1 && v[0].contains("line 3"), "details: \(v)")
 }
 
 @Test func theKnowledgeComesBackAfterTheNextReadableChange() {
@@ -226,7 +226,7 @@ private func broken(_ log: TestLog, speed: Double = 1, atLastLine: Bool = false,
     l.changed(500, "laptop", "sitting", "timeUp")               // unknown before: not judged
     l.changed(510, "sitting", "nap", "timeUp")                  // known again: 10 s is too short
     let v = violations(l)
-    #expect(v.count == 2 && v.contains { $0.contains("line \(l.lines.count)") }, "\(v)")
+    #expect(v.count == 2 && v.contains { $0.contains("line \(l.lines.count)") }, "details: \(v)")
 }
 
 @Test func aChangeLineMissingAFieldIsUnreadable() {
@@ -378,7 +378,7 @@ func anActivityTooLongIsAViolationHoweverItEnded(activity: String, reason: Strin
     var t = 0.0
     while t < 1000 { t += 60; l.alive(t) }
     let v = violations(l)
-    #expect(v.count == 1 && v[0].contains("still"), "\(v)")
+    #expect(v.count == 1 && v[0].contains("still"), "details: \(v)")
 }
 
 @Test func laterLinesThatAreNotChangesStillShowHowLongTheActivityRan() {
@@ -455,7 +455,7 @@ func anActivityTooLongIsAViolationHoweverItEnded(activity: String, reason: Strin
     for (from, reason) in [("jumping", "ownerAway"), ("dragging", "ownerAway"), ("awaySleep", "ownerAway")] {
         var l = TestLog(); l.started(0); l.began(0, from)
         l.changed(400, from, "awaySleep", reason, idle: 301)
-        #expect(!violations(l).isEmpty, "\(from)")
+        #expect(!violations(l).isEmpty, "details: \(from)")
     }
     var wrongTo = TestLog.running()
     wrongTo.changed(400, "sitting", "laptop", "ownerAway", idle: 301)
@@ -474,7 +474,7 @@ func anActivityTooLongIsAViolationHoweverItEnded(activity: String, reason: Strin
     clean(log(reason: "clicked", to: "jumping", idle: 0))
     clean(log(reason: "dragBegan", to: "dragging", idle: 0))
     for bad in ["timeUp", "jumpEnded", "dropped", "ownerAway"] {
-        #expect(!violations(log(reason: bad, idle: 0)).isEmpty, "\(bad)")
+        #expect(!violations(log(reason: bad, idle: 0)).isEmpty, "details: \(bad)")
     }
     // returning to anything but sitting, or being woken into a jump by a wake, is wrong
     #expect(!violations(log(reason: "ownerReturned", to: "laptop", idle: 0.4)).isEmpty)
@@ -551,7 +551,7 @@ func anActivityTooLongIsAViolationHoweverItEnded(activity: String, reason: Strin
     l.changed(3110, "sitting", "nap", "timeUp")                                  // 5: input, then away sleep: counts
     l.changed(3411, "nap", "awaySleep", "ownerAway", idle: 300.5, inputs: 2)
     let r = check(l)
-    #expect(r.violations.isEmpty, "\(r.violations)")
+    #expect(r.violations.isEmpty, "details: \(r.violations)")
     #expect(r.napsWithInput == 3)
 }
 
@@ -568,7 +568,7 @@ func anActivityTooLongIsAViolationHoweverItEnded(activity: String, reason: Strin
     l.changed(2103.2, "jumping", "sitting", "jumpEnded", idle: 3.2)
     l.changed(2500, "sitting", "awaySleep", "ownerAway", idle: 300)              // never ends: no
     let r = check(l)
-    #expect(r.violations.isEmpty, "\(r.violations)")
+    #expect(r.violations.isEmpty, "details: \(r.violations)")
     #expect(r.awaySleeps == 2)
 }
 
@@ -586,7 +586,7 @@ func anActivityTooLongIsAViolationHoweverItEnded(activity: String, reason: Strin
     l.changed(700, "nap", "awaySleep", "ownerAway", idle: 300.4, inputs: 0)      // 300 s of silence in the middle of a nap
     l.changed(1300, "awaySleep", "sitting", "ownerReturned", idle: 0.7)
     let r = check(l)
-    #expect(r.violations.isEmpty, "\(r.violations)")
+    #expect(r.violations.isEmpty, "details: \(r.violations)")
     #expect(r.awaySleeps == 1 && r.napsWithInput == 0)
 }
 
@@ -609,7 +609,7 @@ func anActivityTooLongIsAViolationHoweverItEnded(activity: String, reason: Strin
     for reason in ["timeUp", "ownerAway", "ownerReturned", "jumpEnded", "dragBegan", "dropped", "macWoke"] {
         var l = TestLog.running()
         l.changed(400, "sitting", "jumping", reason)
-        #expect(!violations(l).isEmpty, "\(reason)")
+        #expect(!violations(l).isEmpty, "details: \(reason)")
     }
     var fromJump = TestLog.running()
     fromJump.changed(100, "sitting", "jumping", "clicked")
@@ -622,7 +622,7 @@ func anActivityTooLongIsAViolationHoweverItEnded(activity: String, reason: Strin
         var l = TestLog.running()
         l.changed(100, "sitting", "jumping", "clicked")
         l.changed(103.5, "jumping", to, reason, idle: 301)
-        #expect(!violations(l).isEmpty, "\(reason)")
+        #expect(!violations(l).isEmpty, "details: \(reason)")
     }
     var wrongTo = TestLog.running()
     wrongTo.changed(100, "sitting", "jumping", "clicked")
@@ -905,12 +905,12 @@ private func strict(_ log: TestLog, speed: Double = 1) -> LogReport {
     var t = 302.0
     while t <= 7201 { l.drew(t); t += 1.7 }
     let v = strict(l).violations
-    #expect(!v.isEmpty && v.contains { $0.contains("alive") }, "\(v)")
+    #expect(!v.isEmpty && v.contains { $0.contains("alive") }, "details: \(v)")
 }
 
 @Test func aliveLinesMustBeSixtyTwoSecondsApartFromBeganToTheEnd() {
     var ok = TestLog.running(fill: false); ok.alive(62); ok.alive(124); ok.drewUntil(186)
-    #expect(strict(ok).violations.isEmpty, "\(strict(ok).violations)")
+    #expect(strict(ok).violations.isEmpty, "details: \(strict(ok).violations)")
     var first = TestLog.running(fill: false); first.alive(62.001)
     #expect(strict(first).violations.count == 1)                    // began to the first
     var last = TestLog.running(fill: false); last.alive(30); last.drewUntil(92.001)
@@ -926,7 +926,7 @@ private func strict(_ log: TestLog, speed: Double = 1) -> LogReport {
     var stall = TestLog.running(fill: false)
     stall.alive(30)
     stall.drew(500); stall.drew(500); stall.drew(500)
-    #expect(strict(stall).violations.isEmpty, "\(strict(stall).violations)")
+    #expect(strict(stall).violations.isEmpty, "details: \(strict(stall).violations)")
     var one = TestLog.running(fill: false)
     one.alive(30); one.drew(500)
     #expect(strict(one).violations.isEmpty)
@@ -953,7 +953,7 @@ private func strict(_ log: TestLog, speed: Double = 1) -> LogReport {
     l.alive(30)
     l.late(50, gap: 20)                                              // moves it by 18 s: up to 80 s after the alive at 30
     l.alive(110)
-    #expect(strict(l).violations.isEmpty, "\(strict(l).violations)")
+    #expect(strict(l).violations.isEmpty, "details: \(strict(l).violations)")
     var more = TestLog.running(fill: false)
     more.alive(30); more.late(50, gap: 20); more.alive(110.001)
     #expect(strict(more).violations.count == 1)
@@ -972,7 +972,7 @@ private func strict(_ log: TestLog, speed: Double = 1) -> LogReport {
         at += 1
     }
     let v = strict(l).violations
-    #expect(v.contains { $0.contains("without input") && $0.contains("time was up") }, "\(v.prefix(3))")
+    #expect(v.contains { $0.contains("without input") && $0.contains("time was up") }, "details: \(v.prefix(3))")
     // one timeUp change with idle at or above awayAfter is enough
     var one = TestLog.running()
     one.changed(400, "sitting", "laptop", "timeUp", idle: 300)
@@ -1027,7 +1027,7 @@ private func strict(_ log: TestLog, speed: Double = 1) -> LogReport {
     stalled.late(611, gap: 300.5)
     stalled.changed(611, "jumping", "sitting", "jumpEnded", idle: 301)
     stalled.alive(611, activity: "sitting", idle: 301)               // the same check: exempt
-    #expect(strict(stalled).violations.isEmpty, "\(strict(stalled).violations)")
+    #expect(strict(stalled).violations.isEmpty, "details: \(strict(stalled).violations)")
     var next = stalled
     next.alive(612, activity: "sitting", idle: 302)                  // the next check: it must be asleep
     #expect(strict(next).violations.count == 1)
@@ -1041,7 +1041,7 @@ private func strict(_ log: TestLog, speed: Double = 1) -> LogReport {
     var t = 90.0
     while t < 7200 { t += 60; l.alive(t) }
     let v = strict(l).violations
-    #expect(v.contains { $0.contains("late") && $0.contains("since the last line a check writes") }, "\(v)")
+    #expect(v.contains { $0.contains("late") && $0.contains("since the last line a check writes") }, "details: \(v)")
     #expect(v.contains { $0.contains("still sitting") }, "it excused the stuck frog: \(v)")
     #expect(strict(l).lateChecks == 0)
 }
@@ -1063,7 +1063,7 @@ private func strict(_ log: TestLog, speed: Double = 1) -> LogReport {
     // same stretch: both are measured from the last alive line (or began), not from each other
     var twice = TestLog.running(fill: false)
     twice.late(40, gap: 40); twice.late(60, gap: 60)
-    #expect(strict(twice).violations.isEmpty, "\(strict(twice).violations)")
+    #expect(strict(twice).violations.isEmpty, "details: \(strict(twice).violations)")
     var tooLong = TestLog.running(fill: false)
     tooLong.late(40, gap: 40); tooLong.late(60, gap: 60.001)
     #expect(strict(tooLong).violations.contains { $0.contains("line 4") })
@@ -1073,7 +1073,7 @@ private func strict(_ log: TestLog, speed: Double = 1) -> LogReport {
 func aRunThatDoesNotBeginSittingIsAViolation(activity: String) {
     var l = TestLog(); l.started(0); l.began(0, activity)
     let v = strict(l).violations
-    #expect(v.count == 1 && v[0].contains("always begins sitting"), "\(v)")
+    #expect(v.count == 1 && v[0].contains("always begins sitting"), "details: \(v)")
     var ok = TestLog(); ok.started(0); ok.began(0, "sitting")
     #expect(strict(ok).violations.isEmpty)
 }
@@ -1082,7 +1082,7 @@ func aRunThatDoesNotBeginSittingIsAViolation(activity: String) {
     var l = TestLog.running()
     l.add(5, "teleported", ["x": "1"])
     let v = strict(l).violations
-    #expect(v.count == 1 && v[0].contains("teleported") && v[0].contains("line 3"), "\(v)")
+    #expect(v.count == 1 && v[0].contains("teleported") && v[0].contains("line 3"), "details: \(v)")
     // every event the app writes is known
     var all = TestLog.running()
     all.drew(1); all.add(1, "window", ["x": "1", "y": "1", "w": "1", "h": "1"]); all.add(1, "becameActive")
@@ -1112,9 +1112,9 @@ func aRunThatDoesNotBeginSittingIsAViolation(activity: String) {
         return l
     }
     let v = check(log(510, idle: 301)).violations
-    #expect(v.contains { $0.contains("last click, drag or wake") }, "\(v)")
+    #expect(v.contains { $0.contains("last click, drag or wake") }, "details: \(v)")
     // what is true passes: 300 s after the click
-    #expect(check(log(800.5, idle: 300.5)).violations.isEmpty, "\(check(log(800.5, idle: 300.5)).violations)")
+    #expect(check(log(800.5, idle: 300.5)).violations.isEmpty, "details: \(check(log(800.5, idle: 300.5)).violations)")
     #expect(!check(log(800.5, idle: 300.6)).violations.isEmpty)
     // a wake and a drag count as the owner's hand too
     for (reason, to) in [("macWoke", "sitting"), ("dragBegan", "dragging")] {
@@ -1122,7 +1122,7 @@ func aRunThatDoesNotBeginSittingIsAViolation(activity: String) {
         h.changed(500, "sitting", to, reason, idle: 0)
         if to == "dragging" { h.changed(502, "dragging", "sitting", "dropped", idle: 0) }
         h.changed(600, "sitting", "awaySleep", "ownerAway", idle: 301)
-        #expect(!check(h).violations.isEmpty, "\(reason)")
+        #expect(!check(h).violations.isEmpty, "details: \(reason)")
     }
 }
 
@@ -1138,7 +1138,7 @@ func aRunThatDoesNotBeginSittingIsAViolation(activity: String) {
         l.changed(awayAt, "sitting", "awaySleep", "ownerAway", idle: idle)
         return l
     }
-    #expect(check(log(awayAt: 39, idle: 31), speed: 60).violations.isEmpty, "\(check(log(awayAt: 39, idle: 31), speed: 60).violations)")
+    #expect(check(log(awayAt: 39, idle: 31), speed: 60).violations.isEmpty, "details: \(check(log(awayAt: 39, idle: 31), speed: 60).violations)")
     // the sitting after the jump gets 26.8 s (30 s minus the jump's own 3.2 s) on top of 5 + 2, so 33.8 s of idle at most
     #expect(check(log(awayAt: 41.8, idle: 33.8), speed: 60).violations.isEmpty)
     #expect(!check(log(awayAt: 41.9, idle: 33.9), speed: 60).violations.isEmpty)
@@ -1150,7 +1150,7 @@ func aRunThatDoesNotBeginSittingIsAViolation(activity: String) {
     l.late(5, gap: 5)
     l.changed(5, "sitting", "awaySleep", "ownerAway", idle: 86_400)
     l.alive(5, activity: "awaySleep", idle: 86_400)
-    #expect(strict(l).violations.isEmpty, "\(strict(l).violations)")
+    #expect(strict(l).violations.isEmpty, "details: \(strict(l).violations)")
     // without the late line it is still a violation
     var plain = TestLog.running(fill: false)
     plain.changed(5, "sitting", "awaySleep", "ownerAway", idle: 86_400)
@@ -1176,7 +1176,7 @@ private func croakLog(sitting: Double = 0, croaksAt: [Double], end: Double) -> T
     var l = TestLog.running()
     for t in 1...100 { l.croak(Double(t)) }
     let v = check(l, croaks: true).violations
-    #expect(v.count == 100 && v.allSatisfy { $0.contains("croaked after only") }, "\(v.count)")
+    #expect(v.count == 100 && v.allSatisfy { $0.contains("croaked after only") }, "details: \(v.count)")
     #expect(check(croakLog(croaksAt: [300], end: 301), croaks: true).violations.isEmpty)
     #expect(check(croakLog(croaksAt: [299.999], end: 301), croaks: true).violations.count == 1)
     // and the next is measured from the one before
@@ -1194,7 +1194,7 @@ private func croakLog(sitting: Double = 0, croaksAt: [Double], end: Double) -> T
     l.croak(602)
     l.changed(1100, "laptop", "sitting", "timeUp", idle: 1)
     l.croak(1204)
-    #expect(check(l, croaks: true).violations.isEmpty, "\(check(l, croaks: true).violations)")
+    #expect(check(l, croaks: true).violations.isEmpty, "details: \(check(l, croaks: true).violations)")
     // a stuck frog is reported once, not once a line
     var long = TestLog.running()
     long.drewUntil(5000)
@@ -1207,7 +1207,7 @@ private func croakLog(sitting: Double = 0, croaksAt: [Double], end: Double) -> T
     ok.changed(300, "sitting", "nap", "timeUp")
     ok.changed(700, "nap", "sitting", "timeUp", idle: 1, inputs: 0)
     ok.croak(701)
-    #expect(check(ok, croaks: true).violations.isEmpty, "\(check(ok, croaks: true).violations)")
+    #expect(check(ok, croaks: true).violations.isEmpty, "details: \(check(ok, croaks: true).violations)")
     var tooSoon = TestLog.running()
     tooSoon.changed(300, "sitting", "nap", "timeUp")
     tooSoon.changed(700, "nap", "sitting", "timeUp", idle: 1, inputs: 0)
@@ -1219,7 +1219,7 @@ private func croakLog(sitting: Double = 0, croaksAt: [Double], end: Double) -> T
     early.changed(900, "awaySleep", "sitting", "macWoke", idle: 0)
     early.croak(1000)
     let v = check(early, croaks: true).violations
-    #expect(v.contains { $0.contains("croaked after only 200") }, "\(v)")
+    #expect(v.contains { $0.contains("croaked after only 200") }, "details: \(v)")
     // and the same stretch counted with the sleep wrongly included would have passed (1000 s)
     var enough = early
     enough.croak(1301)
@@ -1237,7 +1237,7 @@ private func croakLog(sitting: Double = 0, croaksAt: [Double], end: Double) -> T
     drag.changed(100, "sitting", "dragging", "dragBegan", idle: 0)
     drag.changed(2000, "dragging", "sitting", "dropped", idle: 0)    // a long hold: the croak could not come
     drag.drewUntil(2300)
-    #expect(check(drag, croaks: true).violations.isEmpty, "\(check(drag, croaks: true).violations)")
+    #expect(check(drag, croaks: true).violations.isEmpty, "details: \(check(drag, croaks: true).violations)")
 }
 
 @Test func aLateLineMovesTheCroakUpperLimitAndACroakIsCountedInTheReport() {
@@ -1250,7 +1250,7 @@ private func croakLog(sitting: Double = 0, croaksAt: [Double], end: Double) -> T
         return l
     }
     let r = check(log(620), croaks: true)                            // 602 + 18
-    #expect(r.violations.isEmpty, "\(r.violations)")
+    #expect(r.violations.isEmpty, "details: \(r.violations)")
     #expect(r.croaks == 1)
     #expect(check(log(620.001), croaks: true).violations.count == 1)
     // the late line moves only the stretch it fell in
@@ -1265,7 +1265,7 @@ private func croakLog(sitting: Double = 0, croaksAt: [Double], end: Double) -> T
     l.raw("damaged")
     l.croak(600)
     let v = check(l, croaks: true).violations
-    #expect(v.count == 1 && v[0].contains("cannot be read"), "\(v)")
+    #expect(v.count == 1 && v[0].contains("cannot be read"), "details: \(v)")
     // and still not judged when a readable change has since made the activity known again: the awake time before
     // the damaged line is lost, so a croak soon after is not too soon
     var later = TestLog.running()
@@ -1274,7 +1274,7 @@ private func croakLog(sitting: Double = 0, croaksAt: [Double], end: Double) -> T
     later.changed(590, "sitting", "sitting", "macWoke", idle: 0)
     later.croak(600)
     let w = check(later, croaks: true).violations
-    #expect(w.count == 1 && w[0].contains("cannot be read"), "\(w)")
+    #expect(w.count == 1 && w[0].contains("cannot be read"), "details: \(w)")
     // the one after that is judged again, from the croak
     later.croak(700)
     #expect(check(later, croaks: true).violations.count == 2)
@@ -1295,7 +1295,7 @@ private func croakLog(sitting: Double = 0, croaksAt: [Double], end: Double) -> T
     l.alive(180)
     l.drew(200)
     let v = strict(l).violations
-    #expect(v.count == 1 && v[0].contains("line 4"), "\(v)")
+    #expect(v.count == 1 && v[0].contains("line 4"), "details: \(v)")
     // the count starts again after it: the next gap is judged
     var more = l
     more.alive(300)
@@ -1313,7 +1313,7 @@ private func croakLog(sitting: Double = 0, croaksAt: [Double], end: Double) -> T
     forged.late(5000, gap: 4970)
     forged.alive(5000, activity: "sitting", idle: 1)
     let v = strict(forged).violations
-    #expect(v.contains { $0.contains("in the middle of it") }, "\(v)")
+    #expect(v.contains { $0.contains("in the middle of it") }, "details: \(v)")
     // the same claim over true silence, with its few pictures at the end, is a stall
     var stall = TestLog.running(fill: false)
     stall.alive(30)
@@ -1321,7 +1321,7 @@ private func croakLog(sitting: Double = 0, croaksAt: [Double], end: Double) -> T
     stall.late(5000, gap: 4970)
     stall.alive(5000, activity: "sitting", idle: 1)
     stall.changed(5000, "sitting", "laptop", "timeUp", idle: 1)
-    #expect(strict(stall).violations.isEmpty, "\(strict(stall).violations)")
+    #expect(strict(stall).violations.isEmpty, "details: \(strict(stall).violations)")
 }
 
 @Test func tenMoreWaysToFoolTheCheckerAllFail() {
@@ -1390,4 +1390,120 @@ private func croakLog(sitting: Double = 0, croaksAt: [Double], end: Double) -> T
     // 12. a speed hidden as a different number type or sign: negative or zero speed in the started line is not a speed
     var zero = TestLog(); zero.add(0, "started", ["speed": "0"]); zero.began(0)
     #expect(strict(zero).speed == 0)                                  // reported as given: --check-log then refuses it unless --speed is 0 (which cannot be)
+}
+
+// MARK: Part A of Task 8's last fixes: the stall rule, and what a person must judge
+
+@Test func aSmallLateLineDoesNotSwitchOffTheMiddleOfAStallRuleForPicturesOutsideItsOwnSpan() {
+    // T8R-M1: pictures every 1.7 s from 62 s to 490 s, a small late at 494 s, then a late at 500 s claiming 438 s
+    var l = TestLog.running(fill: false)
+    l.alive(62)
+    var t = 63.7
+    while t <= 490 { l.drew(t); t += 1.7 }
+    l.late(494, gap: 4)
+    l.late(500, gap: 438)
+    let v = strict(l).violations
+    #expect(v.contains { $0.contains("middle of it") && $0.contains("438") }, "violations: \(v)")
+}
+
+@Test func aClickAfterAStallAndTheChecksOwnLateLineAfterItStillPass() {
+    // the click at 500 ends a 470 s stall and writes its own late line; the next check measures the same stretch again
+    var l = TestLog.running(fill: false)
+    l.alive(30)
+    l.late(500, gap: 470)
+    l.changed(500, "sitting", "jumping", "clicked", idle: 0)
+    l.late(501, gap: 471)
+    let v = strict(l).violations
+    #expect(v.isEmpty, "violations: \(v)")
+}
+
+@Test func whatAnEarlierLateLineCoversIsItsOwnSpanOnlyNotAnythingBeforeIt() {
+    // the earlier line covers 490 to 494 only: a picture just before 490 is in the middle of the later stall
+    var l = TestLog.running(fill: false)
+    l.alive(62)
+    l.drew(300)
+    l.late(494, gap: 4)
+    l.late(500, gap: 438)
+    #expect(strict(l).violations.contains { $0.contains("300") && $0.contains("middle of it") }, "violations: \(strict(l).violations)")
+    // and a picture inside the earlier span (491) is the earlier line's business, not the later one's
+    var inside = TestLog.running(fill: false)
+    inside.alive(62)
+    inside.drew(491)
+    inside.late(494, gap: 4)
+    inside.late(500, gap: 438)
+    #expect(strict(inside).violations.isEmpty, "violations: \(strict(inside).violations)")
+}
+
+@Test func theReportKeepsTheLongestBelievableLateGapAndZeroWhenThereIsNone() {
+    // T8R-M5
+    var none = TestLog.running()
+    none.drew(5)
+    #expect(strict(none).longestLate == 0)
+    #expect(strict(none).summary.contains("Longest late check: 0.0 s"), "summary: \(strict(none).summary)")
+    var l = TestLog.running()
+    l.late(30, gap: 7)
+    l.late(100, gap: 15)
+    l.late(150, gap: 9)
+    #expect(strict(l).lateChecks == 3)
+    #expect(strict(l).longestLate == 15)
+    #expect(strict(l).summary.contains("Longest late check: 15.0 s"), "summary: \(strict(l).summary)")
+    // a gap that was never possible is a violation and is not believable, so it is not the longest
+    var impossible = TestLog.running(fill: false)
+    impossible.alive(60); impossible.late(90, gap: 100_000); impossible.late(100, gap: 12)
+    #expect(strict(impossible).longestLate == 12)
+}
+
+@Test func theReportSaysHowLongTheLogWasQuietAtTheEndFromTheLastLineOnlyACheckAClickOrAWakeWrites() {
+    // T8R-M5: pictures are not such lines; checks, clicks and wakes are
+    var l = TestLog.running(fill: false)
+    l.alive(60)
+    l.drew(66); l.drew(72.3)
+    #expect(abs(strict(l).quietAtEnd - 12.3) < 1e-9, "quiet: \(strict(l).quietAtEnd)")
+    #expect(strict(l).summary.contains("Quiet at the end: 12.3 s"), "summary: \(strict(l).summary)")
+    // a click is a line a hand writes, and counts
+    var click = TestLog.running(fill: false)
+    click.alive(60)
+    click.changed(100, "sitting", "jumping", "clicked", idle: 0)
+    click.drew(101); click.drew(105)
+    #expect(abs(strict(click).quietAtEnd - 5) < 1e-9, "quiet: \(strict(click).quietAtEnd)")
+    // a late line and a croak are written by a check too
+    var late = TestLog.running(fill: false)
+    late.alive(30); late.late(40, gap: 10); late.drew(48)
+    #expect(abs(strict(late).quietAtEnd - 8) < 1e-9, "quiet: \(strict(late).quietAtEnd)")
+    var croak = TestLog.running(fill: false)
+    croak.alive(30); croak.croak(45); croak.drew(50)
+    #expect(abs(strict(croak).quietAtEnd - 5) < 1e-9, "quiet: \(strict(croak).quietAtEnd)")
+    // the last readable line ends it even when the end-of-log rule looks at an earlier one: 3 pictures after a stall
+    var stall = TestLog.running(fill: false)
+    stall.alive(30); stall.drew(500); stall.drew(500); stall.drew(500)
+    #expect(abs(strict(stall).quietAtEnd - 470) < 1e-9, "quiet: \(strict(stall).quietAtEnd)")
+    // a log with only began has no quiet
+    var bare = TestLog.running(fill: false)
+    #expect(strict(bare).quietAtEnd == 0)
+    bare.drew(0)
+    #expect(strict(bare).quietAtEnd == 0)
+}
+
+@Test func aPictureAfterAnEarlierLateLineButInsideALaterStallIsStillInTheMiddleOfIt() {
+    // the earlier line covers up to 494 s; a picture at 495 s is after it, and 4 s before the end of a 438 s stall
+    var l = TestLog.running(fill: false)
+    l.alive(62)
+    l.late(494, gap: 4)
+    l.drew(495)
+    l.late(500, gap: 438)
+    #expect(strict(l).violations.contains { $0.contains("495") && $0.contains("middle of it") }, "violations: \(strict(l).violations)")
+}
+
+@Test func aStallMayHavePicturesWithinTwoAllowancesOfItsEdgesAndNotBeyond() {
+    // the stall runs from 62 to 500 s; the allowance is 2 s, so 4 s at each end are a stall's own start and end
+    func log(early: Double, late: Double) -> [String] {
+        var l = TestLog.running(fill: false)
+        l.alive(62)
+        l.drew(early); l.drew(late)
+        l.late(500, gap: 438)
+        return strict(l).violations
+    }
+    #expect(log(early: 65.9, late: 496.1).isEmpty, "violations: \(log(early: 65.9, late: 496.1))")
+    #expect(log(early: 66.1, late: 496.1).contains { $0.contains("66.1 s") && $0.contains("middle of it") }, "violations: \(log(early: 66.1, late: 496.1))")
+    #expect(log(early: 65.9, late: 495.9).contains { $0.contains("495.9 s") && $0.contains("middle of it") }, "violations: \(log(early: 65.9, late: 495.9))")
 }

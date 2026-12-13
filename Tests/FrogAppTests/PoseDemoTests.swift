@@ -27,7 +27,7 @@ private func near(_ a: [TimeInterval], _ b: [TimeInterval]) -> Bool {
     withDemo(.sitting) { time, seen in
     time.advance(to: 13)
     // start; blink at 4 and 8 (each 0.18 long); croak at 10 (changes at 0.47, 0.68, 1.26); blink at 12
-    #expect(near(seen.draws.map(\.at), [0, 4, 4.18, 8, 8.18, 10, 10.47, 10.68, 11.26, 12, 12.18]), "\(seen.draws.map(\.at))")
+    #expect(near(seen.draws.map(\.at), [0, 4, 4.18, 8, 8.18, 10, 10.47, 10.68, 11.26, 12, 12.18]), "details: \(seen.draws.map(\.at))")
     #expect(seen.draws[1].frame == Animator.frame(Scene(pose: .sitting, elapsed: 4, sinceBlink: 0)))
     #expect(seen.draws[5].frame == Animator.frame(Scene(pose: .sitting, elapsed: 10, sinceCroak: 0)))
     }
@@ -82,11 +82,11 @@ private func near(_ a: [TimeInterval], _ b: [TimeInterval]) -> Bool {
     withDemo(.jumping) { time, _ in
         time.advance(to: 5)
         // the jump's 3.2 s is strict, the 1 s of sitting may be 0.1 s late
-        #expect(time.requests.contains { $0.after == 3.2 && $0.tolerance == 0 }, "\(time.requests)")
-        #expect(time.requests.contains { $0.after == 1 && abs($0.tolerance - 0.1) < 1e-12 }, "\(time.requests)")
+        #expect(time.requests.contains { $0.after == 3.2 && $0.tolerance == 0 }, "details: \(time.requests)")
+        #expect(time.requests.contains { $0.after == 1 && abs($0.tolerance - 0.1) < 1e-12 }, "details: \(time.requests)")
     }
     withDemo(.sitting) { time, _ in
-        #expect(time.requests.contains { $0.after == 4 && abs($0.tolerance - 0.1) < 1e-12 }, "\(time.requests)")
-        #expect(time.requests.contains { $0.after == 10 && abs($0.tolerance - 0.1) < 1e-12 }, "\(time.requests)")
+        #expect(time.requests.contains { $0.after == 4 && abs($0.tolerance - 0.1) < 1e-12 }, "details: \(time.requests)")
+        #expect(time.requests.contains { $0.after == 10 && abs($0.tolerance - 0.1) < 1e-12 }, "details: \(time.requests)")
     }
 }

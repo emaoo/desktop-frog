@@ -19,12 +19,17 @@ public struct LogReport: Equatable, Sendable {
     public var speed: Double?
     /// Seconds from the last `started` to the last line that could be read.
     public var lasted: TimeInterval
+    /// The biggest late gap that could be believed, in seconds; 0 if there was none.
+    public var longestLate: TimeInterval
+    /// Seconds from the last line only a check, a click or a wake writes to the last readable line.
+    public var quietAtEnd: TimeInterval
 
     public init(commit: String? = nil, violations: [String] = [], napsWithInput: Int = 0, awaySleeps: Int = 0,
-                lateChecks: Int = 0, croaks: Int = 0, speed: Double? = nil, lasted: TimeInterval = 0) {
+                lateChecks: Int = 0, croaks: Int = 0, speed: Double? = nil, lasted: TimeInterval = 0,
+                longestLate: TimeInterval = 0, quietAtEnd: TimeInterval = 0) {
         self.commit = commit; self.violations = violations; self.napsWithInput = napsWithInput
         self.awaySleeps = awaySleeps; self.lateChecks = lateChecks; self.croaks = croaks; self.speed = speed
-        self.lasted = lasted
+        self.lasted = lasted; self.longestLate = longestLate; self.quietAtEnd = quietAtEnd
     }
 }
 
@@ -36,6 +41,8 @@ extension LogReport {
                    "Naps with input: \(napsWithInput)",
                    "Away sleeps: \(awaySleeps)",
                    "Late checks: \(lateChecks)",
+                   "Longest late check: \(String(format: "%.1f", longestLate)) s",
+                   "Quiet at the end: \(String(format: "%.1f", quietAtEnd)) s",
                    "Croaks: \(croaks)",
                    "Speed: \(speed.map { String($0) } ?? "not given")"]
         if violations.isEmpty {
@@ -124,7 +131,8 @@ private struct Checker {
     var croakLowerSkipped = false       // after a damaged line the count is not whole: its next croak is not judged
     var croakUpperReported = false
     var lineTimes: [Double] = []        // every readable line's time so far, for what a stall cannot have allowed
-    var lateTimes: [Double] = []
+    var lateSpans: [(from: Double, to: Double)] = []   // what each believable late line says it covers
+    var lastCheckWrite = 0.0            // the last line any check, click or wake writes (not only alive)
 
     /// Differences this small are the arithmetic of making and reading numbers, not the frog.
     static let epsilon = 1e-6
@@ -150,6 +158,7 @@ private struct Checker {
         report.commit = started.fields["commit"] as? String
         report.speed = number(started.fields["speed"], allowText: true)
         lastCheckLine = started.t
+        lastCheckWrite = started.t
         let run = Array(items[start...])
         var previous: Entry?
         var lastReadable = started
@@ -165,6 +174,7 @@ private struct Checker {
             case .entry(let e):
                 if let p = previous { checkTime(from: p, to: e) }
                 defer { lineTimes.append(e.t) }
+                if Self.writtenByACheck(e.event) { lastCheckWrite = e.t }
                 // A croak is judged before it resets the count; anything else after it is handled, because a
                 // `late` line written in the same check explains the very stretch it is judged against.
                 if e.event == "croak", sawBegan, !unsure { checkCroakUpper(at: e.t, line: e.line) }
@@ -193,6 +203,7 @@ private struct Checker {
             fail(end.line, "the log goes on for \(fmt(end.t - ref)) s after its last alive line (or after began) with no alive line; the longest is \(fmt(silenceLimit + aliveExtra)) s.")
         }
         report.lasted = lastReadable.t - started.t
+        report.quietAtEnd = max(0, lastReadable.t - lastCheckWrite)
         report.violations = violations
         return report
     }
@@ -287,18 +298,22 @@ private struct Checker {
             return
         }
         // A stall stops the whole app, so its pictures stop too. Lines in the middle of a long stall mean it never was one.
-        // (Not when another late line lies inside: a click or wake that ended the stall wrote it, and the check after
-        // it measures the same stretch again. That earlier line is judged on its own.)
-        let overlapped = lateTimes.contains { $0 > e.t - gap }
-        lateTimes.append(e.t)
-        if gap > 5 * allowance, !overlapped {
+        // (Except in what an earlier late line covers: a click or wake that ended the stall wrote it, and the check after
+        // it measures the same stretch again. Lines in that part are judged by the earlier line; the rest still count.)
+        let earlier = lateSpans
+        lateSpans.append((e.t - gap, e.t))
+        if gap > 5 * allowance {
             let from = e.t - gap + 2 * allowance, to = e.t - 2 * allowance
-            if let inside = lineTimes.last(where: { $0 < to }), inside > from {
+            let inside = lineTimes.reversed().first { t in
+                t < to && t > from && !earlier.contains { $0.from <= t && t <= $0.to }
+            }
+            if let inside {
                 fail(e.line, "this line says the app was stuck for \(fmt(gap)) s, but something was written at \(fmt(inside)) s, in the middle of it.")
                 return
             }
         }
         report.lateChecks += 1
+        report.longestLate = max(report.longestLate, gap)
         let more = max(0, gap - allowance)
         extra = max(extra, more)
         aliveExtra = max(aliveExtra, more)

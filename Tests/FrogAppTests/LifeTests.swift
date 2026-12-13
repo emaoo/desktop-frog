@@ -100,7 +100,7 @@ private struct Totals { var napsWithInput = 0, napToAway = 0 }
 
     let all = try changes(path)
     // What the script says: three silences end with the owner coming back after an away sleep
-    #expect(report.awaySleeps == 3, "\(report.awaySleeps)")
+    #expect(report.awaySleeps == 3, "details: \(report.awaySleeps)")
     #expect(all.filter { $0.reason == "macWoke" }.count == life.wakes && life.wakes == 2)
     #expect(all.filter { $0.reason == "clicked" }.count == life.clicks)
     #expect(all.filter { $0.reason == "jumpEnded" }.count == life.clicks)
@@ -147,5 +147,5 @@ private struct Totals { var napsWithInput = 0, napToAway = 0 }
     #expect(both.count > first.count)
     // the first run's lines have no `started` of their own here: the app's live parts write it
     let report = LogChecker.check(both, timings: Timings.standard.spedUp(by: 60))
-    #expect(report.violations.isEmpty, "\(report.violations)")
+    #expect(report.violations.isEmpty, "details: \(report.violations)")
 }

@@ -194,7 +194,7 @@ private func laptopAt(_ t: TimeInterval) -> Frame { Animator.frame(Scene(pose: .
     // throat puffs at once, relaxes at 0.47, puffs again at 0.68, relaxes at 1.26
     let times = drawn.list.map(\.at)
     let expected: [TimeInterval] = [0, 2, 2.47, 2.68, 3.26]
-    #expect(times.count == 5 && zip(times, expected).allSatisfy { abs($0 - $1) < 1e-9 }, "\(times)")
+    #expect(times.count == 5 && zip(times, expected).allSatisfy { abs($0 - $1) < 1e-9 }, "details: \(times)")
     #expect(time.pending.isEmpty)
 }
 
@@ -313,7 +313,7 @@ private func laptopAt(_ t: TimeInterval) -> Frame { Animator.frame(Scene(pose: .
     player.play(.jumping)
     time.advance(to: 4)
     #expect(time.requests.count > 40)
-    #expect(time.requests.allSatisfy { $0.tolerance == 0 }, "\(time.requests)")
+    #expect(time.requests.allSatisfy { $0.tolerance == 0 }, "details: \(time.requests)")
 }
 
 @MainActor @Test func otherWaitsCarryTheirTolerance() {
@@ -321,7 +321,7 @@ private func laptopAt(_ t: TimeInterval) -> Frame { Animator.frame(Scene(pose: .
     player.play(.laptop)                // the hands swap 0.25 s in
     #expect(time.requests.count == 1 && abs(time.requests[0].due - 0.25) < 1e-9 && abs(time.requests[0].tolerance - 0.025) < 1e-9)
     player.blink()                      // the blink ends 0.18 s from now
-    #expect(abs(time.requests.last!.tolerance - 0.018) < 1e-9, "\(time.requests)")
+    #expect(abs(time.requests.last!.tolerance - 0.018) < 1e-9, "details: \(time.requests)")
     player.play(.sleeping)              // the first z, 0.54 s in
     #expect(abs(time.requests.last!.due - 0.54) < 1e-9 && abs(time.requests.last!.tolerance - 0.054) < 1e-9)
     // a jump is strict, and the frog sitting again afterwards is loose again

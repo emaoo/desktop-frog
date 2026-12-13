@@ -17,6 +17,12 @@ if [ "$CODE" -ne 0 ]; then
     echo "test.sh: swift test exited with code $CODE." >&2
     exit 1
 fi
+# "0 tests passed" is a run that tested nothing (a filter that matched nothing, say).
+COUNT="$(echo "$SUMMARY" | sed -E 's/.*Test run with ([0-9]+) tests?.*/\1/')"
+if [ "$COUNT" = 0 ]; then
+    echo "test.sh: no tests ran: $SUMMARY" >&2
+    exit 1
+fi
 case "$SUMMARY" in
     *passed*) exit 0 ;;
     *) echo "test.sh: the last summary line does not say passed: $SUMMARY" >&2; exit 1 ;;

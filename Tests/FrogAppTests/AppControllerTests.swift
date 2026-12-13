@@ -104,12 +104,6 @@ private let smallWindow = CGRect(x: far + 476, y: far, width: 84, height: 56)
     }
 }
 
-@MainActor private func statusButton(in v: NSView) -> NSStatusBarButton? {
-    if let b = v as? NSStatusBarButton { return b }
-    for s in v.subviews { if let f = statusButton(in: s) { return f } }
-    return nil
-}
-
 @MainActor @Test func theMenuBarIconIsConnectedToOurMenuAndOpeningItAsksTheSystem() {
     // The menu is NOT opened for real. Real menu tracking makes AppKit stop the main run loop
     // (`-[NSMenuTrackingSession _performPreDispatchDismissalActions]` posts an event at the start of
@@ -122,7 +116,7 @@ private let smallWindow = CGRect(x: far + 476, y: far, width: 84, height: 56)
         let menu = controller.menuBarMenu
         #expect(button != nil && button?.image != nil)              // the icon is there, with its picture
         #expect(menu?.items.map(\.title).contains("Quit Frog") == true || menu?.items.last?.title.contains("Quit") == true,
-                "\(menu?.items.map(\.title) ?? [])")
+                "titles: \(menu?.items.map(\.title) ?? [])")
         #expect(menu?.items.contains { $0.title.contains("Hide") || $0.title.contains("Show") } == true)
         let before = login.statusReads
         menu?.delegate?.menuWillOpen?(menu!)
@@ -171,7 +165,7 @@ private func events(_ path: String) throws -> [String] { try readLog(path).map {
         #expect(panel.isVisible)
         let shown = Array(((try? events(path)) ?? []).dropFirst(before))
         // The current picture, once, with its window if that changed.
-        #expect(shown == ["window", "drew"] || shown == ["drew"], "\(shown)")
+        #expect(shown == ["window", "drew"] || shown == ["drew"], "details: \(shown)")
         time.advance(to: 430)
         #expect(panel.isVisible)
     }
@@ -323,7 +317,7 @@ private func events(_ path: String) throws -> [String] { try readLog(path).map {
             let pose = line["pose"] as? String ?? "?"
             if poses.last != pose { poses.append(pose) }
         }
-        #expect(poses == ["jumping", "sitting", "jumping", "sitting", "jumping"], "\(poses)")
+        #expect(poses == ["jumping", "sitting", "jumping", "sitting", "jumping"], "details: \(poses)")
     }
 }
 

@@ -91,7 +91,7 @@ import FrogApp
         _ = AppParts.liveSchedule(1.5, 0) { order.append("strict") }
         _ = AppParts.liveSchedule(0.2, 0.1) { order.append("loose"); looseAt = clock() }
         spin(mode, for: 5) { order.count == 2 }
-        #expect(order == ["loose", "strict"], "\(order)")
+        #expect(order == ["loose", "strict"], "details: \(order)")
         #expect((looseAt ?? 0) - start >= 0.2, "fired early: \((looseAt ?? 0) - start)")
     }
 }

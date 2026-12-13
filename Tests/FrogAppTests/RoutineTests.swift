@@ -83,7 +83,7 @@ private func logPath() throws -> (path: String, folder: URL) {
         #expect(c[0].idle >= 1e8)
         #expect(controller.player.pose == .sleeping)
         let report = LogChecker.check(withStarted(path), timings: .standard)
-        #expect(report.violations.isEmpty, "\(report.violations)")
+        #expect(report.violations.isEmpty, "details: \(report.violations)")
     }
 }
 
@@ -101,7 +101,7 @@ private func logPath() throws -> (path: String, folder: URL) {
         time.advance(to: 1000)
         #expect(input.reads == 0)
         let seen = Set(events(path))
-        #expect(seen.isDisjoint(with: ["began", "changed", "croak", "alive", "late"]), "\(seen)")
+        #expect(seen.isDisjoint(with: ["began", "changed", "croak", "alive", "late"]), "details: \(seen)")
         #expect(controller.player.pose == .sleeping)
     }
 }
@@ -119,7 +119,7 @@ private func logPath() throws -> (path: String, folder: URL) {
         controller.clicked()
         #expect(controller.player.pose == .jumping)
         // a wait for exactly the end of the jump, strict: it does not wait for the next one-second check
-        #expect(time.pending.contains { abs($0.due - 13.45) < 1e-9 && $0.tolerance == 0 }, "\(time.pending.map { ($0.due, $0.tolerance) })")
+        #expect(time.pending.contains { abs($0.due - 13.45) < 1e-9 && $0.tolerance == 0 }, "details: \(time.pending.map { ($0.due, $0.tolerance) })")
         time.advance(to: 13.449)
         #expect(controller.player.pose == .jumping)
         time.advance(to: 13.45)
@@ -219,11 +219,11 @@ private func logPath() throws -> (path: String, folder: URL) {
         time.now = 12                                    // the app was stuck for ten seconds
         time.advance(to: 12)
         let l = lines(path).filter { ["late", "changed"].contains($0["event"] as? String ?? "") }
-        #expect(l.map { $0["event"] as? String } == ["late", "changed"], "\(l)")
+        #expect(l.map { $0["event"] as? String } == ["late", "changed"], "details: \(l)")
         #expect(number(l[0], "gap") == 10 && t(l[0]) == 12 && t(l[1]) == 12)
         // and the checker takes it
         let report = LogChecker.check(withStarted(path), timings: Timings.standard.spedUp(by: 60))
-        #expect(report.lateChecks == 1, "\(report.violations)")
+        #expect(report.lateChecks == 1, "details: \(report.violations)")
     }
 }
 
@@ -270,7 +270,7 @@ private func logPath() throws -> (path: String, folder: URL) {
         time.advance(to: 200)
         let allowed: Set<String> = ["t", "event", "from", "to", "reason", "idle", "inputs", "activity", "gap", "pose",
                                     "x", "y", "w", "h"]
-        for line in lines(path) { #expect(Set(line.keys).isSubset(of: allowed), "\(line)") }
+        for line in lines(path) { #expect(Set(line.keys).isSubset(of: allowed), "details: \(line)") }
     }
 }
 
@@ -455,15 +455,15 @@ private func seedWithNapBecomingAwaySleep(typingDuringNap extra: Int) -> (seed: 
         input.touch()
         controller.macWoke()
         let order = lines(path).map { $0["event"] as? String ?? "?" }.filter { ["late", "changed"].contains($0) }
-        #expect(order == ["late", "changed"], "\(order)")
+        #expect(order == ["late", "changed"], "details: \(order)")
         let late = lines(path).first { $0["event"] as? String == "late" }
         #expect(late.map { number($0, "gap") } == 95 && late.map(t) == 100)
         // the check that follows measures the whole stall again (the checker goes by the larger gap)
         time.advance(to: 101)
         let gaps = lines(path).filter { $0["event"] as? String == "late" }.map { number($0, "gap") }
-        #expect(gaps.count == 2 && gaps[0] == 95 && gaps[1] >= 95, "\(gaps)")
+        #expect(gaps.count == 2 && gaps[0] == 95 && gaps[1] >= 95, "details: \(gaps)")
         let report = LogChecker.check(withStarted(path), timings: .standard)
-        #expect(report.violations.isEmpty, "\(report.violations)")
+        #expect(report.violations.isEmpty, "details: \(report.violations)")
     }
 }
 
@@ -477,7 +477,7 @@ private func seedWithNapBecomingAwaySleep(typingDuringNap extra: Int) -> (seed: 
         time.advance(to: 6)
         #expect(changes(path).first?.t == 5 && changes(path).first?.reason == "ownerAway")
         let report = LogChecker.check(withStarted(path), timings: .standard)
-        #expect(report.violations.isEmpty, "\(report.violations)")
+        #expect(report.violations.isEmpty, "details: \(report.violations)")
         #expect(report.lateChecks == 1)
     }
 }
@@ -498,7 +498,7 @@ private func seedWithNapBecomingAwaySleep(typingDuringNap extra: Int) -> (seed: 
         let before = lines(path).count
         controller.clicked()
         let click = Array(lines(path).dropFirst(before))
-        #expect(click.map { $0["event"] as? String } == ["changed", "window", "drew"], "\(click)")
+        #expect(click.map { $0["event"] as? String } == ["changed", "window", "drew"], "details: \(click)")
         #expect(Set(click.map(t)).count == 1, "the lines of one click have times \(click.map(t))")
     }
     // a wake that brings the frog out of an away sleep: its change, its window and its picture
@@ -515,7 +515,7 @@ private func seedWithNapBecomingAwaySleep(typingDuringNap extra: Int) -> (seed: 
         let before = lines(path2).count
         controller.macWoke()
         let wake = Array(lines(path2).dropFirst(before))
-        #expect(wake.map { $0["event"] as? String } == ["changed", "window", "drew"] || wake.map { $0["event"] as? String } == ["changed", "drew"], "\(wake)")
+        #expect(wake.map { $0["event"] as? String } == ["changed", "window", "drew"] || wake.map { $0["event"] as? String } == ["changed", "drew"], "details: \(wake)")
         #expect(Set(wake.map(t)).count == 1, "the lines of one wake have times \(wake.map(t))")
     }
 }

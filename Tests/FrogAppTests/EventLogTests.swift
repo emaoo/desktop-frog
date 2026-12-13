@@ -146,11 +146,11 @@ private final class Sink: @unchecked Sendable {
         return o["event"] as? String
     }
     // c and d are whole lines of their own, whatever was left of b, and no line holds two events
-    #expect(events.suffix(2) == ["c", "d"], "\(sink.lines)")
+    #expect(events.suffix(2) == ["c", "d"], "details: \(sink.lines)")
     #expect(events.first == "a")
     #expect(sink.lines.filter { $0.contains("\"event\"") }.allSatisfy { $0.components(separatedBy: "\"event\"").count == 2 })
     // a failure that only happens once costs one newline, not one per line
-    #expect(sink.lines.filter { $0.isEmpty }.count <= 2, "\(sink.lines)")
+    #expect(sink.lines.filter { $0.isEmpty }.count <= 2, "details: \(sink.lines)")
 }
 
 @MainActor @Test func aLineStartsOnItsOwnLineAfterAFileThatEndedMidLine() throws {
@@ -162,7 +162,7 @@ private final class Sink: @unchecked Sendable {
     log.write("new", [:])
     log.write("newer", [:])
     let lines = try String(contentsOfFile: path, encoding: .utf8).split(separator: "\n").map(String.init)
-    #expect(lines.count == 4, "\(lines)")
+    #expect(lines.count == 4, "details: \(lines)")
     #expect(lines[1] == "{\"t\":2,\"eve")
     #expect(lines.suffix(2).allSatisfy { (try? JSONSerialization.jsonObject(with: Data($0.utf8))) != nil })
     // an empty file, and one that ends properly, get no extra blank line

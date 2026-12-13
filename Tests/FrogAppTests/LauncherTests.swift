@@ -95,7 +95,7 @@ func invalidOrNotBuiltOptionsAreRefused(_ template: [String]) throws {
         let message = result?.message ?? ""
         #expect(!message.contains("Error Domain") && !message.contains("NSCocoa") && !message.contains("NSError")
                 && !message.contains("OpenFailure("), "\(message)")
-        #expect(message.hasPrefix("could not open the log: "), "\(message)")
+        #expect(message.hasPrefix("could not open the log: "), "details: \(message)")
     }
     #expect(refusal(["--log", missing])?.message.contains(missing) == true)
     #expect(refusal(["--log", missing])?.message.contains("No such file or directory") == true)
@@ -172,16 +172,16 @@ private func goodLog(activityEnd: Double = 400) -> String {
 @MainActor @Test func checkLogOnAGoodLogExitsZeroAndSaysWhatItSaw() throws {
     let r = try checkLog(Data(goodLog().utf8))
     #expect(r.code == 0)
-    #expect(r.text.contains("abc123") && r.text.contains("No rule broken"), "\(r.text)")
+    #expect(r.text.contains("abc123") && r.text.contains("No rule broken"), "details: \(r.text)")
     #expect(r.text.contains("400"), "how long it lasted: \(r.text)")
-    #expect(r.text.contains("Naps with input: 0") && r.text.contains("Away sleeps: 0") && r.text.contains("Late checks: 0"), "\(r.text)")
-    #expect(r.text.contains("Croaks: 0") && r.text.contains("Speed: 1.0"), "\(r.text)")
+    #expect(r.text.contains("Naps with input: 0") && r.text.contains("Away sleeps: 0") && r.text.contains("Late checks: 0"), "details: \(r.text)")
+    #expect(r.text.contains("Croaks: 0") && r.text.contains("Speed: 1.0"), "details: \(r.text)")
 }
 
 @MainActor @Test func checkLogSaysHowManyTimesTheFrogCroaked() throws {
     let text = goodLog(activityEnd: 400) + "{\"t\":401,\"event\":\"croak\"}\n"
     let r = try checkLog(Data(text.utf8))
-    #expect(r.code == 0 && r.text.contains("Croaks: 1"), "\(r.text)")
+    #expect(r.code == 0 && r.text.contains("Croaks: 1"), "details: \(r.text)")
 }
 
 @MainActor @Test func checkLogChecksTheLogsSpeedAgainstTheOneGiven() throws {
@@ -193,21 +193,21 @@ private func goodLog(activityEnd: Double = 400) -> String {
 
     """
     let wrong = try checkLog(Data(fast.utf8))                          // checked at speed 1
-    #expect(wrong.code == 1 && wrong.text.contains("speed 60") && wrong.text.contains("speed 1"), "\(wrong.text)")
+    #expect(wrong.code == 1 && wrong.text.contains("speed 60") && wrong.text.contains("speed 1"), "details: \(wrong.text)")
     let right = try checkLog(Data(fast.utf8), ["--speed", "60"])
-    #expect(right.code == 0, "\(right.text)")
+    #expect(right.code == 0, "details: \(right.text)")
     let slow = try checkLog(Data(goodLog().utf8), ["--speed", "60"])   // a 400 s log marked speed 1, checked at 60
-    #expect(slow.code == 1 && slow.text.contains("speed"), "\(slow.text)")
+    #expect(slow.code == 1 && slow.text.contains("speed"), "details: \(slow.text)")
     // a log that does not say its speed cannot be trusted either
     let silent = goodLog().replacingOccurrences(of: ",\"speed\":\"1.0\"", with: "")
     let none = try checkLog(Data(silent.utf8))
-    #expect(none.code == 1 && none.text.contains("does not say"), "\(none.text)")
+    #expect(none.code == 1 && none.text.contains("does not say"), "details: \(none.text)")
 }
 
 @MainActor @Test func checkLogOnABadLogExitsOneAndNamesTheLine() throws {
     let r = try checkLog(Data(goodLog(activityEnd: 250).utf8))
     #expect(r.code == 1)
-    #expect(r.text.contains("line 9") && !r.text.contains("No rule broken"), "\(r.text)")
+    #expect(r.text.contains("line 9") && !r.text.contains("No rule broken"), "details: \(r.text)")
 }
 
 @MainActor @Test func checkLogOnDamagedEmptyAndCutOffFilesNeverCrashes() throws {
@@ -215,7 +215,7 @@ private func goodLog(activityEnd: Double = 400) -> String {
     #expect(try checkLog(Data([0xFF, 0xFE, 0x00, 0x80, 0x0A, 0xC3])).code == 1)     // not text at all
     let cut = String(goodLog().dropLast(30))
     let r = try checkLog(Data(cut.utf8))
-    #expect(r.code == 1 && r.text.contains("line 9"), "\(r.text)")
+    #expect(r.code == 1 && r.text.contains("line 9"), "details: \(r.text)")
     let invalidUTF8 = Data(goodLog().utf8) + Data([0xC3, 0x28, 0x0A])
     #expect(try checkLog(invalidUTF8).code == 1)
 }
@@ -223,7 +223,7 @@ private func goodLog(activityEnd: Double = 400) -> String {
 @MainActor @Test func checkLogOnAContinuedLogLooksOnlyAtTheLastRun() throws {
     let text = "{\"t\":1,\"event\":\"started\",\"commit\":\"old\"}\ngarbage\n" + goodLog()
     let r = try checkLog(Data(text.utf8))
-    #expect(r.code == 0 && r.text.contains("abc123") && !r.text.contains("old"), "\(r.text)")
+    #expect(r.code == 0 && r.text.contains("abc123") && !r.text.contains("old"), "details: \(r.text)")
 }
 
 @MainActor @Test func checkLogUsesTheSpeedToScaleItsLimits() throws {
@@ -240,12 +240,12 @@ private func goodLog(activityEnd: Double = 400) -> String {
 
 @MainActor @Test func checkLogOnAFileItCannotReadExitsTwoWithAReadableMessage() throws {
     let missing = try checkLog(nil)
-    #expect(missing.code == 2 && missing.text.contains("No such file"), "\(missing.text)")
+    #expect(missing.code == 2 && missing.text.contains("No such file"), "details: \(missing.text)")
     #expect(!missing.text.contains("NSCocoa") && !missing.text.contains("Error Domain"))
     let folder = try scratchFolder()
     defer { try? FileManager.default.removeItem(at: folder) }
     guard case .exit(let code, let message) = Launcher.prepare(["Frog", "--check-log", folder.path]) else { Issue.record("not an exit"); return }
-    #expect(code == 2 && (message ?? "").contains("folder"), "\(message ?? "")")
+    #expect(code == 2 && (message ?? "").contains("folder"), "message: \(message ?? "")")
 }
 
 @MainActor @Test func checkLogNeverTouchesTheFile() throws {
