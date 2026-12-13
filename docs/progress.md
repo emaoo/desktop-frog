@@ -2,11 +2,11 @@
 
 ## Right now
 
-*Updated Dec 13, 03:12*
+*Updated Dec 13, 03:16*
 
-**Working on:** Milestone 2, the review of the whole milestone. An agent is reading all of it together. It was cut off partway and is now continuing. [See the app beside the approved artwork](evidence/milestone-2/side-by-side.png).
+**Working on:** Milestone 2, correcting my records. The milestone review found the code sound, and two mistakes in what I had written. A different agent then checks the corrections. [See the app beside the approved artwork](evidence/milestone-2/side-by-side.png).
 
-**Time left:** about 25 minutes until the M2 pull request, if the reviews find nothing big. This is an estimate from how long M1's steps took.
+**Time left:** about 10 minutes until the M2 pull request, if the reviews find nothing big. This is an estimate from how long M1's steps took.
 
 **Needs you:** one answer. The screen-control tool was interrupted while an agent was looking at Frog Dev. Did you stop it, and may it go on? Until then, seeing the poses on your real screen is ⛔ blocked.
 
@@ -20,7 +20,8 @@
 | ⛔ | **Checks on the real app** | R1 signing and R2 it runs: passed. R7 it looks right: drawings passed, real screen blocked. |
 | ✅ | · Build the M2 app from one exact commit | Done, 105 tests pass |
 | ⛔ | · App evaluator looks at each pose on your real screen | Only the sitting frog so far; waiting for your answer |
-| 🔨 | **Review of the whole milestone** | *in progress* |
+| ✅ | Review of the whole milestone | The code is sound. Two mistakes in my records. |
+| 🔨 | · **Records corrected, then checked by another agent** | Corrected; *being checked* |
 | ⬜ | Pull request | **Your turn:** approve the look, then merge |
 
 ### The whole project
@@ -56,15 +57,15 @@ States: `not started`, `building`, `in review`, `fixing`, `waiting for owner`, `
 | Task 5: The frog moves on the screen | `m2-artwork` | done | `45f71df` | `a94b05a` | 1 | Task 4 | – |
 | M2 step 1: app commit and builds | `m2-artwork` | done | – | `531c78f` | – | Tasks 4–5 | App commit is `531c78f` |
 | M2 step 2: app evaluation, R1, R2, R7 | `m2-artwork` | waiting for owner | `531c78f` | `531c78f` | 0 | M2 step 1 | R1 and R2 passed. R7 blocked: the capture tool reported a user interrupt. Ask the owner before capturing again. |
-| M2 step 3: milestone review | `m2-artwork` | in review | `0548cb4` | – | 0 | M2 step 1 | Milestone reviewer is working |
+| M2 step 3: milestone review | `m2-artwork` | fixing | `0548cb4` | `b7f8023` | 1 | M2 step 1 | Documents corrected; a new agent checks them |
 | M2 steps 4–6: evidence, pull request, tell the owner | `m2-artwork` | not started | – | – | – | M2 step 3 | – |
 | M2 step 7: owner's approval of the look, and merge | `m2-artwork` | not started | – | – | – | M2 pull request | Needs the owner |
 | Task 6: The routine | `m3-routine` | not started | – | – | 0 | M2 merged | – |
 | Task 7: Priorities, naps and away sleep | `m3-routine` | not started | – | – | 0 | Task 6 | – |
-| Task 8: Connect the brain to the frog | `m3-routine` | not started | – | – | 0 | Task 7 | – |
-| M3 end steps 1–7 | `m3-routine` | not started | – | – | 0 | Tasks 6–8 | – |
-| Task 9: Clicking and dragging | `m4-touch` | not started | – | – | 0 | M3 merged | – |
-| Task 10: Remembering its place | `m4-touch` | not started | – | – | 0 | Task 9 | – |
-| Task 11: Unseen and still | `m4-touch` | not started | – | – | 0 | Task 10 | – |
+| Task 8: Connect the brain to the frog | `m3-routine` | not started | – | – | 0 | Task 7 | **Include in its brief:** let long waits be loose so the Mac can save power, which changes `Schedule` (T5-M4); the log checker starts at the last `started` (decision 7), survives a damaged line (T5-M9), and needs proof that the log was still being written (M2R-M10); make `--speed` and `--check-log` real; move test frogs out of sight (T3-M5, RR-M1, M2R-M9); tests must not leave stray files (T5-M13); say what replaces `normalLaunchPlaysSittingWithNoLog` and `aHiddenFrogStaysHiddenWhateverIsPlayed` (M2R-M8) |
+| M3 end steps 1–7 | `m3-routine` | not started | – | – | 0 | Tasks 6–8 | **Before installing M3's build,** fix the installer and startup gaps: T1-M3, T1-M8, MR-M3, T3-M4. M3's pull request repeats: if a monitor is unplugged and the frog is lost, choose Hide, then Show. Any agent using the screen: if the owner may have stopped it, close the app and ask (decision 9). |
+| Task 9: Clicking and dragging | `m4-touch` | not started | – | – | 0 | M3 merged | **Include in its brief:** a way to move the window without a new picture (M2R-M6); test a window that changes while the picture doesn't (T5-M6); test lifts below 0 and the window's height at low lifts (T4-M8); even with no lift the jump window is 88 points tall, because of the heart |
+| Task 10: Remembering its place | `m4-touch` | not started | – | – | 0 | Task 9 | **Include in its brief:** a Mac with no screen at launch, and what the menu says then (T5-M12); `screens` replaces `startingScreen` (M2R-M7); say what replaces `aVisibleFrogIsNotMovedWhenTheScreenChanges` (M2R-M8) |
+| Task 11: Unseen and still | `m4-touch` | not started | – | – | 0 | Task 10 | **Include in its brief:** keep the reasons for pausing apart (M2R-M5); hiding is already done (decision 5); test the two still pictures for Reduce Motion (T4-M8) |
 | Task 12: Measuring and the final check | `m4-touch` | not started | – | – | 0 | Task 11 | – |
 | M4 end steps 1–7 | `m4-touch` | not started | – | – | 0 | Tasks 9–12 | – |

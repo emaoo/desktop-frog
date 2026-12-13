@@ -23,8 +23,9 @@ Counts come from the saved session files, with duplicate entries removed. Tokens
 | Dec 12, 15:58 | `anthropic-skills:computer-use` | Coordinator | Checks on the real screen | Ask for each app; work in the background |
 | Dec 12, 16:05 | `superpowers:requesting-code-review` | Coordinator | Whole-branch review of M1 | Supplied the reviewer's instructions |
 | Dec 12, 18:08 | `superpowers:verification-before-completion` | Coordinator | Before opening M1's pull request | Every claim was checked again with a fresh run |
+| Dec 13, 00:28 | `anthropic-skills:computer-use` | Agent 18, the M2 app evaluator | Looking at Frog Dev on the real screen | The same rules the coordinator had: one app at a time, in the background |
 
-**No subagent has loaded a skill.** The builders and reviewers got their rules in their assignments, mostly from the templates in `subagent-driven-development`.
+**Only one subagent has loaded a skill:** agent 18. All the others got their rules in their assignments, mostly from the templates in `subagent-driven-development`. *This page first said that no subagent had. That was true when it was written, but it wasn't updated when agent 18 loaded one.*
 
 **Skills that could have been used and weren't**
 
@@ -84,7 +85,7 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 17 | 00:23 | Re-reviewer, Task 5 | Sonnet | Only the seven fixes, repeating the breaks | All fixed | 11 | 89,000 | 3 |
 | 18 | 00:28 | App evaluator, M2 | Opus | Look at the real app, without the builders' claims | R1, R2 passed; **R7 blocked** partway | 38 | 175,000 | 9 |
 | 19 | 00:37 | Milestone reviewer, M2 | Opus | The whole branch together | Cut off partway | | | |
-| | 03:12 | woken to finish | | Continue the same review | Working | | | |
+| | 03:12 | woken to finish | | Continue the same review | **Ready with fixes:** 2 Important, 10 Minor | 12 | 270,000 | 3 |
 
 ## Each subagent, explained
 
@@ -241,14 +242,18 @@ The tables above are a summary. This section says what each agent was asked, wha
 
 - **Asked to:** run the real test app and look at every pose on the owner's screen, comparing it with the approved artwork. It had to work out the expected pixels for itself instead of trusting the builders, and make a side-by-side picture for the owner.
 - **Found:** every drawing matches the approved file exactly. It also found that the jump follows a different curve, which everyone before it had missed, the coordinator included.
-- **Blocked:** it saw only the still sitting frog on the real screen. Then the tool reported "user interrupt", which can mean that the owner stopped it. It stopped too, and asked.
-- **Why that mattered:** it could probably have tried again. But if someone says stop, or might have, the next move is theirs.
+- **Blocked:** it saw only the still sitting frog on the real screen. At 00:30:38 the tool reported "user interrupt", which can mean that the owner stopped it. It made no more captures, and said so in its report.
+- **What it did next:** it carried on with the checks that don't need captures. For about three and a half minutes it kept Frog Dev on the owner's screen, and opened it four more times: laptop, sleeping, dangling and jumping. Its assignment allowed opening the app. But if the owner had meant "stop everything", it didn't.
+- **Lesson for the coordinator:** the assignment said what to do if the *tool* refused, and not what to do if the *owner* might have stepped in. From now on, a possible stop from the owner means: close the app, and ask.
+- **Skill it loaded:** `anthropic-skills:computer-use`.
 - [Read the full transcript](../.superpowers/transcripts/18-m2-app-evaluator.md)
 
 #### 19. M2 milestone reviewer
 
 - **Asked to:** review all of M2 together, decide which postponed findings can't wait, and check whether the records claim more than the evidence shows.
-- **Found:** still working.
+- **Found:** the code is sound. It tried nearly a million pictures and 180,000 random steps without one mistake. **Both Important problems were in the coordinator's records:** the wrong sentence about skills on this page, and leaving out what agent 18 did after the interrupt.
+- **Also found:** promises made to later tasks were scattered where those tasks might never look. They are now in [progress.md](progress.md).
+- **Worth noticing:** its own test first reported 38 wrong pictures. It checked, and its test was wrong, not the app.
 - [Read the full transcript](../.superpowers/transcripts/19-m2-milestone-reviewer.md)
 
 ## Tools

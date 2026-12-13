@@ -14,9 +14,9 @@ The artwork and timing are correct everywhere the reviewer looked. Most findings
 | T4-M4 | `LauncherTests` | Only the image's rough size is checked. A sheet with no frogs, or upside-down ones, would pass. | **Fixed** in `62a92c8`, confirmed by a new reviewer |
 | T4-M5 | `PoseSheet` | The letter N looks like "Π" | **Fixed** in `62a92c8`, confirmed by a new reviewer |
 | T4-M6 | `PoseSheet` | Larger than its job needs, with its own font and drawing loop | Accepted: it's a development aid, and R7 checks the real window |
-| T4-M7 | `PoseSheet` | Scales 1 to 3 give the same image, unlike the comment says. Only 4 is used. | Deferred to the milestone review |
+| T4-M7 | `PoseSheet` | Scales 1 to 3 give the same image, unlike the comment says. Only 4 is used. | Closed: only 4 is used. The comment gets corrected when the file is next changed. |
 | T4-M8 | `AnimatorTests` | Two Reduce Motion pictures, the limit on negative lift, and the jump window's height at low lifts aren't tested | Deferred: Task 9 for the lift, Task 11 for Reduce Motion |
-| T4-M9 | `Animator` | A blink or croak given a start time in the future is reported late. Nothing does this. | Deferred to Task 5, which starts them |
+| T4-M9 | `Animator` | A blink or croak given a start time in the future is reported late. Nothing does this. | Closed: blinks and croaks always start "now", so a future start can't happen |
 | T4-M10 | `LauncherTests` | If a refused option were accepted by mistake, the test would start the real app and hang | **Fixed** in `a94b05a`, as T5-M8 |
 
 For Task 9's brief: even with no lift, the jump window is 88 points tall, because the heart floats above the frog.
@@ -52,4 +52,25 @@ For Task 10's brief: cover a Mac with no screen at launch. For the owner's check
 | ID | Where | Finding | State |
 |---|---|---|---|
 | T5-M12 | `AppController` | With no screen attached, the menu can say "Hide Frog" although nothing is visible | Deferred to Task 10, which handles screens |
-| T5-M13 | `LauncherTests` | If a refusal is ever broken, the failing test leaves two stray files in the project folder | Deferred to the milestone review |
+| T5-M13 | `LauncherTests` | If a refusal is ever broken, the failing test leaves two stray files in the project folder | Deferred to Task 8, which edits those tests |
+
+## Milestone review of the whole branch (`0548cb4..b7f8023`): ready with fixes
+
+No Critical or Important problem in the code. Both Important findings are in the records.
+
+| ID | Where | Finding | State |
+|---|---|---|---|
+| M2R-I1 | `workflow-log.md` | It said no subagent had loaded a skill. Agent 18 had. | Corrected, fix round 1 |
+| M2R-I2 | `workflow-log.md`, the record, R7 | They said the evaluator stopped after the "user interrupt". It stopped capturing, but kept opening Frog Dev on the owner's screen for about three and a half minutes. | Corrected, fix round 1 |
+| M2R-M1 | The record | The jump's difference was only half described: it also comes down sooner. The cause is the plan's formula. | Corrected; the owner chooses |
+| M2R-M2 | The record | "Opening the app again" moves the frog to the right corner only if it was hidden | Corrected |
+| M2R-M3 | Both review files | Some findings were settled but still read as open | Corrected |
+| M2R-M4 | `progress.md` | Promises to later tasks were easy to miss, and the owner's checks weren't written down | Corrected: listed in `progress.md`, and in [owner-checks.md](../evidence/milestone-2/owner-checks.md) |
+| M2R-M5 | `FrogPlayer`, `AppController` | One on/off switch means both "hidden" and "no screen". Adding "display asleep" to it would let reopening the app draw on a sleeping display. | Deferred to Task 11 |
+| M2R-M6 | `AppController` | The frog can't be moved without a new picture, which dragging needs | Deferred to Task 9 |
+| M2R-M7 | `AppController` | `startingScreen` is a second place for tests to swap parts | Deferred to Task 10, which replaces it |
+| M2R-M8 | `AppControllerTests` | Three tests describe behavior that M3 and M4 will change on purpose | Deferred to Tasks 8 and 10, which must say what replaces each |
+| M2R-M9 | The tests | About 15 frogs flash on the screen in each run, up from about 3 | Deferred to Task 8 |
+| M2R-M10 | `EventLog` | If the log stopped working, a check that looks for *no* events would seem to pass | Deferred to Task 8 |
+
+It confirmed that every other deferred finding can wait, and closed eight older ones. It suggested telling the owner about the sleeping frog's window, which has about 30 points of empty space above it when no z's show. The z's count as part of the pose.

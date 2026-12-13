@@ -10,11 +10,11 @@ Every finding, and what happened to it. C is Critical, I is Important, M is Mino
 | T1-I2 | `install.sh` | Deletes the working app before the new one is known to be good. A failed copy, the same path for source and destination, or a badly signed build each leave the owner with no working app. First two reproduced by the reviewer. | **Fixed** in `c2a48e8`, confirmed by a new reviewer |
 | T1-M1 | `check-app.sh` | An empty commit argument silently skips the commit check | **Fixed** in `c2a48e8`, confirmed by a new reviewer |
 | T1-M2 | `build-app.sh` | If `git status` fails, the build is stamped as clean | **Fixed** in `c2a48e8`, confirmed by a new reviewer |
-| T1-M3 | `install.sh` | A running Frog whose app was deleted from disk isn't found or stopped | Deferred |
-| T1-M4 | `build-app.sh` | A failure other than signing leaves a half-made app in `build/` | Deferred |
-| T1-M5 | `LaunchOptionsTests` | No test for `--pose-sheet` or `--check-log`, or for their failing exit code | Deferred |
-| T1-M6 | `LaunchOptions` | `--log --check-log` takes the second option as the log's path | Deferred |
-| T1-M7 | `check-running.sh` | A process started in the same second the file was placed passes | Deferred; the fix for T1-I1 may close it |
+| T1-M3 | `install.sh` | A running Frog whose app was deleted from disk isn't found or stopped | Deferred: before M3's install |
+| T1-M4 | `build-app.sh` | A failure other than signing leaves a half-made app in `build/` | Closed: the checks and the installer reject a half-made app |
+| T1-M5 | `LaunchOptionsTests` | No test for `--pose-sheet` or `--check-log`, or for their failing exit code | **Closed** in M2: tested in Tasks 4 and 5 |
+| T1-M6 | `LaunchOptions` | `--log --check-log` takes the second option as the log's path | **Fixed** in M2, Task 5 (`e47b47f`) |
+| T1-M7 | `check-running.sh` | A process started in the same second the file was placed passes | Closed: the fix for T1-I1 catches it |
 
 Also noted, not a code fix: the report doesn't show the failing test being seen *before* the code was written. The tests themselves match the plan.
 
@@ -22,7 +22,7 @@ Also noted, not a code fix: the report doesn't show the failing test being seen 
 
 | ID | Where | Finding | State |
 |---|---|---|---|
-| T1-M8 | `install.sh` | If putting the old app back ever failed, the script wouldn't say where it had kept it (a hidden `.Frog-previous-…` folder in Applications) | Deferred |
+| T1-M8 | `install.sh` | If putting the old app back ever failed, the script wouldn't say where it had kept it (a hidden `.Frog-previous-…` folder in Applications) | Deferred: before M3's install |
 
 The re-reviewer judged the fixes by reading the code and the builder's saved output. It ran nothing itself.
 
@@ -30,7 +30,7 @@ The re-reviewer judged the fixes by reading the code and the builder's saved out
 
 | ID | Where | Finding | State |
 |---|---|---|---|
-| T2-M1 | `SpritesTests` | The color test checks that every reference color is present, but not that no extra color was added | Deferred |
+| T2-M1 | `SpritesTests` | The color test checks that every reference color is present, but not that no extra color was added | **Fixed** in M2, Task 4 (`e088e02`) |
 | T2-M2 | Builder's saved output | The failing run stopped at the first test target, so it doesn't show the window and position tests failing first | Noted; later builders show a failure for each target |
 
 Questions it left for the real screen: is the frog visible on a normal desktop, in front of the Dock and below the menu bar; do clicks on empty pixels reach it; and where does it sit if the Dock hides itself?
@@ -43,8 +43,8 @@ Questions it left for the real screen: is the frog visible on a normal desktop, 
 | T3-M1 | `FrogMenuTests` | Hide and Quit can be swapped and all tests still pass. The tests also bypass AppKit's way of choosing a menu item, which works reliably if the application object is created first (10 of 10 runs). | **Fixed** in `39417e8`, confirmed by a new reviewer |
 | T3-M2 | `AppControllerTests` | Hiding is checked by the app's own flag, not by whether the window is gone | Raised to **Important** by the milestone reviewer, as MR-I1. It was first deferred on the promise that the app evaluator would check it on screen. That didn't happen. |
 | T3-M3 | `FrogMenu` | A rounding mistake draws the menu bar icon one pixel row too tall | **Fixed** in `39417e8`, confirmed by a new reviewer |
-| T3-M4 | `FrogMenu` | If macOS refuses a startup change, the owner sees only that the checkmark didn't change | Deferred |
-| T3-M5 | `AppControllerTests` | One test briefly shows a real frog on the screen | Deferred |
+| T3-M4 | `FrogMenu` | If macOS refuses a startup change, the owner sees only that the checkmark didn't change | Deferred: before M3's install |
+| T3-M5 | `AppControllerTests` | One test briefly shows a real frog on the screen | Deferred to Task 8 |
 
 On the builder's four concerns: the filled icon is acceptable, and the owner should judge its look; `@MainActor` is right; the other two are T3-M1 and T3-I1.
 
@@ -59,11 +59,11 @@ No new findings. The re-reviewer repeated the breaks on its own copy: turning on
 | ID | Where | Finding | State |
 |---|---|---|---|
 | MR-I1 | `AppControllerTests`, this file | No test shows that hiding removes the frog, or that opening the app again brings it back. The reviewer disconnected hiding and the test still passed. The record also said the evaluator would check this, and it never did. The app itself behaves correctly. | **Fixed** in `157662b`, confirmed by a new reviewer |
-| MR-M1 | `FrogPanel` | Drawing the frog also brings it to the front, so any redraw would undo Hide. Harmless in M1, which draws only when showing. From Task 5 on, the next blink could bring a hidden frog back. | Must go in Task 5's brief |
-| MR-M2 | `Launcher`, `AppParts` | `--speed` and `--log` are accepted and do nothing, though decision 3 says an unbuilt option gives an error | Record corrected; code in the next app change |
+| MR-M1 | `FrogPanel` | Drawing the frog also brings it to the front, so any redraw would undo Hide. Harmless in M1, which draws only when showing. From Task 5 on, the next blink could bring a hidden frog back. | **Fixed** in M2, Task 5 (`e47b47f`) |
+| MR-M2 | `Launcher`, `AppParts` | `--speed` and `--log` are accepted and do nothing, though decision 3 says an unbuilt option gives an error | **Fixed** in M2: `--log` works, and `--speed` is refused until Task 8 |
 | MR-M3 | `install.sh` | If interrupted in the instant between moving the old app aside and putting the new one in, it leaves no Frog in Applications. The old app survives in a hidden folder. A failed first install also says "the old app was restored" when there wasn't one. | Deferred; must be fixed before M3's install, with T1-M8 |
 | MR-M4 | Records | Some claims had no saved evidence | Fixed. It was first marked "Corrected" too early: the re-reviewer found one claim still without evidence, which was then produced. |
-| MR-M5 | `LoginItem` | Frog Dev also offers "Open When Mac Starts". Choosing it there would give two frogs at login. | Must be fixed before the owner is shown M2 |
+| MR-M5 | `LoginItem` | Frog Dev also offers "Open When Mac Starts". Choosing it there would give two frogs at login. | **Fixed** in M2, Task 5 (`e47b47f`): greyed out, and never calls macOS |
 
 ### Its verdict on every deferred finding
 
@@ -97,4 +97,4 @@ MR-I1 fixed, MR-M2's record fixed, MR-M4 fixed except for one claim, which the c
 
 | ID | Where | Finding | State |
 |---|---|---|---|
-| RR-M1 | `AppControllerTests` | If the menu test failed partway, an icon or open menu might stay until the test process ends. Not verified. | Deferred to Task 5, with T3-M5 |
+| RR-M1 | `AppControllerTests` | If the menu test failed partway, an icon or open menu might stay until the test process ends. Not verified. | Deferred to Task 8, with T3-M5 |

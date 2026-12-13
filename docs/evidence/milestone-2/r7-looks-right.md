@@ -23,6 +23,8 @@ That can mean someone deliberately stopped it, so it wasn't tried again and no o
 
 For the owner: [side-by-side.png](side-by-side.png). Its app side is the app's own drawing, **not** photos of the screen.
 
+*Added by the coordinator:* after the interrupt, at 00:30:38, no more captures were made. But Frog Dev stayed on the screen until about 00:34, and was opened four more times (laptop, sleeping, dangling, jumping) for the measurements in parts 3 and 4.
+
 ## Every visible difference from the reference
 
 1. **The jump's path.** The app rises and falls on a different curve. Crouch, height of the jump, and landing time are the same.

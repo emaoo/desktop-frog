@@ -107,7 +107,7 @@ The coordinator looked at the pose sheet: every pose matches the reference, with
 
 **Fix round 1 of 5 started for Task 5.** The same builder was resumed with the findings word for word.
 
-**Builder returned from Task 5 fix round 1.** Commit `a94b05a`. Claimed: 105 of 105 tests pass from a clean build, with no warnings or stray messages, and each of 15 breaks is caught. It saw the lost-frog fault fail in a test first. Hide then Show, or opening the app again, now finds the corner of the current screen. A frog opened with no screen attached appears once there is one. It added the timer measurement it had left out, and said so.
+**Builder returned from Task 5 fix round 1.** Commit `a94b05a`. Claimed: 105 of 105 tests pass from a clean build, with no warnings or stray messages, and each of 15 breaks is caught. It saw the lost-frog fault fail in a test first. Hide then Show now finds the corner of the current screen. So does opening the app again, if the frog was hidden. A frog opened with no screen attached appears once there is one. It added the timer measurement it had left out, and said so.
 
 **Agent started: Task 5 re-reviewer** (Sonnet). Assignment: judge only the seven fixes, repeat the breaks on its own copy, and trace every combination of hiding, showing and missing screens.
 
@@ -135,12 +135,22 @@ The coordinator looked at the pose sheet: every pose matches the reference, with
 | R7, motion by the clock | **Passed.** No redraw missing, and none more than 14 thousandths of a second off. |
 | R7, seeing the poses on the real screen | **Blocked**, except the still sitting frog, which passed |
 
-**Why it's blocked:** while the evaluator was capturing, the screen-control tool answered "user interrupt". That can mean the owner stopped it, so the evaluator didn't try again or look for another way, and neither did the coordinator. The owner has to say whether captures may go on.
+**Why it's blocked:** while the evaluator was capturing, the screen-control tool answered "user interrupt". That can mean the owner stopped it, so the evaluator made no more captures and didn't look for another way, and neither did the coordinator. *Correction: it did keep working. For about three and a half minutes after the interrupt it held Frog Dev on the owner's screen, opening it four more times to measure it without captures. Its assignment allowed that, but the owner should have been told, and wasn't at first.* The owner has to say whether captures may go on.
 
-**For the owner to accept or not:** the jump rises more slowly than in the reference, up to about 3 art pixels lower partway up; the heart appears and disappears at once instead of fading; and the crouching frog's right eye looks like a wink, which is in the approved drawing too.
+**For the owner to accept or not:** the jump follows a different curve. It rises more slowly and comes down sooner, at most 3.4 art pixels lower on the way up and 3.1 on the way down. The reference spends 0.76 s near the top and the app 0.54 s, so the reference seems to hang in the air longer. *(First recorded as the rise only.)* This comes from the plan's formula, not from the builder; the heart appears and disappears at once instead of fading; and the crouching frog's right eye looks like a wink, which is in the approved drawing too.
 
 **Decision by the coordinator:** *the z's count as part of the sleeping pose*, so the window may stay large enough for all three. Why: the plan's window test says the same, and changing the window's size with every z would mean more work for the Mac. If wrong: the window changes size more often.
 
 **Agent started: M2 milestone reviewer** (Opus). Assignment: review the whole branch against the plan and design, read-only, and decide which deferred Minor findings must be fixed before merging. It doesn't depend on the blocked check.
 
 **M2 milestone reviewer cut off, then continued at 03:12.** The app stopped it partway, before it had reported anything. It was woken with its memory intact, and told to redo whatever it couldn't confirm had finished. The coordinator first checked that nothing had changed: no uncommitted work, the app commit still stands, no test frog running, and no pull request open.
+
+**Agent returned: M2 milestone reviewer.** Result: **ready with fixes**. 0 Critical, 2 Important, 10 Minor, in the [review file](../reviews/milestone-2.md). It found no Critical or Important problem in the code. Both Important findings are in the coordinator's records: a false statement about skills, and an incomplete account of what happened after the "user interrupt". The coordinator checked both against the transcript before correcting them, and both were right.
+
+**Fix round 1 of 5 for the milestone review: documents only.** The coordinator wrote these documents, so it corrects them, and a different agent checks the corrections. The app commit still stands.
+
+**Decisions by the coordinator**
+
+9. *If the owner may have stopped something, close the app and ask.* This goes into every later assignment that uses the screen. Why: an interrupt might mean "stop everything", not only the captures. If wrong: a check finishes later than it could have.
+10. *Test frogs are moved out of sight in Task 8*, not Task 10. Why: about 15 now flash on the screen in each run. If wrong: nothing lost.
+11. *Every promise to a later task is listed in that task's row in `progress.md`.* Why: a later session reads that file first, and not the older review files. If wrong: one longer page.
