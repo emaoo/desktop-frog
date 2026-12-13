@@ -53,3 +53,11 @@ In date order. Every entry is something that happened: an agent started or retur
 **Agent started: Task 6 builder** (Sonnet), at 05:57. Assignment: the routine, in a new library that knows nothing about screens or real clocks. Why this model: the plan gives every number and test, and Sonnet handled tasks like this well in M1 and M2.
 
 **The owner went to bed** and asked for the date and time on every chat message. The app was asked to keep the Mac awake while the work runs. Anything that needs their screen or Applications folder waits until morning.
+
+**Agent returned: Task 6 builder.** Result: done. Commit `f1744a8`. Claimed, not yet independently reviewed:
+
+- 142 of 142 tests pass from a clean build, 37 of them new, with no warnings. The tests failed first, because the library didn't exist.
+- About 25 deliberate breaks. Three first went unnoticed and got new tests. Two still do, and it says they change nothing that can be observed.
+- It added two public pieces that weren't in the plan: `Timings.blinkGap(for:)`, and comparing two `Timings`. The reviewer is asked to judge them.
+
+**Agent started: Task 6 reviewer** (Opus), at 06:04. Assignment: check `877dec5..f1744a8` against the plan and design, then its quality, read-only, with its own breaks, and with uneven times like a real Mac's. Why this model: finding what someone missed is harder than following a detailed plan.

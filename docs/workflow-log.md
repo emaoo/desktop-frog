@@ -93,7 +93,8 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 
 | # | When | Role | Model | Assignment | Result | Uses | Tokens | Minutes |
 |---|---|---|---|---|---|---|---|---|
-| 21 | 05:57 | Builder, Task 6 | Sonnet | The routine: what the frog does next, and when | *Working* | | | |
+| 21 | 05:57 | Builder, Task 6 | Sonnet | The routine: what the frog does next, and when | Done | 17 | 101,000 | 7 |
+| 22 | 06:04 | Reviewer, Task 6 | Opus | Check against plan, then quality | *Working* | | | |
 
 ## Each subagent, explained
 
@@ -275,8 +276,15 @@ The tables above are a summary. This section says what each agent was asked, wha
 #### 21. Task 6 builder
 
 - **Asked to:** build the part of the frog that decides what it does next: sitting, working on its laptop or napping, how long for, and when it blinks and croaks. It works with a made-up clock, so a test can run thousands of hours in seconds.
-- *Still working.*
+- **Did:** built it, with 37 new tests. One of them plays 2,000 hours of frog life in about 4 seconds. Of about 25 deliberate breaks, three went unnoticed at first, so it added tests for them.
+- **Said openly:** two breaks still go unnoticed, because they change nothing anyone could observe. It also added two small public pieces that the plan didn't list, for the reviewer to judge.
 - [Read the full transcript](../.superpowers/transcripts/21-task-6-builder.md)
+
+#### 22. Task 6 reviewer
+
+- **Asked to:** compare the routine with the plan and design, then judge its quality, with breaks the builder didn't try. It was asked to look at uneven, real-life timing, because the builder's tests use whole seconds.
+- *Still working.*
+- [Read the full transcript](../.superpowers/transcripts/22-task-6-reviewer.md)
 
 ## Tools
 
