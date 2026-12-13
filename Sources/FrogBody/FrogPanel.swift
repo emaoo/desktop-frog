@@ -25,10 +25,16 @@ import FrogArt
     /// Lets the laptop hang off a screen edge without moving the body.
     public override func constrainFrameRect(_ frameRect: NSRect, to screen: NSScreen?) -> NSRect { frameRect }
 
-    /// Draws `frame` so that the sitting frog's feet are at `anchor`.
-    public func show(_ frame: Frame, bounds: CellRect, anchor: CGPoint) {
+    /// Draws `frame` so that the sitting frog's feet are at `anchor`. The window
+    /// changes size and picture together. This never puts the window on screen.
+    public func draw(_ frame: Frame, bounds: CellRect, anchor: CGPoint) {
         setFrame(Placement.windowFrame(anchor: anchor, bounds: bounds), display: false)
         frogView.show(frame, bounds: bounds)
+    }
+
+    /// Draws, then puts the window on screen.
+    public func show(_ frame: Frame, bounds: CellRect, anchor: CGPoint) {
+        draw(frame, bounds: bounds, anchor: anchor)
         orderFrontRegardless()
     }
 }

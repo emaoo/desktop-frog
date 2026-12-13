@@ -74,6 +74,36 @@ import FrogApp
     #expect(m.menu.items[1].state == .off)
 }
 
+@MainActor @Test func realAppItemsStayEnabledWithNoChangeToTheirTitles() {
+    for (status, title, state) in [(LoginStatus.on, "Open When Mac Starts", NSControl.StateValue.on),
+                                   (.off, "Open When Mac Starts", .off),
+                                   (.needsApproval, "Open When Mac Starts (Allow in System Settings…)", .off)] {
+        let m = makeMenu(FakeLogin(status))
+        m.menuWillOpen(m.menu)
+        #expect(m.menu.items[1].isEnabled && m.menu.items[1].title == title && m.menu.items[1].state == state)
+    }
+}
+
+@MainActor @Test func notAvailableInTheDevelopmentCopy() {
+    let login = FakeLogin(.unavailable)
+    let m = makeMenu(login)
+    m.menuWillOpen(m.menu)
+    let item = m.menu.items[1]
+    #expect(item.title == "Open When Mac Starts (Not in Frog Dev)")
+    #expect(!item.isEnabled)
+    #expect(item.state == .off)
+    choose(m, 1)                // AppKit does not run a greyed item...
+    // ...and if something sent the action anyway, nothing would happen
+    let item1 = m.menu.items[1]
+    _ = item1.target?.perform(item1.action, with: item1)
+    #expect(login.turnedOn == 0 && login.turnedOff == 0 && login.settingsOpened == 0 && login.turnOnAttempts == 0)
+    #expect(m.menu.items[0].isEnabled && m.menu.items[3].isEnabled)     // Hide and Quit still work
+    // and it comes back to life if the status ever becomes real, with no stale grey
+    login.status = .off
+    m.menuWillOpen(m.menu)
+    #expect(m.menu.items[1].isEnabled && m.menu.items[1].title == "Open When Mac Starts")
+}
+
 @MainActor @Test func hideAndQuitItemsCallTheirOwnClosures() {
     let clicks = Clicks()
     let m = makeMenu(FakeLogin(), clicks: clicks)

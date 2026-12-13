@@ -1,3 +1,7 @@
+import Testing
+import Foundation
+import FrogArt
+import FrogBody
 import FrogApp
 
 @MainActor final class FakeLogin: LoginService {
@@ -19,9 +23,54 @@ import FrogApp
     func openSettings() { settingsOpened += 1 }
 }
 
+/// A made-up clock and a made-up `schedule`. Moving the clock runs every action
+/// that has come due, in order. Cancelled actions never run.
+@MainActor final class FakeTime {
+    struct Pending { let id: Int; let due: TimeInterval; let action: @MainActor () -> Void }
+    var now: TimeInterval = 0
+    private(set) var pending: [Pending] = []
+    private var nextID = 0
+
+    var schedule: Schedule {
+        { [self] after, action in
+            nextID += 1
+            let id = nextID
+            pending.append(Pending(id: id, due: now + after, action: action))
+            return { [self] in pending.removeAll { $0.id == id } }
+        }
+    }
+
+    func advance(to target: TimeInterval) {
+        while let next = pending.filter({ $0.due <= target + 1e-12 }).min(by: { ($0.due, $0.id) < ($1.due, $1.id) }) {
+            pending.removeAll { $0.id == next.id }
+            now = max(now, next.due)
+            next.action()
+        }
+        now = target
+    }
+}
+
 extension AppParts {
-    /// Updated with each new field of AppParts.
-    @MainActor static func fake(login: LoginService = FakeLogin()) -> AppParts {
-        AppParts(login: login)
+    /// Updated with each new field of AppParts. The log, if any, reads the same fake clock.
+    @MainActor static func fake(login: LoginService = FakeLogin(), time: FakeTime = FakeTime(),
+                                logPath: String? = nil, showPose: Pose? = nil) -> AppParts {
+        // Unwrapped: a path the test made itself that cannot be opened is the test's own mistake.
+        let log = try! EventLog(path: logPath, clock: { time.now })
+        return AppParts(login: login, clock: { time.now }, schedule: time.schedule, log: log, showPose: showPose)
+    }
+}
+
+/// A folder of our own for files a test writes.
+func tempFolder() throws -> URL {
+    let url = FileManager.default.temporaryDirectory.appendingPathComponent("frog-tests-\(UUID().uuidString)")
+    try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+    return url
+}
+
+/// Each line of a log, parsed. Fails the test (by crashing the parse) on a line that is not a JSON object.
+func readLog(_ path: String) throws -> [[String: Any]] {
+    let text = try String(contentsOfFile: path, encoding: .utf8)
+    return try text.split(separator: "\n", omittingEmptySubsequences: true).map { line in
+        try #require(try JSONSerialization.jsonObject(with: Data(line.utf8)) as? [String: Any])
     }
 }

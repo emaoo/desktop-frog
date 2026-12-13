@@ -17,10 +17,6 @@ public enum Launcher {
             printError("--check-log is not available yet")
             return 2
         }
-        if options.log != nil {
-            printError("--log is not available yet")
-            return 2
-        }
         if options.speed != 1 {
             printError("--speed is not available yet; only 1 works")
             return 2

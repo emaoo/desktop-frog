@@ -36,6 +36,7 @@ import FrogArt
 
     private func refresh() {
         hideItem.title = isHidden() ? "Show Frog" : "Hide Frog"
+        loginItem.isEnabled = true
         switch login.status {       // always asked of the system, never remembered
         case .on:
             loginItem.title = "Open When Mac Starts"; loginItem.state = .on
@@ -43,6 +44,9 @@ import FrogArt
             loginItem.title = "Open When Mac Starts"; loginItem.state = .off
         case .needsApproval:
             loginItem.title = "Open When Mac Starts (Allow in System Settings…)"; loginItem.state = .off
+        case .unavailable:
+            loginItem.title = "Open When Mac Starts (Not in Frog Dev)"; loginItem.state = .off
+            loginItem.isEnabled = false
         }
     }
 
@@ -53,6 +57,7 @@ import FrogArt
         case .on: try? login.turnOff()
         case .off: try? login.turnOn()      // on failure the next open shows the real status: off
         case .needsApproval: login.openSettings()
+        case .unavailable: break
         }
         refresh()
     }
