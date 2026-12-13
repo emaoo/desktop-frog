@@ -12,8 +12,8 @@ States: `not started`, `building`, `in review`, `fixing`, `waiting for owner`, `
 | M1 step 2: app evaluation, R1–R3 | `m1-on-screen` | done | `1dd277c` | `1dd277c` | 0 | M1 step 1 | R1 and R2 passed. R3 failed; the plan's fallback was used. |
 | M1 step 3: milestone review | `m1-on-screen` | done | `f0c046c` | `157662b` | 1 | M1 step 2 | – |
 | M1 steps 4–6: evidence, pull request, tell the owner | `m1-on-screen` | done | – | – | – | M1 step 3 | [Pull request 1](https://github.com/emaoo/desktop-frog/pull/1) |
-| M1 startup checks, R4–R6 | `m1-on-screen` | waiting for owner | – | – | – | M1 pull request | R4 and R5 passed. R6 is left: step B5 in `docs/evidence/milestone-1/owner-checks.md`. |
-| M1 step 7: owner's approval and merge | `m1-on-screen` | waiting for owner | – | – | – | R4–R6 | Only the owner merges. Start nothing from M2 until then. |
+| M1 startup checks, R4–R6 | `m1-on-screen` | done | – | `1dd277c` | – | M1 pull request | All passed |
+| M1 step 7: owner's approval and merge | `m1-on-screen` | waiting for owner | – | – | – | – | Only the owner merges [pull request 1](https://github.com/emaoo/desktop-frog/pull/1). Start nothing from M2 until then. |
 | Task 4: All the artwork | `m2-artwork` | not started | – | – | 0 | M1 merged | – |
 | Task 5: The frog moves on the screen | `m2-artwork` | not started | – | – | 0 | Task 4 | – |
 | M2 end steps 1–7 | `m2-artwork` | not started | – | – | 0 | Tasks 4–5 | – |

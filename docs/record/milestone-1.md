@@ -187,3 +187,9 @@ One oddity, allowed by the design: opening Frog a second time brought it to the 
 **A failed attempt along the way.** The first three searches of macOS's log came back empty. In this shell, `log` is a different built-in command, and its error message was being hidden. Taking "no output" to mean "nothing happened" would have been wrong.
 
 **R6 is still not tested.** The owner's report that part B worked could be read as covering it, but the log shows no change to the setting since the restart.
+
+**Check R6: passed.** The owner removed Frog's login item in System Settings and reported that the checkmark was gone. macOS's log agrees, and shows they did it twice. The second removal, 4 seconds after the setting was turned back on, was looked into in case the setting had been lost by itself; it was the same System Settings request both times. Evidence: [r6-real-setting.md](../evidence/milestone-1/r6-real-setting.md).
+
+**All of M1's checks are done.** R1, R2, R4, R5 and R6 passed. R3 failed, and the plan's fallback was used. Opening at startup from an app built without full Xcode, one of the two things the design wanted proven early, works.
+
+**Waiting for the owner's review and merge.** Reporting that a check worked isn't approval, so nothing from M2 has started.
