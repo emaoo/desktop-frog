@@ -99,7 +99,7 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 23 | 06:13 | Re-reviewer, Task 6 | Sonnet | Only the six fixes, repeating the breaks | All fixed, after being sent back | 9 | 87,000 | 3 |
 | | 06:16 | woken to finish | | Four breaks it hadn't run | Each is noticed | 3 | 92,000 | 1 |
 | 24 | 06:18 | Builder, Task 7 | Sonnet | Priorities, naps, away sleep | Done, with one concern | 30 | 155,000 | 16 |
-| | 06:45 | woken for fix round 1 | | Seven findings | Done, says all seven are fixed | U24b | T24b | N24b |
+| | 06:45 | woken for fix round 1 | | Seven findings | Done, says all seven are fixed | 12 | 193,000 | 7 |
 | 25 | 06:34 | Reviewer, Task 7 | Opus | Check against plan, then quality | **Needs fixes:** 2 Important, 5 Minor | 13 | 145,000 | 10 |
 | 26 | 06:52 | Re-reviewer, Task 7 | Sonnet | Only the seven fixes, running every break | *Working* | | | |
 
