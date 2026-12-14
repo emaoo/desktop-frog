@@ -156,8 +156,12 @@ run_install() { # case-dir source-app   (rules, if any, are in <case-dir>/rules)
         python3 -I -c 'import os, signal, sys
 signal.signal(signal.SIGINT, signal.SIG_DFL)
 signal.signal(signal.SIGQUIT, signal.SIG_DFL)
+if sys.argv[4] == "closed":
+    # a terminal that has gone: every write fails (a pipe nobody reads, with SIGPIPE ignored so it is an error, not a death)
+    signal.signal(signal.SIGPIPE, signal.SIG_IGN)
+    r, w = os.pipe(); os.close(r); os.dup2(w, 1); os.dup2(w, 2); os.close(w)
 open(sys.argv[1], "w").write(str(os.getpid()))
-os.execv(sys.argv[2], sys.argv[2:])' "$dir/pid" "$INSTALL_SH" "$src" > "$dir/out" 2>&1; } 2>/dev/null
+os.execv(sys.argv[2], sys.argv[2:4])' "$dir/pid" "$INSTALL_SH" "$src" "${CLOSED_OUTPUT:+closed}" > "$dir/out" 2>&1; } 2>/dev/null
     RC=$?
     OUT="$(cat "$dir/out")"
 }
@@ -180,6 +184,12 @@ begin() { # name
     mkdir -p "$DIR/apps"; : > "$DIR/rules"
 }
 finish_case() {
+    # Whatever the case: success is stated only for a run that succeeded, once, and never with a FAIL line.
+    case "$OUT" in *"Installed:"*)
+        [ "$RC" = 0 ] || bad "it said Installed: but exited $RC"
+        case "$OUT" in *"FAIL:"*) bad "it said Installed: and FAIL: in the same run" ;; esac
+        [ "$(printf '%s\n' "$OUT" | grep -c '^Installed:')" = 1 ] || bad "it said Installed: more than once" ;;
+    esac
     if [ -z "$WHY" ]; then
         echo "PASS: $CASE"
         # VERBOSE=1 shows what install.sh said, to read the messages themselves
@@ -202,6 +212,10 @@ expect_commit() { # app, want, what
 expect_rc() { [ "$RC" = "$1" ] || bad "expected exit code $1, got $RC"; }
 expect_rc_not0() { [ "$RC" != 0 ] || bad "expected a failure, got exit code 0"; }
 expect_says() { case "$OUT" in *"$1"*) ;; *) bad "expected the output to say: $1" ;; esac; }
+expect_last_line() { # what the very last line of the output must be
+    local last; last="$(printf '%s\n' "$OUT" | tail -n 1)"
+    [ "$last" = "$1" ] || bad "expected the last line to be: $1 (it was: $last)"
+}
 expect_not_says() { case "$OUT" in *"$1"*) bad "the output must not say: $1" ;; esac; }
 junk() { ls -A "$DIR/apps" | grep -v '^Frog.app$' | tr '\n' ' '; }
 expect_no_junk() { local j; j="$(junk)"; [ -z "$j" ] || bad "left behind: $j"; }
@@ -268,6 +282,7 @@ expect_commit "$(dest)" NEW "the new app"
 expect_checks_pass "$(dest)"
 expect_no_junk
 expect_not_says "restored"
+expect_last_line "Installed: the new Frog is at $(dest) and passed its check."
 finish_case
 
 begin "replacing an older app"
@@ -278,6 +293,8 @@ expect_commit "$(dest)" NEW "the new app"
 expect_checks_pass "$(dest)"
 expect_no_junk
 expect_not_says "Stopping"
+expect_last_line "Installed: the new Frog is at $(dest) and passed its check."
+expect_not_says "open it again"
 finish_case
 
 begin "replacing an older app while it runs"
@@ -288,6 +305,7 @@ expect_says "Stopping running Frog"
 expect_dead "$P"
 expect_commit "$(dest)" NEW "the new app"
 expect_no_junk
+expect_last_line "Installed: the new Frog is at $(dest) and passed its check. The running Frog had been stopped: open it again."
 finish_case
 
 begin "running but deleted from disk"
@@ -669,6 +687,7 @@ run_install "$DIR" "$T/src/new.app"
 expect_rc 130
 expect_says "new Frog is installed"
 expect_not_says "was restored"
+expect_not_says "Installed:"
 expect_commit "$(dest)" NEW "the new app"
 expect_checks_pass "$(dest)"
 finish_case
@@ -681,6 +700,16 @@ expect_rc 0
 expect_says ".Frog-previous-"
 expect_says "you can delete it"
 expect_commit "$(dest)" NEW "the new app"
+expect_last_line "Installed: the new Frog is at $(dest) and passed its check."
+finish_case
+
+begin "success with the terminal gone (every write fails): same exit code, same result"
+install_old
+CLOSED_OUTPUT=1 run_install "$DIR" "$T/src/new.app"
+expect_rc 0
+expect_commit "$(dest)" NEW "the new app"
+expect_checks_pass "$(dest)"
+expect_no_junk
 finish_case
 
 # --- IG-M3: say what was found before anything can end the run ---------------------------------------

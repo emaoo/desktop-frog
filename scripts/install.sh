@@ -6,7 +6,8 @@
 # However this script ends (a failed step, Ctrl-C, Ctrl-\, a closed terminal, kill), one of three
 # things is true, and it says which: the old app is back; the new app is in place and checked; or the
 # old app is kept in .Frog-previous-N.app beside the installed app, and the exact command to put it
-# back is printed. It never says the old app was restored unless it was. Only kill -9 or a power cut
+# back is printed. When the new app is in place, the last line says "Installed:" and where.
+# It never says the old app was restored unless it was. Only kill -9 or a power cut
 # can stop it from saying so; the next run then reports what it finds and never deletes it.
 #
 # For tests only: FROG_TEST_DEST (see frog-dest.sh) replaces /Applications/Frog.app, and is
@@ -84,7 +85,13 @@ finish() {
         if [ -e "$PREVIOUS" ]; then
             echo "The old app's folder is still at $PREVIOUS (it may be partly deleted); you can delete it." >&2
         fi
-        [ "$code" = 0 ] || echo "Interrupted, but the new Frog is installed and passed its check." >&2
+        if [ "$code" = 0 ]; then
+            # Last, and once. A terminal that has gone must not change the result: a failed write is ignored.
+            trap '' PIPE
+            echo "Installed: the new Frog is at $DEST and passed its check.$(frog_note)" 2>/dev/null || true
+        else
+            echo "Interrupted, but the new Frog is installed and passed its check." >&2
+        fi
         exit "$code"
     fi
     [ "$code" -ne 0 ] || code=1
