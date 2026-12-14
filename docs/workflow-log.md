@@ -119,7 +119,7 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 33 | 19:15 | App evaluator, M3 | Opus | R1, R2, R8 and R10 on the real app | R1 passed; the rest **blocked**, no permission | 19 | 116,000 | 10 |
 | 34 | 19:26 | Milestone reviewer, M3 | Opus | The whole branch, the records, and every open finding | **Ready with fixes:** 1 Important, 8 Minor | 41 | 260,000 | 11 |
 | 35 | 19:38 | Builder, M3 review fixes | Sonnet | Two unclear messages: the installer's and the log report's | Done, one small concern | 33 | 117,000 | 15 |
-| 36 | 19:55 | Re-checker, M3 review fixes | Sonnet | The two messages, and the coordinator's corrections to the records | *Working* | | | |
+| 36 | 19:55 | Re-checker, M3 review fixes | Sonnet | The two messages, and the coordinator's corrections to the records | All fixed, 5 small wording points | 28 | 123,000 | 4 |
 
 ## Each subagent, explained
 
@@ -435,7 +435,8 @@ The tables above are a summary. This section says what each agent was asked, wha
 
 - **Asked to:** check all nine fixes, also the ones the coordinator made to the plan and the records. It compares what they say with the commits, your Mac's settings and the code.
 - **Why it matters that it's someone else:** the coordinator wrote those corrections, so the coordinator shouldn't be the one to judge them.
-- *Working.*
+- **Found:** everything is fixed. It also found small disagreements between the records, for example a start time that differed by one minute, and that the session steps didn't give the exact command for checking the log.
+- **Honest about its limits:** it checked the installer's new message by reading and by running all the tests, not by breaking it.
 - [Read the full transcript](../.superpowers/transcripts/36-m3-fixes-re-checker.md)
 
 ## Tools

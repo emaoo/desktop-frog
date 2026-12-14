@@ -25,7 +25,7 @@ Commands: `open "build/Frog Dev.app" --args --speed 60 --log FILE`, `scripts/che
 ## Noticed
 
 - The second croak has the same time as the waking at 20.53 s, so the frog croaks at the very moment it opens its eyes. No rule was broken, but it was not seen, and may look odd.
-- `--check-log` says "Away sleeps: 1", while the log shows two starting. The second had not ended when the app was closed. Whether the count means finished sleeps is not known.
+- `--check-log` says "Away sleeps: 1", while the log shows two starting. The second had not ended when the app was closed. Whether the count means finished sleeps is not known. *Coordinator, later: it counts only those that the owner's return ended, and the report now says so.*
 
 ## Not tested
 

@@ -229,7 +229,7 @@ Both lessons are now in the rules every later reviewer gets.
 
 32. *The milestone review goes before the checks on the screen,* the other way round from the plan. Why: if the review changes the app, those checks must be done again, and they cost the owner 25 minutes each time. Nothing is skipped. If wrong: a fault found on the screen needs a second, short review of its fix, which the plan requires anyway.
 
-**Agent started: milestone reviewer** (Opus), at 19:25. Assignment: the whole branch, how the parts fit together, the records, every finding still open in any milestone, and whether the build is ready for the owner's two-hour session.
+**Agent started: milestone reviewer** (Opus), at 19:26. Assignment: the whole branch, how the parts fit together, the records, every finding still open in any milestone, and whether the build is ready for the owner's two-hour session.
 
 **Agent returned: milestone reviewer,** at 19:37. Result: **ready with fixes**. 0 Critical, 1 Important, 8 Minor, in the [review file](../reviews/milestone-3.md). It found no fault in how the frog behaves. All tests passed in its own copy, and four breaks across the parts were each caught.
 
@@ -254,3 +254,5 @@ Both lessons are now in the rules every later reviewer gets.
 **Check (coordinator):** on `e5a3cf6`, "Test run with 355 tests passed" and "75 of 75 cases passed", both with exit code 0. The owner's Frog is unchanged and not running.
 
 **Agent started: re-checker** (Sonnet), at 19:55. Assignment: all nine findings of the milestone review, including the coordinator's own corrections to the plan and the records.
+
+**Agent returned: re-checker.** Result: all nine settled, nothing new broken, five small wording points. The coordinator corrected those. **Milestone review done**, after one fix round.

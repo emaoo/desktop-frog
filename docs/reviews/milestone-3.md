@@ -114,15 +114,15 @@ Reviewed `12e1635..c6f0e11`. **Ready with fixes:** 0 Critical, 1 Important, 8 Mi
 
 | ID | Where | Finding | State |
 |---|---|---|---|
-| M3R-I1 | The plan's R9 steps | They could have wasted the owner's two hours: a break of over 10 minutes lets the Mac sleep, and then no away sleep counts; the log's path didn't work; two promises weren't written where the session is run | Fixed in the plan and `progress.md`, waiting for a check |
+| M3R-I1 | The plan's R9 steps | They could have wasted the owner's two hours: a break of over 10 minutes lets the Mac sleep, and then no away sleep counts; the log's path didn't work; two promises weren't written where the session is run | Fixed in the plan and `progress.md`, confirmed |
 | M3R-M1 | `LogChecker` | If macOS slowed the app's check by more than about 10 seconds while its pictures went on, an honest log would be called bad. Not seen on this Mac. | Accepted for M3, and written into the R9 steps (decision 34) |
-| M3R-M2 | Records | macOS slowing apps that nobody is looking at ("App Nap") wasn't mentioned | Recorded, waiting for a check |
-| M3R-M3 | Task 11's row | Stopping the hidden frog's brain will collide with the log checker and one test | Added to the row, waiting for a check |
-| M3R-M4 | `install.sh` | It never says that the install worked, or that a stopped Frog must be reopened | Fixed by the builder, waiting for a check |
-| M3R-M5 | M1 and M2 review files | Nine finished findings still looked unfinished | Corrected, waiting for a check |
+| M3R-M2 | Records | macOS slowing apps that nobody is looking at ("App Nap") wasn't mentioned | Recorded, confirmed |
+| M3R-M3 | Task 11's row | Stopping the hidden frog's brain will collide with the log checker and one test | Added to the row, confirmed |
+| M3R-M4 | `install.sh` | It never says that the install worked, or that a stopped Frog must be reopened | Fixed by the builder, confirmed |
+| M3R-M5 | M1 and M2 review files | Nine finished findings still looked unfinished | Corrected, confirmed |
 | M3R-M6 | Evidence | A two-minute log showing when the owner used the Mac was committed, though the plan says logs never are | Removed from the branch. It is still in the private repository's history: the owner decides. |
-| M3R-M7 | `progress.md` | "Everything is checked" claimed too much | Corrected, waiting for a check |
-| M3R-M8 | `LogChecker` | The report line "Away sleeps" doesn't say what it counts | Fixed by the builder, waiting for a check |
+| M3R-M7 | `progress.md` | "Everything is checked" claimed too much | Corrected, confirmed |
+| M3R-M8 | `LogChecker` | The report line "Away sleeps" doesn't say what it counts | Fixed by the builder, confirmed |
 
 **Every older finding:** it judged each open, deferred or accepted one. All those meant for Task 8 or "before M3's install" were really done. Still to come: T4-M8, T5-M6 and M2R-M6 in Task 9; T5-M12, M2R-M7 and a third of M2R-M8 in Task 10; T4-M8 and M2R-M5 in Task 11. All are in those tasks' rows. The rest can be closed, including the croak at the moment of waking: it looks like a yawn, about once in 450 sleeps at normal speed.
 
@@ -137,3 +137,7 @@ Reviewed `12e1635..c6f0e11`. **Ready with fixes:** 0 Critical, 1 Important, 8 Mi
 | Drawing while a full-screen app covers the frog | Added to Task 11's row to decide |
 | A drag that starts during a jump | Task 9 (decision 16) |
 | Falling asleep during a video or call | As designed |
+
+### Check of the milestone review's fixes
+
+Checked `c6f0e11..8b85d47`, by an agent that made none of them. **All fixed, nothing new broken.** It read the corrected session steps as if it had to carry them out, opened each commit named as a fix, and found no log, key or email address in the branch's files. It found five small wording points, such as a time that differed by a minute between two files and a missing command in the session steps. The coordinator corrected them.
