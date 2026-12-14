@@ -39,7 +39,7 @@ extension LogReport {
         var out = ["Commit: \(commit ?? "unknown")",
                    "Lasted: \(String(format: "%.1f", lasted)) s",
                    "Naps with input: \(napsWithInput)",
-                   "Away sleeps: \(awaySleeps)",
+                   "Away sleeps ended by the owner's return: \(awaySleeps)",
                    "Late checks: \(lateChecks)",
                    "Longest late check: \(String(format: "%.1f", longestLate)) s",
                    "Quiet at the end: \(String(format: "%.1f", quietAtEnd)) s",

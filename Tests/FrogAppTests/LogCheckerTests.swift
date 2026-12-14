@@ -572,6 +572,20 @@ func anActivityTooLongIsAViolationHoweverItEnded(activity: String, reason: Strin
     #expect(r.awaySleeps == 2)
 }
 
+@Test func theReportSaysItCountsAwaySleepsEndedByTheOwnersReturn() {
+    var l = TestLog.running()
+    l.changed(300, "sitting", "awaySleep", "ownerAway", idle: 300.5)             // ended by input: counted
+    l.changed(900, "awaySleep", "sitting", "ownerReturned", idle: 0.2)
+    l.changed(1200, "sitting", "awaySleep", "ownerAway", idle: 300.5)            // ended by the Mac waking: not counted
+    l.changed(1300, "awaySleep", "sitting", "macWoke", idle: 0)
+    let r = check(l)
+    #expect(r.violations.isEmpty, "details: \(r.violations)")
+    #expect(r.awaySleeps == 1)
+    let lines = r.summary.components(separatedBy: "\n")
+    #expect(lines.contains("Away sleeps ended by the owner's return: 1"), "details: \(lines)")
+    #expect(!lines.contains { $0.hasPrefix("Away sleeps:") }, "details: \(lines)")
+}
+
 @Test func anAwaySleepWhoseStartWasLostIsNotCountedButItsEndIsStillChecked() {
     var l = TestLog.running()
     l.raw("lost")

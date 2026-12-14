@@ -174,7 +174,7 @@ private func goodLog(activityEnd: Double = 400) -> String {
     #expect(r.code == 0)
     #expect(r.text.contains("abc123") && r.text.contains("No rule broken"), "details: \(r.text)")
     #expect(r.text.contains("400"), "how long it lasted: \(r.text)")
-    #expect(r.text.contains("Naps with input: 0") && r.text.contains("Away sleeps: 0") && r.text.contains("Late checks: 0"), "details: \(r.text)")
+    #expect(r.text.contains("Naps with input: 0") && r.text.contains("Away sleeps ended by the owner's return: 0") && r.text.contains("Late checks: 0"), "details: \(r.text)")
     #expect(r.text.contains("Croaks: 0") && r.text.contains("Speed: 1.0"), "details: \(r.text)")
 }
 
