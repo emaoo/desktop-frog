@@ -44,7 +44,7 @@ Questions it left for the real screen: is the frog visible on a normal desktop, 
 | T3-M2 | `AppControllerTests` | Hiding is checked by the app's own flag, not by whether the window is gone | Raised to **Important** by the milestone reviewer, as MR-I1. It was first deferred on the promise that the app evaluator would check it on screen. That didn't happen. |
 | T3-M3 | `FrogMenu` | A rounding mistake draws the menu bar icon one pixel row too tall | **Fixed** in `39417e8`, confirmed by a new reviewer |
 | T3-M4 | `FrogMenu` | If macOS refuses a startup change, the owner sees only that the checkmark didn't change | Fixed in M3, see the M3 review file |
-| T3-M5 | `AppControllerTests` | One test briefly shows a real frog on the screen | Deferred to Task 8 |
+| T3-M5 | `AppControllerTests` | One test briefly shows a real frog on the screen | **Fixed** in M3, `e95cf9c`: test frogs now stay far off the screen |
 
 On the builder's four concerns: the filled icon is acceptable, and the owner should judge its look; `@MainActor` is right; the other two are T3-M1 and T3-I1.
 
@@ -60,7 +60,7 @@ No new findings. The re-reviewer repeated the breaks on its own copy: turning on
 |---|---|---|---|
 | MR-I1 | `AppControllerTests`, this file | No test shows that hiding removes the frog, or that opening the app again brings it back. The reviewer disconnected hiding and the test still passed. The record also said the evaluator would check this, and it never did. The app itself behaves correctly. | **Fixed** in `157662b`, confirmed by a new reviewer |
 | MR-M1 | `FrogPanel` | Drawing the frog also brings it to the front, so any redraw would undo Hide. Harmless in M1, which draws only when showing. From Task 5 on, the next blink could bring a hidden frog back. | **Fixed** in M2, Task 5 (`e47b47f`) |
-| MR-M2 | `Launcher`, `AppParts` | `--speed` and `--log` are accepted and do nothing, though decision 3 says an unbuilt option gives an error | **Fixed** in M2: `--log` works, and `--speed` is refused until Task 8 |
+| MR-M2 | `Launcher`, `AppParts` | `--speed` and `--log` are accepted and do nothing, though decision 3 says an unbuilt option gives an error | **Fixed** in M2: `--log` works, and `--speed` works since M3 |
 | MR-M3 | `install.sh` | If interrupted in the instant between moving the old app aside and putting the new one in, it leaves no Frog in Applications. The old app survives in a hidden folder. A failed first install also says "the old app was restored" when there wasn't one. | Fixed in M3, see the M3 review file |
 | MR-M4 | Records | Some claims had no saved evidence | Fixed. It was first marked "Corrected" too early: the re-reviewer found one claim still without evidence, which was then produced. |
 | MR-M5 | `LoginItem` | Frog Dev also offers "Open When Mac Starts". Choosing it there would give two frogs at login. | **Fixed** in M2, Task 5 (`e47b47f`): greyed out, and never calls macOS |
@@ -99,4 +99,4 @@ MR-I1 fixed, MR-M2's record fixed, MR-M4 fixed except for one claim, which the c
 
 | ID | Where | Finding | State |
 |---|---|---|---|
-| RR-M1 | `AppControllerTests` | If the menu test failed partway, an icon or open menu might stay until the test process ends. Not verified. | Deferred to Task 8, with T3-M5 |
+| RR-M1 | `AppControllerTests` | If the menu test failed partway, an icon or open menu might stay until the test process ends. Not verified. | **Fixed** in M3, `6cf007e`: no test opens a real menu now |

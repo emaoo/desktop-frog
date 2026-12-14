@@ -10,7 +10,7 @@ Nothing was declined. Because of the last sentence the request was not repeated,
 
 ## A partial run, with no input sent (not enough to pass)
 
-Commands: `open "build/Frog Dev.app" --args --speed 60 --log FILE`, `scripts/check-running.sh FrogDev COMMIT` (4 PASS), then `"build/Frog Dev.app/Contents/MacOS/FrogDev" --check-log FILE --speed 60`. Log: `r8-partial-no-permission.jsonl`. It lasted 120.9 s, not 5 minutes. **The input in it is the owner's own, not the evaluator's**, so the kinds of input are unknown. A full-screen space was in front, so nothing was compared with the screen.
+Commands: `open "build/Frog Dev.app" --args --speed 60 --log FILE`, `scripts/check-running.sh FrogDev COMMIT` (4 PASS), then `"build/Frog Dev.app/Contents/MacOS/FrogDev" --check-log FILE --speed 60`. Log: `build/logs/m3-r8-partial.log (on this Mac only; logs are never committed)`. It lasted 120.9 s, not 5 minutes. **The input in it is the owner's own, not the evaluator's**, so the kinds of input are unknown. A full-screen space was in front, so nothing was compared with the screen.
 
 | Fact from the log | Result |
 |---|---|

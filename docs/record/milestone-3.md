@@ -230,3 +230,21 @@ Both lessons are now in the rules every later reviewer gets.
 32. *The milestone review goes before the checks on the screen,* the other way round from the plan. Why: if the review changes the app, those checks must be done again, and they cost the owner 25 minutes each time. Nothing is skipped. If wrong: a fault found on the screen needs a second, short review of its fix, which the plan requires anyway.
 
 **Agent started: milestone reviewer** (Opus), at 19:25. Assignment: the whole branch, how the parts fit together, the records, every finding still open in any milestone, and whether the build is ready for the owner's two-hour session.
+
+**Agent returned: milestone reviewer,** at 19:37. Result: **ready with fixes**. 0 Critical, 1 Important, 8 Minor, in the [review file](../reviews/milestone-3.md). It found no fault in how the frog behaves. All tests passed in its own copy, and four breaks across the parts were each caught.
+
+**The important one is the coordinator's and the plan's fault, not the app's.** The instructions for the owner's two-hour session asked for a break of "at least six minutes". This Mac sleeps its display after 10 minutes on the charger, and itself a minute later. Then the Mac's waking ends the frog's sleep, and the session has no away sleep that counts. The path for the log wouldn't have worked either.
+
+**Check (coordinator):** the Mac's power settings are as the reviewer says, `build/logs` didn't exist, and the plan did say both things.
+
+**About macOS slowing apps ("App Nap"):** macOS can delay the timers of an app nobody is looking at. The reviewer ran an invisible test program with copies of Frog's timers for 400 seconds, on the charger with the display on. The longest gap between checks was 1.1 seconds, so nothing was slowed. Not tried: on battery, for hours, or with the display off. The owner's session will show more, because late checks are in its report.
+
+**Decisions by the coordinator**
+
+33. *The two small wording fixes go in now, though they mean building the app again.* They are the installer's missing "it worked" (M3R-M4) and an unclear line in the log report (M3R-M8). Why: the checks on the screen haven't been done yet, so a new build costs a few minutes now and would cost the owner 25 later. If wrong: a few minutes.
+34. *The log checker isn't loosened for an app that macOS slows unevenly* (M3R-M1). Why: it hasn't been seen, and a false alarm only means looking closer. The R9 steps say what to do. If wrong: the owner's log needs a person to read it.
+35. *Logs stay out of the repository.* The two-minute log (M3R-M6) is removed from the branch and kept on this Mac in `build/logs/`. It is still in the private repository's history. Removing it there means rewriting history, so only the owner decides that. It shows when there was input, never what was typed.
+
+**Records corrected by the coordinator:** the R9 steps in the plan, Task 11's row, nine old findings that were finished but didn't say so, and "everything is checked", which claimed too much.
+
+**Agent started: builder for the review's fixes** (Sonnet), at 19:38. Assignment: only M3R-M4 and M3R-M8. The coordinator wrote the corrections to the records itself, so a new agent checks those together with the builder's work.

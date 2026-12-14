@@ -107,3 +107,33 @@ Reviewed `f8e6702..d771098`. **All 14 fixed.** It placed single interruptions be
 | IG-R2 | `install.sh` | If two installs run at the very same moment, one can delete the app the other just installed. The old Frog comes back. | Fixed in round 2, confirmed |
 
 **Fix round 2,** `d7561e4..24cd1f3`: both fixed, nothing new broken. The re-reviewer pasted the printed command and ran it, also with awkward folder names, and got the old Frog back every time.
+
+## Milestone review (whole branch)
+
+Reviewed `12e1635..c6f0e11`. **Ready with fixes:** 0 Critical, 1 Important, 8 Minor. It found no fault in how the frog behaves, and the parts fit together. The important finding is in the instructions for the owner's session.
+
+| ID | Where | Finding | State |
+|---|---|---|---|
+| M3R-I1 | The plan's R9 steps | They could have wasted the owner's two hours: a break of over 10 minutes lets the Mac sleep, and then no away sleep counts; the log's path didn't work; two promises weren't written where the session is run | Fixed in the plan and `progress.md`, waiting for a check |
+| M3R-M1 | `LogChecker` | If macOS slowed the app's check by more than about 10 seconds while its pictures went on, an honest log would be called bad. Not seen on this Mac. | Accepted for M3, and written into the R9 steps (decision 34) |
+| M3R-M2 | Records | macOS slowing apps that nobody is looking at ("App Nap") wasn't mentioned | Recorded, waiting for a check |
+| M3R-M3 | Task 11's row | Stopping the hidden frog's brain will collide with the log checker and one test | Added to the row, waiting for a check |
+| M3R-M4 | `install.sh` | It never says that the install worked, or that a stopped Frog must be reopened | With the builder |
+| M3R-M5 | M1 and M2 review files | Nine finished findings still looked unfinished | Corrected, waiting for a check |
+| M3R-M6 | Evidence | A two-minute log showing when the owner used the Mac was committed, though the plan says logs never are | Removed from the branch. It is still in the private repository's history: the owner decides. |
+| M3R-M7 | `progress.md` | "Everything is checked" claimed too much | Corrected, waiting for a check |
+| M3R-M8 | `LogChecker` | The report line "Away sleeps" doesn't say what it counts | With the builder |
+
+**Every older finding:** it judged each open, deferred or accepted one. All those meant for Task 8 or "before M3's install" were really done. Still to come: T4-M8, T5-M6 and M2R-M6 in Task 9; T5-M12, M2R-M7 and a third of M2R-M8 in Task 10; T4-M8 and M2R-M5 in Task 11. All are in those tasks' rows. The rest can be closed, including the croak at the moment of waking: it looks like a yawn, about once in 450 sleeps at normal speed.
+
+**Set aside by the reviewer, and the coordinator's ruling on each:**
+
+| Not judged | Ruling |
+|---|---|
+| The look on the real screen, and whether it takes the keyboard | R2, R8 and R10, after the owner is ready |
+| Closing the lid, locking, switching users, display sleep, battery use | Not tested in M3, and said so in the pull request. Display sleep and measuring belong to Tasks 11 and 12. |
+| Whether the startup setting survives an install | Asked before and after M3's install, now in the plan's R9 steps |
+| The real swap in Applications | Happens once, at the install the owner agrees to |
+| Drawing while a full-screen app covers the frog | Added to Task 11's row to decide |
+| A drag that starts during a jump | Task 9 (decision 16) |
+| Falling asleep during a video or call | As designed |

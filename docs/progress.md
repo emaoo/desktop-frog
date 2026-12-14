@@ -2,11 +2,11 @@
 
 ## Right now
 
-*Updated Dec 13, 19:25*
+*Updated Dec 13, 19:38*
 
-**Working on:** milestone 3, "A life of its own". Everything is built, reviewed, fixed and checked. Both apps are built. The checks on your screen couldn't run, because the permission card closed before anyone clicked it. The review of the whole milestone goes first instead.
+**Working on:** milestone 3, "A life of its own". The code is built and reviewed. The review of the whole milestone found no fault in the frog. It did find that the instructions for your two-hour session could have wasted your time. Those are corrected, and two small wording fixes are being made. Still missing: three checks on the real app.
 
-**Needs you:** nothing for now; use your Mac normally. After the review I'll ask you for about 25 minutes: one click on a permission card, then hands off. You said yes to the checks that use your screen, with Frog Dev and TextEdit only; Later I'll ask separately before installing anything.
+**Needs you:** nothing for now; use your Mac normally. When the fixes are checked, I'll ask whether you're at your Mac and ready for about 25 minutes: one click on a permission card, then hands off. Installing is a separate question, later.
 
 ### Milestone 3: A life of its own
 
@@ -17,8 +17,8 @@
 | ✅ | Task 7: priorities and the two sleeps | It notices when you leave, and moving the mouse doesn't end a nap. Built, reviewed, fixed and checked. |
 | ✅ | Task 8: connect it to the real frog | You can watch it live its day, sped up if you like. Built, reviewed, fixed and checked. |
 | ✅ | Installer and startup gaps | Safe to install. Built, reviewed, fixed twice and checked. |
-| 🔨 | **Checks on the real app** | Routine (R8), signing (R1), it runs (R2), never steals your keyboard (R10) |
-| ⬜ | Review of the whole milestone | |
+| 🔨 | **Review of the whole milestone** | No fault in the frog. Small fixes under way. |
+| ⛔ | Checks on the real app | Signing (R1) passed. Waiting for your permission card: it runs (R2), routine (R8), never steals your keyboard (R10). |
 | ⬜ | Pull request 3 | Yours to review and merge |
 | ⬜ | Your two-hour session (R9) | Only if you say yes |
 
@@ -62,9 +62,9 @@ States: `not started`, `building`, `in review`, `fixing`, `waiting for owner`, `
 | Task 7: Priorities, naps and away sleep | `m3-routine` | done | `07fd35c` | `ca59529` | 1 | Task 6 | – |
 | Task 8: Connect the brain to the frog | `m3-routine` | done | `95e56be` | `37bcd29` | 1 | Task 7 | – |
 | Installer and startup gaps | `m3-routine` | done | `6ecdad7` | `24cd1f3` | 2 | Task 8 | – |
-| M3 end steps 1–7 | `m3-routine` | building | `12e1635` | – | 0 | Tasks 6–8, installer and startup gaps | Step 1 done: app commit `3f8c45d`. Step 2: R1 passed; R2, R8 and R10 blocked, because the permission card went unanswered. Step 3, the milestone review, is done first (decision 32). Then step 2 again, after the owner says they're ready: the app evaluator, with `.superpowers/sdd/2026-12-12-desktop-frog/m3-evaluator-brief.md`. The owner said yes (Dec 13) to screen use for R2, R8 and R10, Frog Dev and TextEdit only; tell them in chat just before it starts. **Ask separately in chat** before installing or starting R9. M3's pull request repeats: if a monitor is unplugged and the frog is lost, choose Hide, then Show. Any agent using the screen: if the owner may have stopped it, close the app and ask (decision 9). |
+| M3 end steps 1–7 | `m3-routine` | building | `12e1635` | – | 0 | Tasks 6–8, installer and startup gaps | Step 1 done: app commit `3f8c45d`. Step 2: R1 passed; R2, R8 and R10 blocked, because the permission card went unanswered. Step 3, the milestone review, came first (decision 32): ready with fixes (M3R-I1, M1 to M8). Now: fix round 1 (builder: M3R-M4 and M8, then a re-check with the records), rebuild both apps, R1 again. Then step 2 again, after the owner says they're ready: a new app evaluator, with `.superpowers/sdd/2026-12-12-desktop-frog/m3-evaluator-brief.md`. The owner said yes (Dec 13) to screen use for R2, R8 and R10, Frog Dev and TextEdit only; but first **ask whether they're at the Mac and ready**: they must click Allow on the card before keeping hands off, and have no full-screen app in front. **Ask separately in chat** before installing or starting R9, and follow the plan's corrected R9 steps exactly: a break of 6 to 9 minutes, charger, lid open, a complete log path, any silence over about a minute looked into (decision 29), and the startup setting compared before and after (promised in M1). No log is ever committed. M3's pull request repeats: if a monitor is unplugged and the frog is lost, choose Hide, then Show. Any agent using the screen: if the owner may have stopped it, close the app and ask (decision 9). |
 | Task 9: Clicking and dragging | `m4-touch` | not started | – | – | 0 | M3 merged | **Include in its brief:** a way to move the window without a new picture (M2R-M6); test a window that changes while the picture doesn't (T5-M6); test lifts below 0 and the window's height at low lifts (T4-M8); even with no lift the jump window is 88 points tall, because of the heart; connect `AppController.clicked()`; decide what a drag that begins during a jump does (M3 decision 16) |
 | Task 10: Remembering its place | `m4-touch` | not started | – | – | 0 | Task 9 | **Include in its brief:** a Mac with no screen at launch, and what the menu says then (T5-M12); `screens` replaces `startingScreen` (M2R-M7); say what replaces `aVisibleFrogIsNotMovedWhenTheScreenChanges` (M2R-M8) |
-| Task 11: Unseen and still | `m4-touch` | not started | – | – | 0 | Task 10 | **Include in its brief:** keep the reasons for pausing apart (M2R-M5); hiding is already done (decision 5); test the two still pictures for Reduce Motion (T4-M8) |
+| Task 11: Unseen and still | `m4-touch` | not started | – | – | 0 | Task 10 | **Include in its brief:** keep the reasons for pausing apart (M2R-M5); hiding is already done (decision 5); test the two still pictures for Reduce Motion (T4-M8); **stopping the brain while hidden collides with M3** (M3R-M3): the log checker then misses "alive" lines after 62 s and refuses any new kind of line, `aHiddenFrogStaysHiddenWhateverIsPlayed` expects changes while hidden, and there is no reason for "shown again"; decide whether a frog covered by a full-screen app should stop drawing |
 | Task 12: Measuring and the final check | `m4-touch` | not started | – | – | 0 | Task 11 | – |
 | M4 end steps 1–7 | `m4-touch` | not started | – | – | 0 | Tasks 9–12 | – |

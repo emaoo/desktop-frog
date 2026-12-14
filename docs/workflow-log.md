@@ -117,7 +117,8 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 32 | 11:52 | Re-reviewer, installer and startup gaps | Sonnet | Only the fourteen fixes | All fixed, 2 new Minor | 35 | 117,000 | 18 |
 | | 19:07 | woken for fix round 2 | | Only the last two fixes | Both fixed, nothing new | 14 | 140,000 | 5 |
 | 33 | 19:15 | App evaluator, M3 | Opus | R1, R2, R8 and R10 on the real app | R1 passed; the rest **blocked**, no permission | 19 | 116,000 | 10 |
-| 34 | 19:25 | Milestone reviewer, M3 | Opus | The whole branch, the records, and every open finding | *Working* | | | |
+| 34 | 19:26 | Milestone reviewer, M3 | Opus | The whole branch, the records, and every open finding | **Ready with fixes:** 1 Important, 8 Minor | 41 | 260,000 | 11 |
+| 35 | 19:38 | Builder, M3 review fixes | Sonnet | Two unclear messages: the installer's and the log report's | *Working* | | | |
 
 ## Each subagent, explained
 
@@ -415,8 +416,18 @@ The tables above are a summary. This section says what each agent was asked, wha
 #### 34. M3 milestone reviewer
 
 - **Asked to:** review all of M3 at once: faults that show up only when the tasks meet, whether these records claim more than the evidence shows, and whether the app is ready for your two-hour session.
-- *Working.*
+- **Found no fault in the frog.** The important finding was in the coordinator's instructions for your two-hour session: a break longer than 10 minutes lets your Mac sleep, and then the session wouldn't have counted.
+- **How it found that:** it read your Mac's own power settings and imitated the Mac falling asleep during the break. Checking a plan against the real machine is something no test of the code would do.
+- **Also useful:** it went through every unfinished finding since M1 and checked whether the promised fixes had really been made. They had, but nine still looked unfinished in the records.
+- **Reported its own slips:** it ran the tests more often than it was allowed, and tidied up a shared temporary folder without first checking that every file was its own.
 - [Read the full transcript](../.superpowers/transcripts/34-m3-milestone-reviewer.md)
+
+#### 35. Builder for the milestone review's fixes
+
+- **Asked to:** make two messages clearer. The installer never said that it had worked, and one line in the log report didn't say what it counted.
+- **Why not the earlier builder:** it had already worked through three long stretches, and this is small enough to start fresh.
+- *Working.*
+- [Read the full transcript](../.superpowers/transcripts/35-m3-fixes-builder.md)
 
 ## Tools
 
