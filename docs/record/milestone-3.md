@@ -211,3 +211,20 @@ Both lessons are now in the rules every later reviewer gets.
 **Step 1, build (coordinator).** App commit `3f8c45d`. From a clean build: "Test run with 354 tests passed", "74 of 74 cases passed", both apps built and signed, and `check-app.sh` passed for Frog, Frog Dev and the saved copy, `build/milestones/M3/Frog.app`. No warnings. [Full output](../evidence/milestone-3/step-1-build-and-tests.txt).
 
 **Agent started: app evaluator** (Opus), at 19:14. Assignment: R1, R2, R8 and R10 on the real app, with the owner's permission for Frog Dev and TextEdit only. It may not read any builder's claims first.
+
+**Agent returned: app evaluator,** at 19:25. Result: **R1 passed. R2, R8 and R10 blocked.** It found no fault in the app, but it never got permission to see the screen. The card for Frog Dev and TextEdit closed without an answer, and the agent, as the tool requires, didn't ask again. [Evidence](../evidence/milestone-3/r8-routine.md).
+
+**Whose mistake:** the coordinator's. It told the owner to keep their hands off the mouse just before a card appeared that needed a click. Next time it asks first whether the owner is at the Mac and ready, and says that the click is the exception.
+
+**What did work, without the screen:** for 121 seconds at 60 times the speed, Frog Dev sat, worked, napped and croaked, fell asleep 5.2 and 5.7 seconds after the last input, and woke at most 0.6 seconds after new input, without a jump. One nap went on despite input. The checker found no rule broken. This doesn't replace R8: it was too short, the input was the owner's own, and nobody compared it with the screen.
+
+**Side effect:** a throwaway copy of the app, used only for asking permission, came to the front for about 3 seconds at 19:24 and switched the screen away from the owner's full-screen app.
+
+**Check (coordinator): two oddities it noticed.** Neither breaks a rule.
+
+- *A croak at the instant of waking.* The croak came due in the same one-second check in which the frog fell asleep, so it waited. At 60 times the speed that is fairly common; at normal speed the chance is well under 1 in 100 per nap. The design says a croak never happens during a sleep and doesn't say anything about this moment. The milestone reviewer is asked to judge it.
+- *"Away sleeps: 1" after two began.* The report counts an away sleep when it ends, and the app was closed during the second.
+
+**Decision by the coordinator**
+
+32. *The milestone review goes before the checks on the screen,* the other way round from the plan. Why: if the review changes the app, those checks must be done again, and they cost the owner 25 minutes each time. Nothing is skipped. If wrong: a fault found on the screen needs a second, short review of its fix, which the plan requires anyway.

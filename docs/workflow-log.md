@@ -26,8 +26,9 @@ Counts come from the saved session files, with duplicate entries removed. Tokens
 | Dec 13, 00:28 | `anthropic-skills:computer-use` | Agent 18, the M2 app evaluator | Looking at Frog Dev on the real screen | It worked in the background, with the one app the owner had allowed |
 | Dec 13, 05:51 | `superpowers:subagent-driven-development` | Coordinator, in a new conversation | The owner named it for M3, and the plan is built around it | The same loop as before. New this time: the standing rules for builders and reviewers are in two shared files, so every agent gets identical ones. |
 | Dec 13, 09:14 | `superpowers:systematic-debugging` | Agent 27, the Task 8 builder | Finding out why the test command stops early and still says it passed. The coordinator told it to, because this skill was missed twice before. | It reproduced the problem 6 times out of 6, traced it to a message macOS sends when a real menu closes, and tried one idea at a time. Its first fix wasn't enough (1 of 8 runs still stopped early), so it looked again instead of guessing. |
+| Dec 13, 19:15 | `anthropic-skills:computer-use` | Agent 33, the M3 app evaluator | Looking at Frog Dev on the real screen | It explains how to ask for permission, but the card went unanswered, so it couldn't be used |
 
-**Two subagents have loaded a skill:** agents 18 and 27. All the others got their rules in their assignments, mostly from the templates in `subagent-driven-development`. *This page first said that no subagent had. That was true when it was written, but it wasn't updated when agent 18 loaded one.*
+**Three subagents have loaded a skill:** agents 18, 27 and 33. All the others got their rules in their assignments, mostly from the templates in `subagent-driven-development`. *This page first said that no subagent had. That was true when it was written, but it wasn't updated when agent 18 loaded one.*
 
 **Skills that could have been used and weren't**
 
@@ -115,7 +116,7 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 31 | 11:11 | Reviewer, installer and startup gaps | Opus | Check against the assignment, then quality | **Needs fixes:** 5 Important, 9 Minor | 24 | 157,000 | 15 |
 | 32 | 11:52 | Re-reviewer, installer and startup gaps | Sonnet | Only the fourteen fixes | All fixed, 2 new Minor | 35 | 117,000 | 18 |
 | | 19:07 | woken for fix round 2 | | Only the last two fixes | Both fixed, nothing new | 14 | 140,000 | 5 |
-| 33 | 19:14 | App evaluator, M3 | Opus | R1, R2, R8 and R10 on the real app | *Working* | | | |
+| 33 | 19:15 | App evaluator, M3 | Opus | R1, R2, R8 and R10 on the real app | R1 passed; the rest **blocked**, no permission | 19 | 116,000 | 10 |
 
 ## Each subagent, explained
 
@@ -406,7 +407,8 @@ The tables above are a summary. This section says what each agent was asked, wha
 #### 33. M3 app evaluator
 
 - **Asked to:** judge the real app by running it and looking at it, without reading what any builder claims. It watches the frog's routine at 60 times the speed, checks that it falls asleep and wakes up on time, and types 500 characters to prove the frog never takes your keyboard.
-- *Working.*
+- **Couldn't finish:** the permission card closed before anyone clicked it. The coordinator had just asked you not to touch the mouse, so this was its mistake, not yours.
+- **What it did well:** it didn't look for a way around the missing permission. It reported those checks as blocked and kept what it could measure separate from what it couldn't.
 - [Read the full transcript](../.superpowers/transcripts/33-m3-app-evaluator.md)
 
 ## Tools
