@@ -75,11 +75,11 @@ Reviewed `b8f5371..37bcd29`. **All 20 fixed, nothing new broken.** The re-review
 
 | ID | Where | New finding, all Minor | State |
 |---|---|---|---|
-| T8R-M1 | `LogChecker` | A small "late" line can switch off one of the new rules. Only a made-up log can do this. | Given to the installer task |
-| T8R-M2 | Tests | An empty message crashes the test run instead of naming the failed test. It still counts as a failure. | Given to the installer task |
-| T8R-M3 | `scripts/test.sh` | "0 tests passed" would count as a pass | Given to the installer task |
-| T8R-M4 | `AppControllerTests` | A leftover function nothing uses | Given to the installer task |
-| T8R-M5 | `LogChecker` | Some long silences are either an honest stall or a fault, and the log can't tell which. The report doesn't mention them. | Given to the installer task: the report will show them |
+| T8R-M1 | `LogChecker` | A small "late" line can switch off one of the new rules. Only a made-up log can do this. | **Fixed** in `768ce67`, confirmed by the installer reviewer |
+| T8R-M2 | Tests | An empty message crashes the test run instead of naming the failed test. It still counts as a failure. | **Fixed** in `768ce67`, confirmed by the installer reviewer |
+| T8R-M3 | `scripts/test.sh` | "0 tests passed" would count as a pass | **Fixed** in `768ce67`, confirmed by the installer reviewer |
+| T8R-M4 | `AppControllerTests` | A leftover function nothing uses | **Fixed** in `768ce67`, confirmed by the installer reviewer |
+| T8R-M5 | `LogChecker` | Some long silences are either an honest stall or a fault, and the log can't tell which. The report doesn't mention them. | **Fixed** in `768ce67`, confirmed by the installer reviewer |
 
 ## Installer and startup gaps
 

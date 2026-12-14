@@ -117,6 +117,7 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 32 | 11:52 | Re-reviewer, installer and startup gaps | Sonnet | Only the fourteen fixes | All fixed, 2 new Minor | 35 | 117,000 | 18 |
 | | 19:07 | woken for fix round 2 | | Only the last two fixes | Both fixed, nothing new | 14 | 140,000 | 5 |
 | 33 | 19:15 | App evaluator, M3 | Opus | R1, R2, R8 and R10 on the real app | R1 passed; the rest **blocked**, no permission | 19 | 116,000 | 10 |
+| 34 | 19:25 | Milestone reviewer, M3 | Opus | The whole branch, the records, and every open finding | *Working* | | | |
 
 ## Each subagent, explained
 
@@ -410,6 +411,12 @@ The tables above are a summary. This section says what each agent was asked, wha
 - **Couldn't finish:** the permission card closed before anyone clicked it. The coordinator had just asked you not to touch the mouse, so this was its mistake, not yours.
 - **What it did well:** it didn't look for a way around the missing permission. It reported those checks as blocked and kept what it could measure separate from what it couldn't.
 - [Read the full transcript](../.superpowers/transcripts/33-m3-app-evaluator.md)
+
+#### 34. M3 milestone reviewer
+
+- **Asked to:** review all of M3 at once: faults that show up only when the tasks meet, whether these records claim more than the evidence shows, and whether the app is ready for your two-hour session.
+- *Working.*
+- [Read the full transcript](../.superpowers/transcripts/34-m3-milestone-reviewer.md)
 
 ## Tools
 

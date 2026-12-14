@@ -228,3 +228,5 @@ Both lessons are now in the rules every later reviewer gets.
 **Decision by the coordinator**
 
 32. *The milestone review goes before the checks on the screen,* the other way round from the plan. Why: if the review changes the app, those checks must be done again, and they cost the owner 25 minutes each time. Nothing is skipped. If wrong: a fault found on the screen needs a second, short review of its fix, which the plan requires anyway.
+
+**Agent started: milestone reviewer** (Opus), at 19:25. Assignment: the whole branch, how the parts fit together, the records, every finding still open in any milestone, and whether the build is ready for the owner's two-hour session.
