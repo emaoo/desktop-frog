@@ -201,3 +201,7 @@ Both lessons are now in the rules every later reviewer gets.
 **Check (coordinator):** on `24cd1f3`, `scripts/test.sh` printed "Test run with 354 tests passed" and `scripts/test-install.sh` "74 of 74 cases passed", both with exit code 0. The owner's Frog is unchanged and not running.
 
 **Installer re-reviewer woken** at 19:07 to check only these two fixes. Why not a new agent: it built none of this, it found both problems, and it can repeat its own tests.
+
+**Installer re-reviewer returned from fix round 2.** Result: both fixed, nothing new broken. One remark: if the Mac ever gave a new app the same identity on disk as a deleted one, the installer would mistake it for its own. The Mac's file system doesn't reuse those numbers quickly. Accepted.
+
+**Installer and startup gaps done**, after two fix rounds. Reviewed up to `24cd1f3`. T1-M3, T1-M8, MR-M3 and T3-M4 are closed.

@@ -10,7 +10,7 @@ Every finding, and what happened to it. C is Critical, I is Important, M is Mino
 | T1-I2 | `install.sh` | Deletes the working app before the new one is known to be good. A failed copy, the same path for source and destination, or a badly signed build each leave the owner with no working app. First two reproduced by the reviewer. | **Fixed** in `c2a48e8`, confirmed by a new reviewer |
 | T1-M1 | `check-app.sh` | An empty commit argument silently skips the commit check | **Fixed** in `c2a48e8`, confirmed by a new reviewer |
 | T1-M2 | `build-app.sh` | If `git status` fails, the build is stamped as clean | **Fixed** in `c2a48e8`, confirmed by a new reviewer |
-| T1-M3 | `install.sh` | A running Frog whose app was deleted from disk isn't found or stopped | Deferred: before M3's install |
+| T1-M3 | `install.sh` | A running Frog whose app was deleted from disk isn't found or stopped | Fixed in M3, see the M3 review file |
 | T1-M4 | `build-app.sh` | A failure other than signing leaves a half-made app in `build/` | Closed: the checks and the installer reject a half-made app |
 | T1-M5 | `LaunchOptionsTests` | No test for `--pose-sheet` or `--check-log`, or for their failing exit code | **Closed** in M2: tested in Tasks 4 and 5 |
 | T1-M6 | `LaunchOptions` | `--log --check-log` takes the second option as the log's path | **Fixed** in M2, Task 5 (`e47b47f`) |
@@ -22,7 +22,7 @@ Also noted, not a code fix: the report doesn't show the failing test being seen 
 
 | ID | Where | Finding | State |
 |---|---|---|---|
-| T1-M8 | `install.sh` | If putting the old app back ever failed, the script wouldn't say where it had kept it (a hidden `.Frog-previous-…` folder in Applications) | Deferred: before M3's install |
+| T1-M8 | `install.sh` | If putting the old app back ever failed, the script wouldn't say where it had kept it (a hidden `.Frog-previous-…` folder in Applications) | Fixed in M3, see the M3 review file |
 
 The re-reviewer judged the fixes by reading the code and the builder's saved output. It ran nothing itself.
 
@@ -43,7 +43,7 @@ Questions it left for the real screen: is the frog visible on a normal desktop, 
 | T3-M1 | `FrogMenuTests` | Hide and Quit can be swapped and all tests still pass. The tests also bypass AppKit's way of choosing a menu item, which works reliably if the application object is created first (10 of 10 runs). | **Fixed** in `39417e8`, confirmed by a new reviewer |
 | T3-M2 | `AppControllerTests` | Hiding is checked by the app's own flag, not by whether the window is gone | Raised to **Important** by the milestone reviewer, as MR-I1. It was first deferred on the promise that the app evaluator would check it on screen. That didn't happen. |
 | T3-M3 | `FrogMenu` | A rounding mistake draws the menu bar icon one pixel row too tall | **Fixed** in `39417e8`, confirmed by a new reviewer |
-| T3-M4 | `FrogMenu` | If macOS refuses a startup change, the owner sees only that the checkmark didn't change | Deferred: before M3's install |
+| T3-M4 | `FrogMenu` | If macOS refuses a startup change, the owner sees only that the checkmark didn't change | Fixed in M3, see the M3 review file |
 | T3-M5 | `AppControllerTests` | One test briefly shows a real frog on the screen | Deferred to Task 8 |
 
 On the builder's four concerns: the filled icon is acceptable, and the owner should judge its look; `@MainActor` is right; the other two are T3-M1 and T3-I1.

@@ -103,5 +103,7 @@ Reviewed `f8e6702..d771098`. **All 14 fixed.** It placed single interruptions be
 
 | ID | Where | New finding, both Minor | State |
 |---|---|---|---|
-| IG-R1 | `install.sh` | The command for getting the old Frog back is printed with a full stop after it, so pasting it gives the wrong name | In fix round 2 |
-| IG-R2 | `install.sh` | If two installs run at the very same moment, one can delete the app the other just installed. The old Frog comes back. | In fix round 2 |
+| IG-R1 | `install.sh` | The command for getting the old Frog back is printed with a full stop after it, so pasting it gives the wrong name | Fixed in round 2, confirmed |
+| IG-R2 | `install.sh` | If two installs run at the very same moment, one can delete the app the other just installed. The old Frog comes back. | Fixed in round 2, confirmed |
+
+**Fix round 2,** `d7561e4..24cd1f3`: both fixed, nothing new broken. The re-reviewer pasted the printed command and ran it, also with awkward folder names, and got the old Frog back every time.
