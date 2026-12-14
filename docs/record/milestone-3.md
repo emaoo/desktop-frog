@@ -205,3 +205,9 @@ Both lessons are now in the rules every later reviewer gets.
 **Installer re-reviewer returned from fix round 2.** Result: both fixed, nothing new broken. One remark: if the Mac ever gave a new app the same identity on disk as a deleted one, the installer would mistake it for its own. The Mac's file system doesn't reuse those numbers quickly. Accepted.
 
 **Installer and startup gaps done**, after two fix rounds. Reviewed up to `24cd1f3`. T1-M3, T1-M8, MR-M3 and T3-M4 are closed.
+
+## End steps
+
+**Step 1, build (coordinator).** App commit `3f8c45d`. From a clean build: "Test run with 354 tests passed", "74 of 74 cases passed", both apps built and signed, and `check-app.sh` passed for Frog, Frog Dev and the saved copy, `build/milestones/M3/Frog.app`. No warnings. [Full output](../evidence/milestone-3/step-1-build-and-tests.txt).
+
+**Agent started: app evaluator** (Opus), at 19:14. Assignment: R1, R2, R8 and R10 on the real app, with the owner's permission for Frog Dev and TextEdit only. It may not read any builder's claims first.

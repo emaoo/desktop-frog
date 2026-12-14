@@ -115,6 +115,7 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 31 | 11:11 | Reviewer, installer and startup gaps | Opus | Check against the assignment, then quality | **Needs fixes:** 5 Important, 9 Minor | 24 | 157,000 | 15 |
 | 32 | 11:52 | Re-reviewer, installer and startup gaps | Sonnet | Only the fourteen fixes | All fixed, 2 new Minor | 35 | 117,000 | 18 |
 | | 19:07 | woken for fix round 2 | | Only the last two fixes | Both fixed, nothing new | 14 | 140,000 | 5 |
+| 33 | 19:14 | App evaluator, M3 | Opus | R1, R2, R8 and R10 on the real app | *Working* | | | |
 
 ## Each subagent, explained
 
@@ -401,6 +402,12 @@ The tables above are a summary. This section says what each agent was asked, wha
 - **Honest about a gap:** one kind of interruption couldn't be tried on the script's first lines, and it says so.
 - **Woken once more** to check the last two fixes. It pasted the printed command and ran it, as you would, and the old Frog came back every time. It also said plainly when one odd result came from its own experiment and not from the fix.
 - [Read the full transcript](../.superpowers/transcripts/32-installer-re-reviewer.md)
+
+#### 33. M3 app evaluator
+
+- **Asked to:** judge the real app by running it and looking at it, without reading what any builder claims. It watches the frog's routine at 60 times the speed, checks that it falls asleep and wakes up on time, and types 500 characters to prove the frog never takes your keyboard.
+- *Working.*
+- [Read the full transcript](../.superpowers/transcripts/33-m3-app-evaluator.md)
 
 ## Tools
 
