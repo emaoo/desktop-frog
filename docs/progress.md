@@ -2,11 +2,11 @@
 
 ## Right now
 
-*Updated Dec 13, 12:11*
+*Updated Dec 13, 19:01*
 
 **Working on:** milestone 3, "A life of its own". All three building tasks are done: the frog now lives by itself. The installer and startup fixes are built and reviewed. The review found rare cases where the installer could still lose your old Frog or say something untrue, so those were fixed and checked. Two small leftovers are being fixed now: fix round 2 of 5.
 
-**Needs you:** one answer in chat: may I use your screen for the checks on the real app, with Frog Dev and TextEdit only? Later I'll ask separately before installing anything.
+**Needs you:** nothing right now. You said yes to the checks that use your screen, with Frog Dev and TextEdit only; I'll tell you in chat just before they start. Later I'll ask separately before installing anything.
 
 ### Milestone 3: A life of its own
 

@@ -174,7 +174,7 @@ Both lessons are now in the rules every later reviewer gets.
 
 **Fix round 1 of 5 started for the installer and startup gaps,** at 11:27. The same builder was woken with the findings word for word.
 
-**Asked the owner in chat,** at 11:12, for permission to use the screen for R2, R8 and R10. No answer yet; nothing that uses the screen starts without one.
+**Asked the owner in chat,** at 11:12, for permission to use the screen for R2, R8 and R10. Nothing that uses the screen starts without an answer.
 
 **Builder returned from fix round 1 of the installer and startup gaps,** at 11:52. Commits `6ec4bec` (the installer) and `d771098` (the menu). Claimed: 354 of 354 tests and 71 of 71 installer cases pass, the latter three times in a row. Two interruptions a fraction of a thousandth of a second apart lost the app in 4 of 60 tries with the old installer and in none of 260 with the new one.
 
@@ -189,3 +189,9 @@ Both lessons are now in the rules every later reviewer gets.
 31. *Both Minor findings are fixed before the owner is asked to install.* Why: the first one breaks the instruction the owner would need on the worst day. The re-reviewer's idea for the second wouldn't work, because the other install deletes the very file it would look for, so the builder is asked to compare the app's identity on disk. If wrong: one more short round.
 
 **Fix round 2 of 5 started for the installer and startup gaps,** at 12:11, with the same builder.
+
+**The owner said yes, in chat at about 12:12,** to the checks that use their screen: Frog Dev and TextEdit only. This doesn't cover installing.
+
+**Builder cut off at 12:13** by the owner's usage limit. Work stopped until the owner continued it at 19:01. The coordinator checked before going on: one file changed and not committed (three new tests in `scripts/test-install.sh`), nothing left running, and the owner's Frog the same as before. It read the builder's two commands since it was woken: only the assigned work, inside its temporary folder.
+
+**Builder woken at 19:01** to carry on from those tests.
