@@ -118,7 +118,8 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | | 19:07 | woken for fix round 2 | | Only the last two fixes | Both fixed, nothing new | 14 | 140,000 | 5 |
 | 33 | 19:15 | App evaluator, M3 | Opus | R1, R2, R8 and R10 on the real app | R1 passed; the rest **blocked**, no permission | 19 | 116,000 | 10 |
 | 34 | 19:26 | Milestone reviewer, M3 | Opus | The whole branch, the records, and every open finding | **Ready with fixes:** 1 Important, 8 Minor | 41 | 260,000 | 11 |
-| 35 | 19:38 | Builder, M3 review fixes | Sonnet | Two unclear messages: the installer's and the log report's | *Working* | | | |
+| 35 | 19:38 | Builder, M3 review fixes | Sonnet | Two unclear messages: the installer's and the log report's | Done, one small concern | 33 | 117,000 | 15 |
+| 36 | 19:55 | Re-checker, M3 review fixes | Sonnet | The two messages, and the coordinator's corrections to the records | *Working* | | | |
 
 ## Each subagent, explained
 
@@ -426,8 +427,16 @@ The tables above are a summary. This section says what each agent was asked, wha
 
 - **Asked to:** make two messages clearer. The installer never said that it had worked, and one line in the log report didn't say what it counted.
 - **Why not the earlier builder:** it had already worked through three long stretches, and this is small enough to start fresh.
-- *Working.*
+- **Did:** the installer's last line now says that the new Frog is in place, and reminds you to open Frog again if it had to be stopped. The log report now says "Away sleeps ended by the owner's return".
+- **Told on itself:** it once undid its own unsaved change by accident while testing, and redid it. It also named one safety line that no test covers.
 - [Read the full transcript](../.superpowers/transcripts/35-m3-fixes-builder.md)
+
+#### 36. Re-checker for the milestone review's fixes
+
+- **Asked to:** check all nine fixes, also the ones the coordinator made to the plan and the records. It compares what they say with the commits, your Mac's settings and the code.
+- **Why it matters that it's someone else:** the coordinator wrote those corrections, so the coordinator shouldn't be the one to judge them.
+- *Working.*
+- [Read the full transcript](../.superpowers/transcripts/36-m3-fixes-re-checker.md)
 
 ## Tools
 

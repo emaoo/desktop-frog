@@ -248,3 +248,9 @@ Both lessons are now in the rules every later reviewer gets.
 **Records corrected by the coordinator:** the R9 steps in the plan, Task 11's row, nine old findings that were finished but didn't say so, and "everything is checked", which claimed too much.
 
 **Agent started: builder for the review's fixes** (Sonnet), at 19:38. Assignment: only M3R-M4 and M3R-M8. The coordinator wrote the corrections to the records itself, so a new agent checks those together with the builder's work.
+
+**Agent returned: builder for the review's fixes,** at 19:53. Commits `19fe724` (the log report's line) and `e5a3cf6` (the installer's last line). Claimed: 355 of 355 tests and 75 of 75 installer cases pass. Its concern: no test covers one small safety line, for a terminal that disappears while the last message is printed. Accepted: a test covers the result that matters, that the install still counts as done.
+
+**Check (coordinator):** on `e5a3cf6`, "Test run with 355 tests passed" and "75 of 75 cases passed", both with exit code 0. The owner's Frog is unchanged and not running.
+
+**Agent started: re-checker** (Sonnet), at 19:55. Assignment: all nine findings of the milestone review, including the coordinator's own corrections to the plan and the records.
