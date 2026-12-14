@@ -256,3 +256,7 @@ Both lessons are now in the rules every later reviewer gets.
 **Agent started: re-checker** (Sonnet), at 19:55. Assignment: all nine findings of the milestone review, including the coordinator's own corrections to the plan and the records.
 
 **Agent returned: re-checker.** Result: all nine settled, nothing new broken, five small wording points. The coordinator corrected those. **Milestone review done**, after one fix round.
+
+**Step 1 again, build (coordinator).** New app commit `f4632d4`, because the review's fixes changed the app and the installer. From a clean build: "Test run with 355 tests passed", "75 of 75 cases passed", both apps built and signed, and `check-app.sh` passed for Frog, Frog Dev and the saved copy. No warnings. [Full output](../evidence/milestone-3/step-1-build-and-tests.txt). R1 is run again on this build by the evaluator.
+
+**Asked the owner in chat,** at 20:02, whether they are at the Mac and ready for R2, R8 and R10.

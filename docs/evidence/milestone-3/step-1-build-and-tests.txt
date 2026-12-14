@@ -1,379 +1,479 @@
 # Milestone 3, step 1: clean build, tests, installer tests and app checks, complete and unfiltered
-App commit: 3f8c45db4740b12d63569d657ea111dc3609643b
-Sun Dec 13 19:12:30 PST 2026
+# Second build, after the milestone review. The first, 3f8c45d, is in this file's git history.
+App commit: f4632d40a97238e6127d718070d96d9661ec05f7
+Sun Dec 13 19:59:44 PST 2026
 
 $ scripts/test.sh
 Building for debugging...
 [0/18] /Users/eileenmao/Desktop/projects/desktop_pet/.build/arm64-apple-macosx/debug/FrogPackageTests.derived/runner.swift
 [1/18] Write sources
-[9/18] Write Frog-entitlement.plist
+[8/18] Write Frog-entitlement.plist
 [10/18] Write sources
 [12/18] Write swift-version--1AB21518FC5DEDBE.txt
-[14/29] Compiling FrogBrain ActivityMeter.swift
-[15/29] Emitting module FrogBrain
-[16/29] Compiling FrogBrain Brain.swift
-[17/29] Compiling FrogBrain Activity.swift
-[18/29] Compiling FrogBrain Timings.swift
-[19/29] Compiling FrogBrain SeededRandom.swift
-[20/29] Emitting module FrogArt
-[21/29] Compiling FrogArt Sprites.swift
-[22/29] Compiling FrogArt Frame.swift
-[23/29] Compiling FrogArt PoseSheet.swift
-[24/29] Compiling FrogArt Animator.swift
-[25/46] Emitting module FrogArtTests
+[14/29] Compiling FrogBrain Activity.swift
+[15/29] Compiling FrogBrain Timings.swift
+[16/29] Compiling FrogBrain SeededRandom.swift
+[17/29] Compiling FrogBrain Brain.swift
+[18/29] Compiling FrogBrain ActivityMeter.swift
+[19/29] Emitting module FrogBrain
+[20/29] Compiling FrogArt Frame.swift
+[21/29] Compiling FrogArt PoseSheet.swift
+[22/29] Compiling FrogArt Sprites.swift
+[23/29] Compiling FrogArt Animator.swift
+[24/29] Emitting module FrogArt
+[25/46] Compiling FrogArtTests SpritesTests.swift
 [26/46] Compiling FrogArtTests PoseSheetTests.swift
-[27/46] Compiling FrogArtTests SpritesTests.swift
+[27/46] Emitting module FrogArtTests
 [28/46] Compiling FrogArtTests AnimatorTests.swift
-[29/46] Compiling FrogBrainTests BrainInputReportTests.swift
-[30/46] Compiling FrogBrainTests BrainRoutineTests.swift
-[31/46] Compiling FrogBrainTests BrainLifetimeTests.swift
-[32/46] Compiling FrogBrainTests ActivityMeterTests.swift
-[33/46] Emitting module FrogBrainTests
-[34/46] Compiling FrogBrainTests BrainPriorityTests.swift
-[35/46] Compiling FrogBrainTests BrainDriver.swift
-[36/46] Compiling FrogBody PoseForActivity.swift
-[37/46] Compiling FrogBody Placement.swift
-[38/46] Compiling FrogBody FrogPlayer.swift
-[39/46] Compiling FrogBody FrogView.swift
-[40/46] Emitting module FrogBody
-[41/46] Compiling FrogBody FrogPanel.swift
+[29/46] Compiling FrogBrainTests BrainPriorityTests.swift
+[30/46] Compiling FrogBrainTests ActivityMeterTests.swift
+[31/46] Compiling FrogBrainTests BrainDriver.swift
+[32/46] Emitting module FrogBrainTests
+[33/46] Compiling FrogBrainTests BrainInputReportTests.swift
+[34/46] Compiling FrogBrainTests BrainRoutineTests.swift
+[35/46] Compiling FrogBrainTests BrainLifetimeTests.swift
+[36/46] Compiling FrogBody FrogPlayer.swift
+[37/46] Emitting module FrogBody
+[38/46] Compiling FrogBody PoseForActivity.swift
+[39/46] Compiling FrogBody FrogPanel.swift
+[40/46] Compiling FrogBody Placement.swift
+[41/46] Compiling FrogBody FrogView.swift
 [42/63] Compiling FrogApp PoseDemo.swift
 [43/64] Compiling FrogApp Routine.swift
-[44/64] Compiling FrogApp EventLog.swift
-[45/64] Compiling FrogBodyTests FrogPanelTests.swift
+[44/64] Compiling FrogApp LoginItem.swift
+[45/64] Compiling FrogBodyTests FrogViewTests.swift
 [46/64] Compiling FrogBodyTests PoseForActivityTests.swift
 [47/64] Compiling FrogBodyTests PlacementTests.swift
-[48/64] Compiling FrogApp InputReader.swift
-[49/64] Compiling FrogApp FrogMenu.swift
-[50/64] Compiling FrogApp LaunchOptions.swift
-[51/64] Compiling FrogApp AppController.swift
-[52/64] Compiling FrogApp AppParts.swift
-[53/64] Compiling FrogApp LogChecker.swift
-[54/64] Compiling FrogApp LoginItem.swift
+[48/64] Compiling FrogApp FrogMenu.swift
+[49/64] Emitting module FrogApp
+[50/64] Compiling FrogApp AppController.swift
+[51/64] Compiling FrogApp AppParts.swift
+[52/64] Compiling FrogApp EventLog.swift
+[53/64] Compiling FrogApp InputReader.swift
+[54/64] Compiling FrogApp LogChecker.swift
 [55/64] Compiling FrogApp Launcher.swift
-[56/64] Emitting module FrogApp
+[56/64] Compiling FrogApp LaunchOptions.swift
 [57/79] Compiling Frog main.swift
 [58/79] Emitting module Frog
 [58/79] Write Objects.LinkFileList
 [59/79] Linking Frog
 [60/79] Applying Frog
-[62/79] Compiling FrogBodyTests FrogPlayerTests.swift
-[63/79] Emitting module FrogBodyTests
-[64/79] Compiling FrogBodyTests FrogViewTests.swift
-[65/79] Emitting module FrogAppTests
-[66/79] Compiling FrogAppTests EventLogTests.swift
-[67/79] Compiling FrogAppTests Fakes.swift
-[68/80] Compiling FrogAppTests LaunchOptionsTests.swift
-[69/80] Compiling FrogAppTests PoseDemoTests.swift
-[70/80] Compiling FrogAppTests LoginItemTests.swift
-[71/80] Compiling FrogAppTests LifeTests.swift
-[72/80] Compiling FrogAppTests LauncherTests.swift
-[73/80] Compiling FrogAppTests LogCheckerTests.swift
-[74/80] Compiling FrogAppTests FrogMenuTests.swift
-[75/80] Compiling FrogAppTests InputReaderTests.swift
-[76/80] Compiling FrogAppTests AppControllerTests.swift
-[77/80] Compiling FrogAppTests AppPartsTests.swift
+[62/79] Compiling FrogAppTests PoseDemoTests.swift
+[63/79] Compiling FrogAppTests LoginItemTests.swift
+[64/80] Emitting module FrogBodyTests
+[65/80] Compiling FrogBodyTests FrogPanelTests.swift
+[66/80] Compiling FrogBodyTests FrogPlayerTests.swift
+[67/80] Compiling FrogAppTests AppControllerTests.swift
+[68/80] Compiling FrogAppTests AppPartsTests.swift
+[69/80] Compiling FrogAppTests LifeTests.swift
+[70/80] Compiling FrogAppTests LaunchOptionsTests.swift
+[71/80] Compiling FrogAppTests EventLogTests.swift
+[72/80] Compiling FrogAppTests Fakes.swift
+[73/80] Compiling FrogAppTests FrogMenuTests.swift
+[74/80] Compiling FrogAppTests InputReaderTests.swift
+[75/80] Emitting module FrogAppTests
+[76/80] Compiling FrogAppTests LauncherTests.swift
+[77/80] Compiling FrogAppTests LogCheckerTests.swift
 [78/80] Compiling FrogAppTests RoutineTests.swift
-[79/82] Emitting module FrogPackageTests
-[80/82] Compiling FrogPackageTests runner.swift
+[79/82] Compiling FrogPackageTests runner.swift
+[80/82] Emitting module FrogPackageTests
 [80/82] Write Objects.LinkFileList
 [81/82] Linking FrogPackageTests
-Build complete! (35.66s)
+Build complete! (32.93s)
 ◇ Test run started.
 ↳ Testing Library Version: 124.4
 ↳ Target Platform: arm64e-apple-macos14.0
-◇ Suite ActivityMeterTests started.
-◇ Suite BrainPriorityTests started.
-◇ Suite SeededRandomTests started.
 ◇ Suite BrainRoutineTests started.
-◇ Suite TimingsTests started.
+◇ Suite SeededRandomTests started.
+◇ Suite ActivityMeterTests started.
 ◇ Suite BrainInputReportTests started.
-◇ Test aClickAfterAStallAndTheChecksOwnLateLineAfterItStillPass() started.
-◇ Test anActionAlreadyQueuedWhenItIsCancelledNeverRuns() started.
-◇ Test aLateLineMovesTheCroakUpperLimitAndACroakIsCountedInTheReport() started.
-◇ Suite BrainLifetimeTests started.
-◇ Test theLiveScheduleFiresOnceAndNotEarly() started.
-◇ Test timeUpNeverPicksTheSameActivity() started.
-◇ Test poseSheetReportsAFileItCannotWrite() started.
-◇ Test theLiveScheduleKeepsWorkingWhileAMenuIsOpen() started.
-◇ Test theFrogNeverTakesTheKeyboard() started.
-◇ Test checkLogOnDamagedEmptyAndCutOffFilesNeverCrashes() started.
-◇ Test aChangeLineMissingAFieldIsUnreadable() started.
-◇ Test theLiveScheduleIsPreciseEnoughForThirtyRedrawsASecond() started.
-◇ Test anUnreadableLineIsBlamedOnceNotForTheActivityItMayHaveCutInTwo() started.
-◇ Test theWholeCheckLogRunPrintsTheReportOnStandardOutputAndReturnsTheCode() started.
-◇ Test severalLateLinesCountTheLargestNotTheSum() started.
-◇ Test showPoseRejectsAnyOtherName(_:) started.
-◇ Test menuHasThreeItemsInOrder() started.
-◇ Test theQuietPosesTellTheTruthAboutWhenTheyChange() started.
-◇ Test theWindowKeepsItsFeetStillWhenItsSizeChanges() started.
-◇ Test theLogAddsToAnExistingFile() started.
-◇ Test jumpPositions() started.
-◇ Test needsApprovalOpensSettings() started.
-◇ Test notAvailableInTheDevelopmentCopy() started.
-◇ Test croaksAreCountedInTheSummary() started.
-◇ Test reopeningShowsAHiddenFrog() started.
-◇ Test windowMovesButTheBodyDoesNot() started.
-◇ Test jumpBoundariesAreReachedHalfAMicrosecondEarly() started.
-◇ Test aJumpThatEndedLateLeavesTheNextAwaySleepLateByThatMuchAndNoMore() started.
-◇ Test theMenuBarIconIsConnectedToOurMenuAndOpeningItAsksTheSystem() started.
-◇ Test boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:) started.
-◇ Test theNoteGoesAwayWhenTheRealSettingChangedSinceTheRefusal(startsOn:) started.
-◇ Test theFromMustBeWhatTheFrogWasDoing() started.
-◇ Test laterLinesThatAreNotChangesStillShowHowLongTheActivityRan() started.
-◇ Test typingHandsSwapEveryQuarterSecond() started.
-◇ Test anUnreadableLineDoesNotHideARealViolation() started.
-◇ Test aDragBeginsWithTheHandAndEndsWithADrop() started.
-◇ Test zsAppearOneByOne() started.
-◇ Test aNapMayEndByTimeUpOrAFiveMinuteSilenceOrTheOwnersHandOrAWake() started.
-◇ Test aMacWakeMakesTheFrogSitEvenIfItAlreadySatAndIsLogged() started.
-◇ Test aJumpStillGoingOnAtTheLastLineIsAViolationWhenItIsTooLong() started.
-◇ Test iconCoversExactlyTheArtRows() started.
-◇ Test readsSpeedAndLog() started.
-◇ Test theHeartRisesIntoPlaceThenGoes() started.
-◇ Test aReadingThatMakesNoSenseIsClampedBeforeTheBrainAndTheLogSeeIt() started.
-◇ Test dangling() started.
-◇ Test croakPuffsTheThroatOnOffOn() started.
-◇ Test theCheckReadsInputOnceASecondAndNotBefore() started.
-◇ Test rejectsBadOptions(_:) started.
-◇ Test aRefusedTurnOnSaysSoWhenTheMenuNextOpensAndTheCheckmarkStaysOff() started.
-◇ Test unpausingRedrawsEvenWhenThePictureIsTheSame() started.
-◇ Test samePoseDoesNotRestart() started.
-◇ Test pausingMidJumpThenResumingShowsTheCurrentMoment() started.
-◇ Test aRefusalThatLeavesTheSystemSayingApprovalOrUnavailableKeepsThatTitleNotTheNote(approval:) started.
-◇ Test drawingNeverPutsTheWindowOnScreenButShowingDoes() started.
-◇ Test aJumpEndsOnlyWhenItIsOver() started.
-◇ Test anAwaySleepMustEndWithinTwoSecondsOfInput() started.
-◇ Test nextChangeIsNeverLate(_:) started.
-◇ Test aLateLineExcusesNoReason() started.
-◇ Test unpausingDrawsOnce() started.
-◇ Test jumpOnScreen() started.
-◇ Test windowStaysClose(_:) started.
-◇ Test sleepingAndDanglingJustPlay() started.
-◇ Test anImpossibleLateLineExcusesNothing() started.
-◇ Test everyCharacterHasAColor() started.
-◇ Test aStillJumpShowsTheHeartAndHappyFaceForItsWholeLength() started.
-◇ Test maxLiftShapesTheWholeJump() started.
-◇ Test otherWaitsCarryTheirTolerance() started.
-◇ Test theSilenceLimitIsInRealSecondsAtAnySpeed() started.
-◇ Test stillMeansStill(_:) started.
-◇ Test aSecondBeganIsAViolation() started.
-◇ Test theLiveAppLogStartsWithTheCommitAndUsesTheAnimationClock() started.
-◇ Test everyWaitDuringAJumpIsStrict() started.
-◇ Test idleSpriteIsTwentyByFourteen() started.
-◇ Test aWaitMayRunLateByATenthOfItSelfAndNeverMoreThanATenthOfASecond() started.
-◇ Test showPoseHoldsThatPoseOnTheRealWindow() started.
-◇ Test onlyTheLastRunIsChecked() started.
-◇ Test blinkCroakAndSwapBoundariesAreReachedHalfAMicrosecondEarly() started.
-◇ Test frameBoundsCoverEveryLayer() started.
-◇ Test poseSheetHasTheRightSizeAndEveryKindOfPicture() started.
-◇ Test checkmarkFollowsTheRealSetting() started.
-◇ Test jumpEndpoints() started.
-◇ Test drawsEveryArtPixelRightWayUpAndSharp(scale:) started.
-◇ Test bothSleepsLookTheSame() started.
-◇ Test blinkShutsTheEyesForTheBlinkLength() started.
-◇ Test numbersReadBackAsTheSameNumber() started.
-◇ Test colorsMatchTheReferenceBothWays() started.
-◇ Test checkLogOnAFileItCannotReadExitsTwoWithAReadableMessage() started.
-◇ Test aLateGapMayBeAsLongAsTheTimeSinceTheLastCheckLine() started.
-◇ Test everyActivityHasItsPose() started.
-◇ Test jumpLengthsAgree() started.
-◇ Test stillShowsOnePictureAndNoTimers() started.
-◇ Test oneActionAtATime() started.
-◇ Test bodyNeverShifts(_:) started.
-◇ Test newPoseRestarts() started.
-◇ Test startsBesideARightDock() started.
-◇ Test everyLineFromOneClickOrWakeHasTheSameTimeEvenWhenTheClockMovesWhileItWorks() started.
-◇ Test theReportSaysHowLongTheLogWasQuietAtTheEndFromTheLastLineOnlyACheckAClickOrAWakeWrites() started.
-◇ Test startsAboveABottomDock() started.
-◇ Test allGridsMatchTheReference() started.
-◇ Test pausedDrawsNothing() started.
-◇ Test laptopBlinksAndCroaksToo() started.
-◇ Test airborneCadence() started.
-◇ Test failureLeavesItOff() started.
-◇ Test blinkPlaysOnceThenStops() started.
-◇ Test startsOnTheBottomEdgeWithALeftOrHiddenDock() started.
-◇ Test aFrogThatIgnoresTheFiveMinuteRuleDoesNotPass() started.
-◇ Test poseSheetPicturesAreTheRightWayUpAndNotMirrored() started.
-◇ Test aLogWithoutAStartedLineIsNotAPass() started.
-◇ Test croakPlaysItsPhases() started.
-◇ Test sleepingFrogBreathesEvery1_7Seconds() started.
-◇ Test aRunThatDoesNotBeginSittingIsAViolation(activity:) started.
-◇ Test sittingBlinksEveryFourSecondsAndCroaksEveryTen() started.
-◇ Test unchangedFrameIsNotRedrawn() started.
-◇ Test windowChangesWithThePicture() started.
-◇ Test aLateLineNeverMovesALowerLimit() started.
-◇ Test aBlinkDoesNotCarryOverToANewPose() started.
-◇ Test anOptionNameIsNotAValue(_:) started.
-◇ Test theRoutineBeginsSittingAndSaysSo() started.
-◇ Test choosingTurnsTheSettingOnThenOff() started.
-◇ Test numbersInDetailsReadBackAsTheSameNumberToo() started.
-◇ Test theFiveMinuteRuleWaitsOneCheckAfterAJumpEndsAndNoLonger() started.
-◇ Test aJumpNotCausedByAClickIsAViolation() started.
-◇ Test aLateLineNeedsAGap() started.
-◇ Test noLogPathWritesNothing() started.
-◇ Test aCancelledActionNeverFires() started.
-◇ Test croaksLessThanTheLowerLimitOfAwakeTimeApartAreViolations() started.
-◇ Test becomingActiveIsLogged() started.
-◇ Test checkLogOnABadLogExitsOneAndNamesTheLine() started.
-◇ Test aCroakIsFineWhenSittingOrAtTheLaptopAndWrongAsleepOrInTheAir() started.
-◇ Test aRefusalThatLeavesTheSettingAsItWasStillSaysSoEvenIfItIsAskedAgainAndWorks() started.
-◇ Test aBeganLineBeforeTheLastStartedDoesNotCount() started.
-◇ Test awaySleepStartsAfter300To302SecondsWithoutInput(from:) started.
-◇ Test awaySleepMayLastForever() started.
-◇ Test anAwaySleepCannotClaimMoreIdleTimeThanHasPassedSinceTheOwnersHand() started.
-◇ Test theLogMayNotGoSilentForMoreThanSixtyTwoSeconds() started.
-◇ Test validOptionsStartTheApp() started.
-◇ Test inputDoesNotWakeANap() started.
-◇ Test aCancelledLiveActionNeverFires() started.
-◇ Test showPoseTakesThePoseNames(name:pose:) started.
-◇ Test aPinnedTimeStampsEveryLineInsideAndNothingAfter() started.
-◇ Test aRefusalChangesNothingElseInTheMenu() started.
-◇ Test anActivityMayEndByTimeUpFrom300To602Seconds(activity:) started.
-◇ Test theAllowanceIsRealSecondsNotScaledBySpeed() started.
-◇ Test aCheckAtTheEndOfAJumpThatComesAHairEarlyIsNotLost() started.
-◇ Test aRefusalAfterWhichTheSettingIsWhatWasAskedForSaysNothing(turnOn:) started.
-◇ Test aLineStartsOnItsOwnLineAfterAFileThatEndedMidLine() started.
-◇ Test approvalAndUnavailableKeepTheirOwnTitlesAfterARefusal() started.
-◇ Test aNapThatEndsWithoutAnInputCountIsUnreadable() started.
-◇ Test anAwakeStretchWithoutACroakLongerThanTheUpperLimitPlusTheAllowanceIsAViolation() started.
-◇ Test normalLaunchSitsShowsItsWindowAndOnlyWaitsForTheNextCheck() started.
-◇ Test nothingIsLoggedAboutWhatTheOwnerTypesOrWhichAppsAreOpen() started.
-◇ Test aDropOnlyFollowsADrag() started.
-◇ Test oneLinePerEventWhateverTheDetails() started.
-◇ Test anAliveLineMustSayWhereTheFrogIsAndWhatTheRuleThenRequires() started.
-◇ Test awayCanOnlyComeFromTheRoutine() started.
-◇ Test tenMoreWaysToFoolTheCheckerAllFail() started.
-◇ Test awaySleepsCountedAreThoseThatBeganAndEndedByTheOwnerReturning() started.
-◇ Test theLogShowsWhatWasDrawnAndWhereTheWindowIs() started.
-◇ Test aStuckFrogDoesNotPassEvenIfTheLogKeepsGoing() started.
-◇ Test aFrogOpenedWithNoScreenAppearsOnceThereIsOne(hideFirst:) started.
-◇ Test lateLinesInTheSameActivityStillEndItsExtraTimeAtItsChange() started.
-◇ Test aCroakDueDuringAJumpMayWaitUntilItIsOver() started.
-◇ Test anUnknownEventIsAViolation() started.
-◇ Test violationsNameTheLineInTheWholeFile() started.
-◇ Test anActivityStillGoingOnAtTheLastLineMustNotBeTooLong(activity:) started.
-◇ Test theNoteGoesAwayOnceTheOtherWayIsChosenAndSucceeds() started.
-◇ Test aHiddenFrogStaysHiddenWhateverIsPlayed() started.
-◇ Test anyBytesWhatsoeverGetAnAnswer() started.
-◇ Test anAwaySleepOpenedWithNobodyThereMayStartAtAnyIdleEvenIfTheFirstCheckWasLate() started.
-◇ Test aLogThatCannotBeOpenedStopsTheLaunchWithAReadableMessage() started.
-◇ Test theLiveAppPassesShowPoseOn() started.
-◇ Test aDamagedAliveLineIsOneViolationNotAStringOfThem() started.
-◇ Test onlyTheRealAppCanUseTheStartupService(id:) started.
-◇ Test theFrogEndsAwaySleepWhenTheOwnerComesBackAndWritesWhyAndWhen() started.
-◇ Test aliveLinesMustBeSixtyTwoSecondsApartFromBeganToTheEnd() started.
-◇ Test showingAgainFindsTheStartingCornerOfTheScreensThatAreThereNow(reopen:) started.
-◇ Test aLooseWaitIsNeverEarlyAndRunsBeforeALaterOneAndMenusDoNotStopIt() started.
-◇ Test aNapThatBecomesAnAwaySleepIsOneNapAndOneAwaySleep() started.
-◇ Test aFewPicturesAtOneMomentAfterALongSilenceAreWhatAStallLeavesAndProveNothingAboutTheStall() started.
-◇ Test numbersInTheLogMayBeNumbersOrText() started.
-◇ Test atSpeedSixtyAwaySleepStartsAtFiveToSevenSeconds() started.
-◇ Test theLiveAppReadsInputFromTheSystemAndAnyOtherSourceIsReplaceable() started.
-◇ Test aRefusedTurnOffSaysSoAndTheCheckmarkStaysOn() started.
-◇ Test normalLaunchHasNoDevelopmentOptions() started.
-◇ Test anAliveLineComesEverySixtyRealSecondsWhateverTheSpeed() started.
-◇ Test theDemosOwnWaitsFollowTheSameToleranceRule() started.
-◇ Test aChangeBeforeBeganIsAViolation() started.
-◇ Test aSpeedStartsTheAppWithShrunkTimings() started.
-◇ Test checkLogUsesTheSpeedToScaleItsLimits() started.
-◇ Test theKnowledgeComesBackAfterTheNextReadableChange() started.
-◇ Test atSpeedSixtyAnActivityLastsFiveToTwelveRealSeconds(activity:) started.
-◇ Test lateChecksAreCounted() started.
-◇ Test theCroakCountIsAwakeTimeAndNeitherSleepCounts() started.
-◇ Test aLateLineThatTheMiddleOfTheStallRuleDisprovesIsNotCountedNorTheLongest() started.
-◇ Test honestLivesWithStallsAndWakesAndClicksNeverGetAViolation(speed:) started.
-◇ Test aWriteThatFailsOrIsCutShortDoesNotSpoilTheNextLine(keep:) started.
-◇ Test aFrogOpenedWithNobodyThereSleepsAtOnceAndSaysItWasNobody() started.
-◇ Test theStartedLineSaysTheSpeedAndTheSeed() started.
-◇ Test theNoteIsAskedOfTheSystemNotRememberedAsTheSetting() started.
-◇ Test checkLogChecksTheLogsSpeedAgainstTheOneGiven() started.
-◇ Test aLateLineMovesNothingForTheActivityAfterIt() started.
-◇ Test aValueThatMerelyStartsWithOneDashIsStillAValue() started.
-◇ Test hoursOfMadeUpLifeLeaveALogThatTheCheckerPassesAndCountsCorrectly(speed:) started.
-◇ Test logLinesAreJSON() started.
-◇ Test theLiveAppWiresTheDevelopmentCopyOutOfTheStartupSetting() started.
-◇ Test aLooseWaitCanBeCancelledToo() started.
-◇ Test theReportKeepsTheLongestBelievableLateGapAndZeroWhenThereIsNone() started.
-◇ Test theLogsSpeedIsInTheReportAndMayBeNumberOrText() started.
-◇ Test anAliveLineLimitMovesOnlyByALateLine() started.
-◇ Test aLateLineMovesTheUpperLimitOfTheActivityItFellInByTheGapMinusTwo() started.
-◇ Test aVisibleFrogIsNotMovedWhenTheScreenChanges() started.
-◇ Test invalidOrNotBuiltOptionsAreRefused(_:) started.
-◇ Test aLateCheckIsWrittenBeforeWhatItChanges() started.
-◇ Test anActivityTooLongIsAViolationHoweverItEnded(activity:reason:) started.
-◇ Test aSittingThatRestartsBecauseTheMacWokeIsNew() started.
-◇ Test theBrainsBlinksAndCroaksReachTheFrogsPicture() started.
-◇ Test anAwaySleepWhoseStartWasLostIsNotCountedButItsEndIsStillChecked() started.
-◇ Test awayEndedByAClickMayHaveAnyIdleTimeBecauseTheClickIsTheInput() started.
-◇ Test aStallMayHavePicturesWithinTwoAllowancesOfItsEdgesAndNotBeyond() started.
-◇ Test extremeButReadableNumbersAreJudgedNotTrusted() started.
-◇ Test showPoseHasNoBrainNoCheckAndNoInputReading() started.
-◇ Test nothingIsReadAsAWholeButDamagedFilesStillGetAnAnswer() started.
-◇ Test aFileThatCannotBeOpenedThrows() started.
-◇ Test aMacWakeOnlyMakesTheFrogSit() started.
-◇ Test aCroakInTheSameCheckThatWakesTheFrogIsFine() started.
-◇ Test aLateLineMovesTheLimitOfAJump() started.
-◇ Test aCleanLogHasNoViolationsAndSaysWhatItSaw() started.
-◇ Test checkLogSaysHowManyTimesTheFrogCroaked() started.
-◇ Test detailsCannotReplaceTheTimeOrTheEvent() started.
-◇ Test checkLogNeverTouchesTheFile() started.
-◇ Test aClickOrAWakeAfterAStallIsPrecededByTheLateLineThatExplainsIt() started.
-◇ Test theSystemsWakeNotificationReachesTheFrog() started.
-◇ Test aNapThatBecomesAnAwaySleepKeepsItsPictureAndItsAnimation() started.
-◇ Test anEmptyLogIsNotAPass() started.
-◇ Test whatAnEarlierLateLineCoversIsItsOwnSpanOnlyNotAnythingBeforeIt() started.
-◇ Test theAppsOwnStartingScreenIsTheMainScreen() started.
-◇ Test aLateLineThatCoversPicturesWrittenInTheMiddleOfItsStallIsFalse() started.
-◇ Test aSleepingFrogDrawsExactlyWhenItsPictureChangesAndNotOftener() started.
-◇ Test theSystemReaderGivesAPlainNumberOfSecondsAndNothingElse() started.
-◇ Test aBlankLineIsNotAProblem() started.
-◇ Test checkLogOnAContinuedLogLooksOnlyAtTheLastRun() started.
-◇ Test aFrogWhoseChecksDiedInAwaySleepDoesNotPassBecauseItsAnimationKeepsWriting() started.
-◇ Test aFrogOpenedWithNobodyThereWhoseFirstCheckIsLateStillPasses() started.
 ◇ Test aCroakBeforeBeganIsNotJudged() started.
-◇ Test aPictureAfterAnEarlierLateLineButInsideALaterStallIsStillInTheMiddleOfIt() started.
-◇ Test hideBecomesShow() started.
-◇ Test jumpingRepeatsWithOneSecondOfSittingBetween() started.
-◇ Test poseSheetWritesAReadableImageAndExitsWithoutOpeningTheApp() started.
-◇ Test aLogThatIsContinuedStillChecksTheLastRunOnly() started.
-◇ Test theNoteStaysThroughSeveralOpensAndChoosingItTriesAgain() started.
-◇ Test checkLogOnAGoodLogExitsZeroAndSaysWhatItSaw() started.
-◇ Test launchShowsHidingRemovesAndReopeningRestoresTheWindow() started.
+◇ Suite TimingsTests started.
+◇ Suite BrainPriorityTests started.
+◇ Test aLateLineMovesNothingForTheActivityAfterIt() started.
+◇ Test theSystemsWakeNotificationReachesTheFrog() started.
+◇ Test normalLaunchHasNoDevelopmentOptions() started.
+◇ Test aBeganLineBeforeTheLastStartedDoesNotCount() started.
+◇ Suite BrainLifetimeTests started.
+◇ Test anActivityStillGoingOnAtTheLastLineMustNotBeTooLong(activity:) started.
+◇ Test onlyTheLastRunIsChecked() started.
+◇ Test aMacWakeMakesTheFrogSitEvenIfItAlreadySatAndIsLogged() started.
+◇ Test iconCoversExactlyTheArtRows() started.
+◇ Test aFrogOpenedWithNobodyThereWhoseFirstCheckIsLateStillPasses() started.
+◇ Test approvalAndUnavailableKeepTheirOwnTitlesAfterARefusal() started.
+◇ Test jumpLengthsAgree() started.
+◇ Test theWindowKeepsItsFeetStillWhenItsSizeChanges() started.
+◇ Test theReportSaysHowLongTheLogWasQuietAtTheEndFromTheLastLineOnlyACheckAClickOrAWakeWrites() started.
+◇ Test aFrogWhoseChecksDiedInAwaySleepDoesNotPassBecauseItsAnimationKeepsWriting() started.
+◇ Test pausedDrawsNothing() started.
+◇ Test aVisibleFrogIsNotMovedWhenTheScreenChanges() started.
+◇ Test aStallMayHavePicturesWithinTwoAllowancesOfItsEdgesAndNotBeyond() started.
 ◇ Test aCheckIsLateOnlyWhenMoreThanTheAllowanceAfterTheLast() started.
-◇ Test napsWithInputAreCountedOnlyWhenTheyEndByTimeUpOrAwayAndHadInput() started.
-◇ Test theRealAppPassesEverythingToTheSystem() started.
-◇ Test hideAndQuitItemsCallTheirOwnClosures() started.
-◇ Test aLogWithoutABeganLineIsNotAPass() started.
-◇ Test aSmallLateLineDoesNotSwitchOffTheMiddleOfAStallRuleForPicturesOutsideItsOwnSpan() started.
-◇ Test aLateLineMovesTheAliveLimitByItsGapMinusTwoAndOnlyForTheNextAlive() started.
-◇ Test realAppItemsStayEnabledWithNoChangeToTheirTitles() started.
+◇ Test unchangedFrameIsNotRedrawn() started.
+◇ Test drawsEveryArtPixelRightWayUpAndSharp(scale:) started.
+◇ Test aRefusedTurnOffSaysSoAndTheCheckmarkStaysOn() started.
+◇ Test aRefusalThatLeavesTheSystemSayingApprovalOrUnavailableKeepsThatTitleNotTheNote(approval:) started.
+◇ Test aCheckAtTheEndOfAJumpThatComesAHairEarlyIsNotLost() started.
+◇ Test newPoseRestarts() started.
+◇ Test aHiddenFrogStaysHiddenWhateverIsPlayed() started.
+◇ Test croaksLessThanTheLowerLimitOfAwakeTimeApartAreViolations() started.
+◇ Test aBlinkDoesNotCarryOverToANewPose() started.
+◇ Test anUnreadableLineDoesNotHideARealViolation() started.
+◇ Test onlyTheRealAppCanUseTheStartupService(id:) started.
+◇ Test windowMovesButTheBodyDoesNot() started.
+◇ Test windowChangesWithThePicture() started.
+◇ Test violationsNameTheLineInTheWholeFile() started.
+◇ Test aFrogOpenedWithNobodyThereSleepsAtOnceAndSaysItWasNobody() started.
+◇ Test unpausingRedrawsEvenWhenThePictureIsTheSame() started.
+◇ Test noLogPathWritesNothing() started.
+◇ Test aPictureAfterAnEarlierLateLineButInsideALaterStallIsStillInTheMiddleOfIt() started.
+◇ Test startsBesideARightDock() started.
+◇ Test poseSheetWritesAReadableImageAndExitsWithoutOpeningTheApp() started.
+◇ Test aWaitMayRunLateByATenthOfItSelfAndNeverMoreThanATenthOfASecond() started.
+◇ Test aLooseWaitCanBeCancelledToo() started.
+◇ Test maxLiftShapesTheWholeJump() started.
+◇ Test bothSleepsLookTheSame() started.
+◇ Test aDropOnlyFollowsADrag() started.
+◇ Test aDamagedAliveLineIsOneViolationNotAStringOfThem() started.
+◇ Test theFiveMinuteRuleWaitsOneCheckAfterAJumpEndsAndNoLonger() started.
+◇ Test extremeButReadableNumbersAreJudgedNotTrusted() started.
+◇ Test aReadingThatMakesNoSenseIsClampedBeforeTheBrainAndTheLogSeeIt() started.
+◇ Test awayEndedByAClickMayHaveAnyIdleTimeBecauseTheClickIsTheInput() started.
+◇ Test everyWaitDuringAJumpIsStrict() started.
+◇ Test theLiveAppReadsInputFromTheSystemAndAnyOtherSourceIsReplaceable() started.
+◇ Test anImpossibleLateLineExcusesNothing() started.
+◇ Test drawingNeverPutsTheWindowOnScreenButShowingDoes() started.
+◇ Test aCancelledActionNeverFires() started.
+◇ Test samePoseDoesNotRestart() started.
+◇ Test startsOnTheBottomEdgeWithALeftOrHiddenDock() started.
+◇ Test croakPlaysItsPhases() started.
+◇ Test unpausingDrawsOnce() started.
+◇ Test anAwaySleepMustEndWithinTwoSecondsOfInput() started.
+◇ Test startsAboveABottomDock() started.
+◇ Test showPoseTakesThePoseNames(name:pose:) started.
+◇ Test everyActivityHasItsPose() started.
+◇ Test anAwaySleepCannotClaimMoreIdleTimeThanHasPassedSinceTheOwnersHand() started.
+◇ Test checkLogNeverTouchesTheFile() started.
+◇ Test aPinnedTimeStampsEveryLineInsideAndNothingAfter() started.
+◇ Test otherWaitsCarryTheirTolerance() started.
+◇ Test stillShowsOnePictureAndNoTimers() started.
+◇ Test anEmptyLogIsNotAPass() started.
+◇ Test theMenuBarIconIsConnectedToOurMenuAndOpeningItAsksTheSystem() started.
+◇ Test theNoteStaysThroughSeveralOpensAndChoosingItTriesAgain() started.
 ◇ Test afterADamagedLineTheCroakCountStartsAgainWithoutJudging() started.
-◇ Test aLateLineMovesTheLimitForAwaySleepStartAndEnd() started.
-◇ Test theDemoKeepsRunningPastItsFirstStep() started.
-◇ Test theOwnersClickJumpsAndTheJumpEndsOnTime() started.
-◇ Test aJumpComesFromAClickAndEndsAfterThreePointTwoSeconds() started.
-◇ Test awayCanStartAtAnyIdleIfTheAppWasOpenedWithNobodyThere() started.
-◇ Test theDevelopmentTimingsAreTheOnesAskedFor() started.
-◇ Test timeNeverRunsBackward() started.
-◇ Test anAwaySleepEndsOnlyWithInputOrAMacWake() started.
+◇ Test jumpOnScreen() started.
+◇ Test aNapThatEndsWithoutAnInputCountIsUnreadable() started.
+◇ Test anAwaySleepOpenedWithNobodyThereMayStartAtAnyIdleEvenIfTheFirstCheckWasLate() started.
+◇ Test aLateLineMovesTheCroakUpperLimitAndACroakIsCountedInTheReport() started.
+◇ Test oneActionAtATime() started.
+◇ Test theLogShowsWhatWasDrawnAndWhereTheWindowIs() started.
+◇ Test honestLivesWithStallsAndWakesAndClicksNeverGetAViolation(speed:) started.
+◇ Test blinkPlaysOnceThenStops() started.
+◇ Test theReportKeepsTheLongestBelievableLateGapAndZeroWhenThereIsNone() started.
+◇ Test pausingMidJumpThenResumingShowsTheCurrentMoment() started.
+◇ Test theAppsOwnStartingScreenIsTheMainScreen() started.
+◇ Test aLateLineMovesTheUpperLimitOfTheActivityItFellInByTheGapMinusTwo() started.
+◇ Test aLateLineExcusesNoReason() started.
+◇ Test typingHandsSwapEveryQuarterSecond() started.
+◇ Test frameBoundsCoverEveryLayer() started.
+◇ Test aLineStartsOnItsOwnLineAfterAFileThatEndedMidLine() started.
+◇ Test anAliveLineLimitMovesOnlyByALateLine() started.
+◇ Test timeUpNeverPicksTheSameActivity() started.
+◇ Test aLateCheckIsWrittenBeforeWhatItChanges() started.
+◇ Test jumpPositions() started.
+◇ Test aCroakDueDuringAJumpMayWaitUntilItIsOver() started.
+◇ Test theNoteGoesAwayWhenTheRealSettingChangedSinceTheRefusal(startsOn:) started.
+◇ Test nextChangeIsNeverLate(_:) started.
+◇ Test theLiveScheduleFiresOnceAndNotEarly() started.
+◇ Test notAvailableInTheDevelopmentCopy() started.
+◇ Test aStillJumpShowsTheHeartAndHappyFaceForItsWholeLength() started.
+◇ Test theSystemReaderGivesAPlainNumberOfSecondsAndNothingElse() started.
+◇ Test jumpBoundariesAreReachedHalfAMicrosecondEarly() started.
+◇ Test colorsMatchTheReferenceBothWays() started.
+◇ Test boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:) started.
+◇ Test realAppItemsStayEnabledWithNoChangeToTheirTitles() started.
+◇ Test numbersInDetailsReadBackAsTheSameNumberToo() started.
+◇ Test anAwakeStretchWithoutACroakLongerThanTheUpperLimitPlusTheAllowanceIsAViolation() started.
+◇ Test checkLogChecksTheLogsSpeedAgainstTheOneGiven() started.
+◇ Test blinkShutsTheEyesForTheBlinkLength() started.
+◇ Test sleepingFrogBreathesEvery1_7Seconds() started.
+◇ Test airborneCadence() started.
+◇ Test invalidOrNotBuiltOptionsAreRefused(_:) started.
+◇ Test theLogMayNotGoSilentForMoreThanSixtyTwoSeconds() started.
+◇ Test everyCharacterHasAColor() started.
+◇ Test theHeartRisesIntoPlaceThenGoes() started.
+◇ Test jumpEndpoints() started.
+◇ Test poseSheetPicturesAreTheRightWayUpAndNotMirrored() started.
+◇ Test aLateLineMovesTheLimitOfAJump() started.
+◇ Test numbersInTheLogMayBeNumbersOrText() started.
+◇ Test blinkCroakAndSwapBoundariesAreReachedHalfAMicrosecondEarly() started.
+◇ Test allGridsMatchTheReference() started.
+◇ Test inputDoesNotWakeANap() started.
+◇ Test aRefusalThatLeavesTheSettingAsItWasStillSaysSoEvenIfItIsAskedAgainAndWorks() started.
+◇ Test aLogWithoutABeganLineIsNotAPass() started.
+◇ Test idleSpriteIsTwentyByFourteen() started.
+◇ Test poseSheetHasTheRightSizeAndEveryKindOfPicture() started.
+◇ Test zsAppearOneByOne() started.
+◇ Test aRunThatDoesNotBeginSittingIsAViolation(activity:) started.
+◇ Test windowStaysClose(_:) started.
+◇ Test everyLineFromOneClickOrWakeHasTheSameTimeEvenWhenTheClockMovesWhileItWorks() started.
+◇ Test aLogWithoutAStartedLineIsNotAPass() started.
+◇ Test aSittingThatRestartsBecauseTheMacWokeIsNew() started.
+◇ Test menuHasThreeItemsInOrder() started.
+◇ Test aFewPicturesAtOneMomentAfterALongSilenceAreWhatAStallLeavesAndProveNothingAboutTheStall() started.
+◇ Passing 1 argument activity → "laptop" to anActivityStillGoingOnAtTheLastLineMustNotBeTooLong(activity:)
+◇ Passing 1 argument activity → "nap" to anActivityStillGoingOnAtTheLastLineMustNotBeTooLong(activity:)
+◇ Test aLogThatCannotBeOpenedStopsTheLaunchWithAReadableMessage() started.
+◇ Passing 1 argument activity → "sitting" to anActivityStillGoingOnAtTheLastLineMustNotBeTooLong(activity:)
+◇ Test bodyNeverShifts(_:) started.
+◇ Test dangling() started.
+◇ Test aliveLinesMustBeSixtyTwoSecondsApartFromBeganToTheEnd() started.
+◇ Test theQuietPosesTellTheTruthAboutWhenTheyChange() started.
+◇ Test poseSheetReportsAFileItCannotWrite() started.
+◇ Test awaySleepsCountedAreThoseThatBeganAndEndedByTheOwnerReturning() started.
+◇ Test lateChecksAreCounted() started.
+◇ Test aNapThatBecomesAnAwaySleepIsOneNapAndOneAwaySleep() started.
+◇ Test croakPuffsTheThroatOnOffOn() started.
+◇ Test aFileThatCannotBeOpenedThrows() started.
+◇ Test aJumpEndsOnlyWhenItIsOver() started.
+◇ Test atSpeedSixtyAnActivityLastsFiveToTwelveRealSeconds(activity:) started.
+◇ Test choosingTurnsTheSettingOnThenOff() started.
 ◇ Test showPoseNeedsAValue() started.
+◇ Test stillMeansStill(_:) started.
+◇ Test theDevelopmentTimingsAreTheOnesAskedFor() started.
+◇ Test theFromMustBeWhatTheFrogWasDoing() started.
+◇ Test needsApprovalOpensSettings() started.
+◇ Test aFrogThatIgnoresTheFiveMinuteRuleDoesNotPass() started.
+◇ Test showPoseHoldsThatPoseOnTheRealWindow() started.
+◇ Test theFrogEndsAwaySleepWhenTheOwnerComesBackAndWritesWhyAndWhen() started.
+◇ Test tenMoreWaysToFoolTheCheckerAllFail() started.
+◇ Test hideAndQuitItemsCallTheirOwnClosures() started.
+◇ Test aWriteThatFailsOrIsCutShortDoesNotSpoilTheNextLine(keep:) started.
+◇ Test theLiveAppLogStartsWithTheCommitAndUsesTheAnimationClock() started.
+◇ Test aCroakInTheSameCheckThatWakesTheFrogIsFine() started.
+◇ Test theLiveAppPassesShowPoseOn() started.
+◇ Test aLateLineNeedsAGap() started.
+◇ Test anAwaySleepWhoseStartWasLostIsNotCountedButItsEndIsStillChecked() started.
+◇ Test theLiveScheduleIsPreciseEnoughForThirtyRedrawsASecond() started.
+◇ Test laterLinesThatAreNotChangesStillShowHowLongTheActivityRan() started.
+◇ Test theNoteGoesAwayOnceTheOtherWayIsChosenAndSucceeds() started.
+◇ Test normalLaunchSitsShowsItsWindowAndOnlyWaitsForTheNextCheck() started.
 ◇ Test theRealScreenWatcherSeesAWindowMovingOntoARealScreenEvenIfItLeavesAtOnce() started.
-◇ Passing 1 argument name → "awaySleep" to showPoseRejectsAnyOtherName(_:)
-◇ Passing 1 argument name → "" to showPoseRejectsAnyOtherName(_:)
-◇ Passing 1 argument name → "nap" to showPoseRejectsAnyOtherName(_:)
-◇ Passing 1 argument name → "Sitting" to showPoseRejectsAnyOtherName(_:)
-◇ Passing 1 argument name → "sit" to showPoseRejectsAnyOtherName(_:)
-◇ Passing 1 argument name → "all" to showPoseRejectsAnyOtherName(_:)
-◇ Passing 1 argument name → "jump " to showPoseRejectsAnyOtherName(_:)
-◇ Passing 1 argument name → "--log" to showPoseRejectsAnyOtherName(_:)
+◇ Test becomingActiveIsLogged() started.
+◇ Test aLateLineMovesTheLimitForAwaySleepStartAndEnd() started.
+◇ Test aMacWakeOnlyMakesTheFrogSit() started.
+◇ Test aFrogOpenedWithNoScreenAppearsOnceThereIsOne(hideFirst:) started.
+◇ Test aLogThatIsContinuedStillChecksTheLastRunOnly() started.
+◇ Test aJumpNotCausedByAClickIsAViolation() started.
+◇ Test failureLeavesItOff() started.
+◇ Test aJumpThatEndedLateLeavesTheNextAwaySleepLateByThatMuchAndNoMore() started.
+◇ Test theReportSaysItCountsAwaySleepsEndedByTheOwnersReturn() started.
+◇ Test hoursOfMadeUpLifeLeaveALogThatTheCheckerPassesAndCountsCorrectly(speed:) started.
+◇ Test checkLogUsesTheSpeedToScaleItsLimits() started.
+◇ Test theNoteIsAskedOfTheSystemNotRememberedAsTheSetting() started.
+◇ Test whatAnEarlierLateLineCoversIsItsOwnSpanOnlyNotAnythingBeforeIt() started.
+◇ Passing 1 argument scale → 2 to drawsEveryArtPixelRightWayUpAndSharp(scale:)
+◇ Passing 1 argument scale → 1 to drawsEveryArtPixelRightWayUpAndSharp(scale:)
+◇ Test aLateLineThatTheMiddleOfTheStallRuleDisprovesIsNotCountedNorTheLongest() started.
+◇ Test theKnowledgeComesBackAfterTheNextReadableChange() started.
+◇ Test aLateLineNeverMovesALowerLimit() started.
+◇ Test aLateGapMayBeAsLongAsTheTimeSinceTheLastCheckLine() started.
+◇ Test napsWithInputAreCountedOnlyWhenTheyEndByTimeUpOrAwayAndHadInput() started.
+◇ Test theCheckReadsInputOnceASecondAndNotBefore() started.
+◇ Test validOptionsStartTheApp() started.
+◇ Test anActivityMayEndByTimeUpFrom300To602Seconds(activity:) started.
+◇ Test aChangeLineMissingAFieldIsUnreadable() started.
+◇ Test anUnreadableLineIsBlamedOnceNotForTheActivityItMayHaveCutInTwo() started.
+◇ Test aCroakIsFineWhenSittingOrAtTheLaptopAndWrongAsleepOrInTheAir() started.
+◇ Test severalLateLinesCountTheLargestNotTheSum() started.
+◇ Test aJumpStillGoingOnAtTheLastLineIsAViolationWhenItIsTooLong() started.
+◇ Test aRefusalChangesNothingElseInTheMenu() started.
+◇ Test readsSpeedAndLog() started.
+◇ Test rejectsBadOptions(_:) started.
+◇ Test anActivityTooLongIsAViolationHoweverItEnded(activity:reason:) started.
+◇ Test checkLogOnABadLogExitsOneAndNamesTheLine() started.
+◇ Test showingAgainFindsTheStartingCornerOfTheScreensThatAreThereNow(reopen:) started.
+◇ Test aChangeBeforeBeganIsAViolation() started.
+◇ Test aNapThatBecomesAnAwaySleepKeepsItsPictureAndItsAnimation() started.
+◇ Test theAllowanceIsRealSecondsNotScaledBySpeed() started.
+◇ Test showPoseRejectsAnyOtherName(_:) started.
+◇ Test atSpeedSixtyAwaySleepStartsAtFiveToSevenSeconds() started.
+◇ Test checkLogOnAContinuedLogLooksOnlyAtTheLastRun() started.
+◇ Test logLinesAreJSON() started.
+◇ Test oneLinePerEventWhateverTheDetails() started.
+◇ Test aSecondBeganIsAViolation() started.
+◇ Test awayCanOnlyComeFromTheRoutine() started.
+◇ Test anAliveLineMustSayWhereTheFrogIsAndWhatTheRuleThenRequires() started.
+◇ Test timeNeverRunsBackward() started.
+◇ Test croaksAreCountedInTheSummary() started.
+◇ Test theFrogNeverTakesTheKeyboard() started.
+◇ Test theWholeCheckLogRunPrintsTheReportOnStandardOutputAndReturnsTheCode() started.
+◇ Test lateLinesInTheSameActivityStillEndItsExtraTimeAtItsChange() started.
+◇ Passing 1 argument approval → true to aRefusalThatLeavesTheSystemSayingApprovalOrUnavailableKeepsThatTitleNotTheNote(approval:)
+◇ Passing 1 argument approval → false to aRefusalThatLeavesTheSystemSayingApprovalOrUnavailableKeepsThatTitleNotTheNote(approval:)
+◇ Test anOptionNameIsNotAValue(_:) started.
+◇ Test laptopBlinksAndCroaksToo() started.
+◇ Test checkLogOnAGoodLogExitsZeroAndSaysWhatItSaw() started.
+◇ Test theLiveScheduleKeepsWorkingWhileAMenuIsOpen() started.
+◇ Passing 1 argument id → nil to onlyTheRealAppCanUseTheStartupService(id:)
+◇ Passing 1 argument id → "" to onlyTheRealAppCanUseTheStartupService(id:)
+◇ Passing 1 argument id → "local.desktop-frog.dev" to onlyTheRealAppCanUseTheStartupService(id:)
+◇ Test theLiveAppWiresTheDevelopmentCopyOutOfTheStartupSetting() started.
+◇ Test sleepingAndDanglingJustPlay() started.
+◇ Passing 1 argument id → "local.desktop-frog " to onlyTheRealAppCanUseTheStartupService(id:)
+◇ Test anUnknownEventIsAViolation() started.
+◇ Passing 1 argument id → "Local.Desktop-Frog" to onlyTheRealAppCanUseTheStartupService(id:)
+◇ Test theOwnersClickJumpsAndTheJumpEndsOnTime() started.
+◇ Test jumpingRepeatsWithOneSecondOfSittingBetween() started.
+◇ Test aSleepingFrogDrawsExactlyWhenItsPictureChangesAndNotOftener() started.
+◇ Test checkmarkFollowsTheRealSetting() started.
+◇ Passing 1 argument id → "com.example.other" to onlyTheRealAppCanUseTheStartupService(id:)
+◇ Test checkLogSaysHowManyTimesTheFrogCroaked() started.
+◇ Test theCroakCountIsAwakeTimeAndNeitherSleepCounts() started.
+◇ Passing 1 argument id → "local.desktop-frog2" to onlyTheRealAppCanUseTheStartupService(id:)
+◇ Test anyBytesWhatsoeverGetAnAnswer() started.
+◇ Test checkLogOnAFileItCannotReadExitsTwoWithAReadableMessage() started.
+◇ Test anActionAlreadyQueuedWhenItIsCancelledNeverRuns() started.
+◇ Test showPoseHasNoBrainNoCheckAndNoInputReading() started.
+◇ Test anAliveLineComesEverySixtyRealSecondsWhateverTheSpeed() started.
+◇ Test aClickOrAWakeAfterAStallIsPrecededByTheLateLineThatExplainsIt() started.
+◇ Test aJumpComesFromAClickAndEndsAfterThreePointTwoSeconds() started.
+◇ Test aCleanLogHasNoViolationsAndSaysWhatItSaw() started.
+◇ Test awaySleepStartsAfter300To302SecondsWithoutInput(from:) started.
+◇ Test theRealAppPassesEverythingToTheSystem() started.
+◇ Test awaySleepMayLastForever() started.
+◇ Test theRoutineBeginsSittingAndSaysSo() started.
+◇ Test aSpeedStartsTheAppWithShrunkTimings() started.
+◇ Test aLateLineMovesTheAliveLimitByItsGapMinusTwoAndOnlyForTheNextAlive() started.
+◇ Test theLogsSpeedIsInTheReportAndMayBeNumberOrText() started.
+◇ Test nothingIsReadAsAWholeButDamagedFilesStillGetAnAnswer() started.
+◇ Test anAwaySleepEndsOnlyWithInputOrAMacWake() started.
+◇ Test aBlankLineIsNotAProblem() started.
+◇ Test theStartedLineSaysTheSpeedAndTheSeed() started.
+◇ Test aValueThatMerelyStartsWithOneDashIsStillAValue() started.
+◇ Test reopeningShowsAHiddenFrog() started.
+◇ Test aRefusalAfterWhichTheSettingIsWhatWasAskedForSaysNothing(turnOn:) started.
+◇ Test aSmallLateLineDoesNotSwitchOffTheMiddleOfAStallRuleForPicturesOutsideItsOwnSpan() started.
+◇ Test aDragBeginsWithTheHandAndEndsWithADrop() started.
+◇ Test theDemoKeepsRunningPastItsFirstStep() started.
+◇ Test launchShowsHidingRemovesAndReopeningRestoresTheWindow() started.
+◇ Test awayCanStartAtAnyIdleIfTheAppWasOpenedWithNobodyThere() started.
+◇ Test aCancelledLiveActionNeverFires() started.
+◇ Test hideBecomesShow() started.
+◇ Test aClickAfterAStallAndTheChecksOwnLateLineAfterItStillPass() started.
+◇ Test numbersReadBackAsTheSameNumber() started.
+◇ Test theDemosOwnWaitsFollowTheSameToleranceRule() started.
+◇ Test aNapMayEndByTimeUpOrAFiveMinuteSilenceOrTheOwnersHandOrAWake() started.
+◇ Test theBrainsBlinksAndCroaksReachTheFrogsPicture() started.
+◇ Test sittingBlinksEveryFourSecondsAndCroaksEveryTen() started.
+◇ Test aRefusedTurnOnSaysSoWhenTheMenuNextOpensAndTheCheckmarkStaysOff() started.
+◇ Test aStuckFrogDoesNotPassEvenIfTheLogKeepsGoing() started.
+◇ Test aLooseWaitIsNeverEarlyAndRunsBeforeALaterOneAndMenusDoNotStopIt() started.
+◇ Test nothingIsLoggedAboutWhatTheOwnerTypesOrWhichAppsAreOpen() started.
+◇ Test checkLogOnDamagedEmptyAndCutOffFilesNeverCrashes() started.
+◇ Test theLogAddsToAnExistingFile() started.
+◇ Test aLateLineThatCoversPicturesWrittenInTheMiddleOfItsStallIsFalse() started.
+◇ Test theSilenceLimitIsInRealSecondsAtAnySpeed() started.
+◇ Test detailsCannotReplaceTheTimeOrTheEvent() started.
+◇ Test inputExactlyOneTickAgoCountsAsInput() started.
+◇ Test aLateGapOfInputIsOneRecordOfInput() started.
+◇ Passing 2 arguments name → "sitting", pose → .sitting to showPoseTakesThePoseNames(name:pose:)
+◇ Passing 2 arguments name → "sleeping", pose → .sleeping to showPoseTakesThePoseNames(name:pose:)
+◇ Passing 2 arguments name → "jumping", pose → .jumping to showPoseTakesThePoseNames(name:pose:)
+◇ Passing 2 arguments name → "dangling", pose → .dangling to showPoseTakesThePoseNames(name:pose:)
+◇ Test croaksEvery300To600AwakeSeconds() started.
+◇ Test matchesPublishedSplitMix64() started.
+◇ Test aLargeFractionalStartAndOddTicksChangeNothing() started.
+◇ Passing 2 arguments name → "laptop", pose → .laptop to showPoseTakesThePoseNames(name:pose:)
+◇ Test sameSeedSameNumbers() started.
+◇ Test inputJustOutsideTheWindowDoesNotCount() started.
+◇ Test weightsFollowTheTable() started.
+◇ Test startsSitting() started.
+◇ Test activitiesLast300To600() started.
+◇ Test changeEventsCarryTimeUpAndTheRightFrom() started.
+◇ Test routineOnlyIsOutOfReachOfTheFiveMinuteRule() started.
+◇ Test choiceUsesTheLastTwoMinutes() started.
+◇ Test inputNeverShortensAnyActivity() started.
+◇ Test atSpeedSixtyTheWindowIsTwoSeconds() started.
+◇ Test aCroakDueAtTheStartOfANapWaitsForTheEndOfIt() started.
+◇ Test neverCroaksOrBlinksAsleep() started.
+◇ Test idleExactlyOneTickAgoCountsAndJustOverDoesNot() started.
+◇ Test eachInputIsCountedOnce() started.
+◇ Test halfTheWindowIsActiveAndOneSecondLessIsNot() started.
+◇ Test neverRepeats() started.
+◇ Test aLateTickMidActivityBlinksOnceAndTimesTheNextFromNow() started.
+◇ Test aLateTickGivesAtMostOneOfEachAndRestartsTheClocks() started.
+◇ Test blinkGaps() started.
+◇ Test roughlyEqualOverall() started.
+◇ Test inputNeverCutsAnActivityShort() started.
+◇ Passing 1 argument speed → 1.0 to honestLivesWithStallsAndWakesAndClicksNeverGetAViolation(speed:)
+◇ Passing 1 argument speed → 60.0 to honestLivesWithStallsAndWakesAndClicksNeverGetAViolation(speed:)
+◇ Test oneSecondOfInputIsBetween() started.
+◇ Test askingLaterForgetsOldRecords() started.
+◇ Test shareIsOfRecordedSecondsNotOfTheWholeWindow() started.
+◇ Test aDifferentShareAndWindowAreUsed() started.
+◇ Test aLongRunKeepsOnlyTheWindow() started.
+◇ Test theWindowIsExactlyTheLastTwoMinutes() started.
+◇ Test inputFrom121SecondsAgoIsForgotten() started.
+◇ Test aCheckCountsInputExactlyAsTheMeterDoes() started.
+◇ Test aCallThatIsNotACheckLeavesItAlone() started.
+◇ Test theGapSinceTheLastCheckIsWhatCounts() started.
+◇ Test noCheckYetCountsNoInput() started.
+◇ Test sixtyOfOneTwentyIsActive() started.
+◇ Test noInputIsQuiet() started.
+◇ Test allInputIsActive() started.
+◇ Test clearEmptiesTheMeter() started.
+◇ Test aRecordExactlyOneWindowOldIsForgotten() started.
+◇ Test weightsMatchTheTable() started.
+◇ Test emptyMeterIsBetween() started.
+◇ Test aSpedUpBrainActivitiesLastFiveToTenSeconds() started.
+◇ Test standardValues() started.
+◇ Test fiftyNineOfOneTwentyIsBetween() started.
+◇ Test spedUpDividesExactlyFourFields() started.
+◇ Test spedUpLeavesBlinksAndJumpsAlone() started.
+◇ Test convertedNapWakesOnReturn() started.
+◇ Test macWakeDuringAJumpLetsItFinish() started.
+◇ Test returnStartsAFullSittingPeriod() started.
+◇ Test returningNeverJumps() started.
+◇ Test clickOrDragAfterTheJumpIsOverReturnsBothChanges() started.
+◇ Test macWakeSits() started.
+◇ Test aStrayDropChangesNothing() started.
+◇ Test awayBeatsTheRoutine() started.
+◇ Test macWakeWhileSittingStartsANewSittingPeriod() started.
+◇ Test idleIsTimeSinceTheOwnersLastSignAndNeverShrinks() started.
+◇ Test nothingInterruptsADrag() started.
+◇ Test napBecomesAwaySleep() started.
+◇ Test changeComesBeforeBlinkAndCroak() started.
+◇ Test clickWakesANap() started.
+◇ Test lateTickInAwaySleepAfterInputStillReturns() started.
+◇ Test sleepDoesNotCountTowardACroak() started.
+◇ Test clickOrDragWorksDuringAwaySleep() started.
+◇ Test awayInterruptsAtOnce() started.
+◇ Test openingWithNobodyThere() started.
+◇ Test dropStartsSitting() started.
+◇ Test inputDoesNotWakeANap() started.
+◇ Test ignoredCallsMakeNoBlinkOrCroak() started.
+◇ Passing 1 argument startsOn → true to theNoteGoesAwayWhenTheRealSettingChangedSinceTheRefusal(startsOn:)
+◇ Test macWakeDuringADragDoesNothing() started.
+◇ Passing 1 argument startsOn → false to theNoteGoesAwayWhenTheRealSettingChangedSinceTheRefusal(startsOn:)
+◇ Test wakeAfterATickWithEnormousIdleCausesNoAwaySleep() started.
+◇ Passing 1 argument pose → .sitting to nextChangeIsNeverLate(_:)
+◇ Test nothingInterruptsAJump() started.
+◇ Passing 1 argument pose → .laptop to nextChangeIsNeverLate(_:)
+◇ Passing 1 argument pose → .jumping to nextChangeIsNeverLate(_:)
+◇ Passing 1 argument pose → .sleeping to nextChangeIsNeverLate(_:)
+◇ Passing 1 argument pose → .dangling to nextChangeIsNeverLate(_:)
+◇ Test inputBetweenChecksStillCountsAsInput() started.
+◇ Test macWakeClearsTheActivityMeter() started.
+◇ Test clickDuringJumpIsIgnored() started.
+◇ Test callsThatDoNothing() started.
+◇ Test croakWaitsForAJump() started.
+◇ Test awaySleepHasNoTimeLimit() started.
 ◇ Passing 2 arguments pose → .sitting, maxLift → 0 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
 ◇ Passing 2 arguments pose → .sitting, maxLift → 4 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
 ◇ Passing 2 arguments pose → .sitting, maxLift → 15 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
 ◇ Passing 2 arguments pose → .laptop, maxLift → 0 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
-◇ Passing 1 argument startsOn → true to theNoteGoesAwayWhenTheRealSettingChangedSinceTheRefusal(startsOn:)
 ◇ Passing 2 arguments pose → .laptop, maxLift → 4 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
-◇ Passing 1 argument startsOn → false to theNoteGoesAwayWhenTheRealSettingChangedSinceTheRefusal(startsOn:)
 ◇ Passing 2 arguments pose → .laptop, maxLift → 15 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
 ◇ Passing 2 arguments pose → .sleeping, maxLift → 0 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
 ◇ Passing 2 arguments pose → .sleeping, maxLift → 4 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
@@ -384,162 +484,6 @@ Build complete! (35.66s)
 ◇ Passing 2 arguments pose → .dangling, maxLift → 0 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
 ◇ Passing 2 arguments pose → .dangling, maxLift → 4 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
 ◇ Passing 2 arguments pose → .dangling, maxLift → 15 to boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:)
-◇ Passing 1 argument a → ["--speed", "0"] to rejectsBadOptions(_:)
-◇ Passing 1 argument a → ["--speed", "-1"] to rejectsBadOptions(_:)
-◇ Passing 1 argument a → ["--speed", "fast"] to rejectsBadOptions(_:)
-◇ Passing 1 argument a → ["--speed"] to rejectsBadOptions(_:)
-◇ Passing 1 argument a → ["--what"] to rejectsBadOptions(_:)
-◇ Passing 1 argument approval → true to aRefusalThatLeavesTheSystemSayingApprovalOrUnavailableKeepsThatTitleNotTheNote(approval:)
-◇ Passing 1 argument approval → false to aRefusalThatLeavesTheSystemSayingApprovalOrUnavailableKeepsThatTitleNotTheNote(approval:)
-◇ Passing 1 argument pose → .sitting to nextChangeIsNeverLate(_:)
-◇ Passing 1 argument pose → .laptop to nextChangeIsNeverLate(_:)
-◇ Passing 1 argument pose → .sleeping to nextChangeIsNeverLate(_:)
-◇ Passing 1 argument pose → .jumping to nextChangeIsNeverLate(_:)
-◇ Passing 1 argument pose → .dangling to nextChangeIsNeverLate(_:)
-◇ Passing 1 argument pose → .sitting to windowStaysClose(_:)
-◇ Passing 1 argument pose → .laptop to windowStaysClose(_:)
-◇ Passing 1 argument pose → .sleeping to windowStaysClose(_:)
-◇ Passing 1 argument pose → .dangling to windowStaysClose(_:)
-◇ Passing 1 argument pose → .sitting to stillMeansStill(_:)
-◇ Passing 1 argument pose → .laptop to stillMeansStill(_:)
-◇ Passing 1 argument pose → .sleeping to stillMeansStill(_:)
-◇ Passing 1 argument pose → .jumping to stillMeansStill(_:)
-◇ Passing 1 argument pose → .dangling to stillMeansStill(_:)
-◇ Passing 1 argument scale → 1 to drawsEveryArtPixelRightWayUpAndSharp(scale:)
-◇ Passing 1 argument scale → 2 to drawsEveryArtPixelRightWayUpAndSharp(scale:)
-◇ Passing 1 argument pose → .sitting to bodyNeverShifts(_:)
-◇ Passing 1 argument pose → .laptop to bodyNeverShifts(_:)
-◇ Test askingLaterForgetsOldRecords() started.
-◇ Test clearEmptiesTheMeter() started.
-◇ Test theWindowIsExactlyTheLastTwoMinutes() started.
-◇ Test allInputIsActive() started.
-◇ Test aDifferentShareAndWindowAreUsed() started.
-◇ Test aLongRunKeepsOnlyTheWindow() started.
-◇ Test noInputIsQuiet() started.
-◇ Test sixtyOfOneTwentyIsActive() started.
-◇ Test fiftyNineOfOneTwentyIsBetween() started.
-◇ Test emptyMeterIsBetween() started.
-◇ Test shareIsOfRecordedSecondsNotOfTheWholeWindow() started.
-◇ Test aRecordExactlyOneWindowOldIsForgotten() started.
-◇ Test oneSecondOfInputIsBetween() started.
-◇ Test inputFrom121SecondsAgoIsForgotten() started.
-◇ Passing 1 argument activity → "nap" to aRunThatDoesNotBeginSittingIsAViolation(activity:)
-◇ Passing 1 argument activity → "jumping" to aRunThatDoesNotBeginSittingIsAViolation(activity:)
-◇ Passing 1 argument activity → "awaySleep" to aRunThatDoesNotBeginSittingIsAViolation(activity:)
-◇ Passing 1 argument activity → "laptop" to aRunThatDoesNotBeginSittingIsAViolation(activity:)
-◇ Passing 1 argument activity → "dragging" to aRunThatDoesNotBeginSittingIsAViolation(activity:)
-◇ Test idleIsTimeSinceTheOwnersLastSignAndNeverShrinks() started.
-◇ Test lateTickInAwaySleepAfterInputStillReturns() started.
-◇ Test clickDuringJumpIsIgnored() started.
-◇ Test nothingInterruptsADrag() started.
-◇ Test macWakeClearsTheActivityMeter() started.
-◇ Test croakWaitsForAJump() started.
-◇ Test clickWakesANap() started.
-◇ Test dropStartsSitting() started.
-◇ Test clickOrDragAfterTheJumpIsOverReturnsBothChanges() started.
-◇ Test awayBeatsTheRoutine() started.
-◇ Test aStrayDropChangesNothing() started.
-◇ Test callsThatDoNothing() started.
-◇ Test inputBetweenChecksStillCountsAsInput() started.
-◇ Test inputDoesNotWakeANap() started.
-◇ Test returningNeverJumps() started.
-◇ Test macWakeSits() started.
-◇ Test macWakeDuringAJumpLetsItFinish() started.
-◇ Test napBecomesAwaySleep() started.
-◇ Test macWakeWhileSittingStartsANewSittingPeriod() started.
-◇ Test changeComesBeforeBlinkAndCroak() started.
-◇ Test macWakeDuringADragDoesNothing() started.
-◇ Test openingWithNobodyThere() started.
-◇ Test nothingInterruptsAJump() started.
-◇ Test clickOrDragWorksDuringAwaySleep() started.
-◇ Test awaySleepHasNoTimeLimit() started.
-◇ Test returnStartsAFullSittingPeriod() started.
-◇ Test ignoredCallsMakeNoBlinkOrCroak() started.
-◇ Test sleepDoesNotCountTowardACroak() started.
-◇ Test wakeAfterATickWithEnormousIdleCausesNoAwaySleep() started.
-◇ Test convertedNapWakesOnReturn() started.
-◇ Test awayInterruptsAtOnce() started.
-◇ Passing 1 argument option → "--speed" to anOptionNameIsNotAValue(_:)
-◇ Passing 1 argument option → "--log" to anOptionNameIsNotAValue(_:)
-◇ Passing 1 argument option → "--pose-sheet" to anOptionNameIsNotAValue(_:)
-◇ Passing 1 argument option → "--check-log" to anOptionNameIsNotAValue(_:)
-◇ Passing 1 argument option → "--show-pose" to anOptionNameIsNotAValue(_:)
-◇ Test matchesPublishedSplitMix64() started.
-◇ Test sameSeedSameNumbers() started.
-◇ Test spedUpLeavesBlinksAndJumpsAlone() started.
-◇ Test spedUpDividesExactlyFourFields() started.
-◇ Test standardValues() started.
-◇ Test aSpedUpBrainActivitiesLastFiveToTenSeconds() started.
-◇ Test weightsMatchTheTable() started.
-◇ Test roughlyEqualOverall() started.
-◇ Test aLateTickGivesAtMostOneOfEachAndRestartsTheClocks() started.
-◇ Test atSpeedSixtyTheWindowIsTwoSeconds() started.
-◇ Test aLargeFractionalStartAndOddTicksChangeNothing() started.
-◇ Test inputNeverShortensAnyActivity() started.
-◇ Test startsSitting() started.
-◇ Test choiceUsesTheLastTwoMinutes() started.
-◇ Test weightsFollowTheTable() started.
-◇ Test neverRepeats() started.
-◇ Test idleExactlyOneTickAgoCountsAndJustOverDoesNot() started.
-◇ Test croaksEvery300To600AwakeSeconds() started.
-◇ Test blinkGaps() started.
-◇ Test halfTheWindowIsActiveAndOneSecondLessIsNot() started.
-◇ Test neverCroaksOrBlinksAsleep() started.
-◇ Test aLateTickMidActivityBlinksOnceAndTimesTheNextFromNow() started.
-◇ Test inputExactlyOneTickAgoCountsAsInput() started.
-◇ Test eachInputIsCountedOnce() started.
-◇ Test aCroakDueAtTheStartOfANapWaitsForTheEndOfIt() started.
-◇ Test routineOnlyIsOutOfReachOfTheFiveMinuteRule() started.
-◇ Test inputNeverCutsAnActivityShort() started.
-◇ Test activitiesLast300To600() started.
-◇ Test inputJustOutsideTheWindowDoesNotCount() started.
-◇ Test changeEventsCarryTimeUpAndTheRightFrom() started.
-◇ Test aCheckCountsInputExactlyAsTheMeterDoes() started.
-◇ Test theGapSinceTheLastCheckIsWhatCounts() started.
-◇ Test aCallThatIsNotACheckLeavesItAlone() started.
-◇ Test noCheckYetCountsNoInput() started.
-◇ Test aLateGapOfInputIsOneRecordOfInput() started.
-◇ Passing 1 argument from → "sitting" to awaySleepStartsAfter300To302SecondsWithoutInput(from:)
-◇ Passing 1 argument from → "laptop" to awaySleepStartsAfter300To302SecondsWithoutInput(from:)
-◇ Passing 1 argument from → "nap" to awaySleepStartsAfter300To302SecondsWithoutInput(from:)
-◇ Passing 2 arguments name → "sitting", pose → .sitting to showPoseTakesThePoseNames(name:pose:)
-◇ Passing 2 arguments name → "laptop", pose → .laptop to showPoseTakesThePoseNames(name:pose:)
-◇ Passing 2 arguments name → "sleeping", pose → .sleeping to showPoseTakesThePoseNames(name:pose:)
-◇ Passing 2 arguments name → "jumping", pose → .jumping to showPoseTakesThePoseNames(name:pose:)
-◇ Passing 2 arguments name → "dangling", pose → .dangling to showPoseTakesThePoseNames(name:pose:)
-◇ Passing 1 argument activity → "sitting" to anActivityMayEndByTimeUpFrom300To602Seconds(activity:)
-◇ Passing 1 argument activity → "laptop" to anActivityMayEndByTimeUpFrom300To602Seconds(activity:)
-◇ Passing 1 argument activity → "nap" to anActivityMayEndByTimeUpFrom300To602Seconds(activity:)
-◇ Passing 1 argument turnOn → true to aRefusalAfterWhichTheSettingIsWhatWasAskedForSaysNothing(turnOn:)
-◇ Passing 1 argument turnOn → false to aRefusalAfterWhichTheSettingIsWhatWasAskedForSaysNothing(turnOn:)
-◇ Passing 1 argument hideFirst → false to aFrogOpenedWithNoScreenAppearsOnceThereIsOne(hideFirst:)
-◇ Passing 1 argument hideFirst → true to aFrogOpenedWithNoScreenAppearsOnceThereIsOne(hideFirst:)
-◇ Test wakesLoseNoAwakeTime() started.
-◇ Passing 1 argument activity → "laptop" to anActivityStillGoingOnAtTheLastLineMustNotBeTooLong(activity:)
-◇ Passing 1 argument activity → "sitting" to anActivityStillGoingOnAtTheLastLineMustNotBeTooLong(activity:)
-◇ Passing 1 argument activity → "nap" to anActivityStillGoingOnAtTheLastLineMustNotBeTooLong(activity:)
-◇ Test aGapDuringAJumpGivesOneChangePerTick() started.
-◇ Test aDayNeverGetsStuck(seed:) started.
-◇ Test noBacklogAfterAGap() started.
-◇ Passing 1 argument id → nil to onlyTheRealAppCanUseTheStartupService(id:)
-◇ Passing 1 argument id → "" to onlyTheRealAppCanUseTheStartupService(id:)
-◇ Passing 1 argument id → "local.desktop-frog.dev" to onlyTheRealAppCanUseTheStartupService(id:)
-◇ Passing 1 argument id → "local.desktop-frog2" to onlyTheRealAppCanUseTheStartupService(id:)
-◇ Passing 1 argument id → "Local.Desktop-Frog" to onlyTheRealAppCanUseTheStartupService(id:)
-◇ Passing 1 argument id → "local.desktop-frog " to onlyTheRealAppCanUseTheStartupService(id:)
-◇ Passing 1 argument id → "com.example.other" to onlyTheRealAppCanUseTheStartupService(id:)
-◇ Passing 1 argument reopen → false to showingAgainFindsTheStartingCornerOfTheScreensThatAreThereNow(reopen:)
-◇ Passing 1 argument reopen → true to showingAgainFindsTheStartingCornerOfTheScreensThatAreThereNow(reopen:)
-◇ Passing 1 argument activity → "sitting" to atSpeedSixtyAnActivityLastsFiveToTwelveRealSeconds(activity:)
-◇ Passing 1 argument activity → "laptop" to atSpeedSixtyAnActivityLastsFiveToTwelveRealSeconds(activity:)
-◇ Passing 1 argument activity → "nap" to atSpeedSixtyAnActivityLastsFiveToTwelveRealSeconds(activity:)
-◇ Passing 1 argument speed → 1.0 to honestLivesWithStallsAndWakesAndClicksNeverGetAViolation(speed:)
-◇ Passing 1 argument speed → 60.0 to honestLivesWithStallsAndWakesAndClicksNeverGetAViolation(speed:)
-◇ Passing 1 argument keep → 0 to aWriteThatFailsOrIsCutShortDoesNotSpoilTheNextLine(keep:)
-◇ Passing 1 argument keep → 5 to aWriteThatFailsOrIsCutShortDoesNotSpoilTheNextLine(keep:)
-◇ Passing 1 argument keep → 1000 to aWriteThatFailsOrIsCutShortDoesNotSpoilTheNextLine(keep:)
-◇ Passing 1 argument speed → 1.0 to hoursOfMadeUpLifeLeaveALogThatTheCheckerPassesAndCountsCorrectly(speed:)
-◇ Passing 1 argument speed → 60.0 to hoursOfMadeUpLifeLeaveALogThatTheCheckerPassesAndCountsCorrectly(speed:)
 ◇ Passing 1 argument template → ["--check-log", "{tmp}/x.log"] to invalidOrNotBuiltOptionsAreRefused(_:)
 ◇ Passing 1 argument template → ["--speed", "fast"] to invalidOrNotBuiltOptionsAreRefused(_:)
 ◇ Passing 1 argument template → ["--speed", "0"] to invalidOrNotBuiltOptionsAreRefused(_:)
@@ -563,101 +507,133 @@ Build complete! (35.66s)
 ◇ Passing 1 argument template → ["--show-pose", "nap", "--pose-sheet", "{tmp}/unused.png"] to invalidOrNotBuiltOptionsAreRefused(_:)
 ◇ Passing 1 argument template → ["--what"] to invalidOrNotBuiltOptionsAreRefused(_:)
 ◇ Passing 1 argument template → ["--pose-sheet"] to invalidOrNotBuiltOptionsAreRefused(_:)
+◇ Test noBacklogAfterAGap() started.
+◇ Test aDayNeverGetsStuck(seed:) started.
+◇ Test wakesLoseNoAwakeTime() started.
+◇ Test aGapDuringAJumpGivesOneChangePerTick() started.
+✔ Test normalLaunchHasNoDevelopmentOptions() passed after 0.688 seconds.
+◇ Passing 1 argument activity → "nap" to aRunThatDoesNotBeginSittingIsAViolation(activity:)
+◇ Passing 1 argument activity → "jumping" to aRunThatDoesNotBeginSittingIsAViolation(activity:)
+◇ Passing 1 argument activity → "awaySleep" to aRunThatDoesNotBeginSittingIsAViolation(activity:)
+◇ Passing 1 argument activity → "laptop" to aRunThatDoesNotBeginSittingIsAViolation(activity:)
+◇ Passing 1 argument activity → "dragging" to aRunThatDoesNotBeginSittingIsAViolation(activity:)
+◇ Passing 1 argument pose → .sitting to windowStaysClose(_:)
+◇ Passing 1 argument pose → .laptop to windowStaysClose(_:)
+◇ Passing 1 argument pose → .sleeping to windowStaysClose(_:)
+◇ Passing 1 argument pose → .dangling to windowStaysClose(_:)
+◇ Passing 1 argument pose → .sitting to bodyNeverShifts(_:)
+◇ Passing 1 argument pose → .laptop to bodyNeverShifts(_:)
+◇ Passing 1 argument activity → "sitting" to atSpeedSixtyAnActivityLastsFiveToTwelveRealSeconds(activity:)
+◇ Passing 1 argument activity → "laptop" to atSpeedSixtyAnActivityLastsFiveToTwelveRealSeconds(activity:)
+◇ Passing 1 argument activity → "nap" to atSpeedSixtyAnActivityLastsFiveToTwelveRealSeconds(activity:)
+◇ Passing 1 argument pose → .sitting to stillMeansStill(_:)
+◇ Passing 1 argument pose → .laptop to stillMeansStill(_:)
+◇ Passing 1 argument pose → .sleeping to stillMeansStill(_:)
+◇ Passing 1 argument pose → .jumping to stillMeansStill(_:)
+◇ Passing 1 argument pose → .dangling to stillMeansStill(_:)
+✔ Test jumpLengthsAgree() passed after 0.794 seconds.
+◇ Passing 1 argument keep → 0 to aWriteThatFailsOrIsCutShortDoesNotSpoilTheNextLine(keep:)
+◇ Passing 1 argument keep → 5 to aWriteThatFailsOrIsCutShortDoesNotSpoilTheNextLine(keep:)
+◇ Passing 1 argument keep → 1000 to aWriteThatFailsOrIsCutShortDoesNotSpoilTheNextLine(keep:)
+◇ Passing 1 argument hideFirst → false to aFrogOpenedWithNoScreenAppearsOnceThereIsOne(hideFirst:)
+◇ Passing 1 argument hideFirst → true to aFrogOpenedWithNoScreenAppearsOnceThereIsOne(hideFirst:)
+✔ Test aBeganLineBeforeTheLastStartedDoesNotCount() passed after 0.801 seconds.
+✔ Test aCroakBeforeBeganIsNotJudged() passed after 0.801 seconds.
+◇ Passing 1 argument speed → 1.0 to hoursOfMadeUpLifeLeaveALogThatTheCheckerPassesAndCountsCorrectly(speed:)
+◇ Passing 1 argument speed → 60.0 to hoursOfMadeUpLifeLeaveALogThatTheCheckerPassesAndCountsCorrectly(speed:)
+✔ Test onlyTheLastRunIsChecked() passed after 0.802 seconds.
+◇ Passing 1 argument activity → "sitting" to anActivityMayEndByTimeUpFrom300To602Seconds(activity:)
+◇ Passing 1 argument activity → "laptop" to anActivityMayEndByTimeUpFrom300To602Seconds(activity:)
+◇ Passing 1 argument activity → "nap" to anActivityMayEndByTimeUpFrom300To602Seconds(activity:)
+◇ Passing 1 argument a → ["--speed", "0"] to rejectsBadOptions(_:)
+◇ Passing 1 argument a → ["--speed", "-1"] to rejectsBadOptions(_:)
+◇ Passing 1 argument a → ["--speed", "fast"] to rejectsBadOptions(_:)
+◇ Passing 1 argument a → ["--speed"] to rejectsBadOptions(_:)
+◇ Passing 1 argument a → ["--what"] to rejectsBadOptions(_:)
 ◇ Passing 2 arguments activity → "sitting", reason → "ownerAway" to anActivityTooLongIsAViolationHoweverItEnded(activity:reason:)
 ◇ Passing 2 arguments activity → "laptop", reason → "ownerAway" to anActivityTooLongIsAViolationHoweverItEnded(activity:reason:)
 ◇ Passing 2 arguments activity → "nap", reason → "ownerAway" to anActivityTooLongIsAViolationHoweverItEnded(activity:reason:)
-◇ Passing 2 arguments activity → "laptop", reason → "dragBegan" to anActivityTooLongIsAViolationHoweverItEnded(activity:reason:)
 ◇ Passing 2 arguments activity → "sitting", reason → "clicked" to anActivityTooLongIsAViolationHoweverItEnded(activity:reason:)
+◇ Passing 2 arguments activity → "laptop", reason → "dragBegan" to anActivityTooLongIsAViolationHoweverItEnded(activity:reason:)
 ◇ Passing 2 arguments activity → "nap", reason → "clicked" to anActivityTooLongIsAViolationHoweverItEnded(activity:reason:)
 ◇ Passing 2 arguments activity → "nap", reason → "macWoke" to anActivityTooLongIsAViolationHoweverItEnded(activity:reason:)
 ◇ Passing 2 arguments activity → "laptop", reason → "macWoke" to anActivityTooLongIsAViolationHoweverItEnded(activity:reason:)
-✔ Test showPoseRejectsAnyOtherName(_:) passed after 0.801 seconds.
-✔ Test theQuietPosesTellTheTruthAboutWhenTheyChange() passed after 0.801 seconds.
-✔ Test windowMovesButTheBodyDoesNot() passed after 0.801 seconds.
-✔ Test jumpBoundariesAreReachedHalfAMicrosecondEarly() passed after 0.801 seconds.
-✔ Test timeUpNeverPicksTheSameActivity() passed after 0.801 seconds.
-✔ Test aClickAfterAStallAndTheChecksOwnLateLineAfterItStillPass() passed after 0.801 seconds.
-✔ Test croaksAreCountedInTheSummary() passed after 0.801 seconds.
-✔ Test anUnreadableLineIsBlamedOnceNotForTheActivityItMayHaveCutInTwo() passed after 0.801 seconds.
-✔ Test aChangeLineMissingAFieldIsUnreadable() passed after 0.801 seconds.
-✔ Test aJumpThatEndedLateLeavesTheNextAwaySleepLateByThatMuchAndNoMore() passed after 0.801 seconds.
-✔ Test severalLateLinesCountTheLargestNotTheSum() passed after 0.801 seconds.
-✔ Test aLateLineMovesTheCroakUpperLimitAndACroakIsCountedInTheReport() passed after 0.802 seconds.
-✔ Test jumpPositions() passed after 0.801 seconds.
-✔ Test theFromMustBeWhatTheFrogWasDoing() passed after 0.801 seconds.
-✔ Test laterLinesThatAreNotChangesStillShowHowLongTheActivityRan() passed after 0.801 seconds.
-✔ Test typingHandsSwapEveryQuarterSecond() passed after 0.801 seconds.
-✔ Test anUnreadableLineDoesNotHideARealViolation() passed after 0.801 seconds.
-✔ Test aDragBeginsWithTheHandAndEndsWithADrop() passed after 0.801 seconds.
-✔ Test zsAppearOneByOne() passed after 0.801 seconds.
-✔ Test aNapMayEndByTimeUpOrAFiveMinuteSilenceOrTheOwnersHandOrAWake() passed after 0.801 seconds.
-✔ Test aJumpStillGoingOnAtTheLastLineIsAViolationWhenItIsTooLong() passed after 0.802 seconds.
-✔ Test readsSpeedAndLog() passed after 0.801 seconds.
-✔ Test theHeartRisesIntoPlaceThenGoes() passed after 0.801 seconds.
-✔ Test dangling() passed after 0.802 seconds.
-✔ Test croakPuffsTheThroatOnOffOn() passed after 0.802 seconds.
-✔ Test rejectsBadOptions(_:) passed after 0.802 seconds.
-✔ Test aJumpEndsOnlyWhenItIsOver() passed after 0.801 seconds.
-✔ Test anAwaySleepMustEndWithinTwoSecondsOfInput() passed after 0.801 seconds.
-✔ Test nextChangeIsNeverLate(_:) passed after 0.802 seconds.
-✔ Test aLateLineExcusesNoReason() passed after 0.802 seconds.
-✔ Test windowStaysClose(_:) passed after 0.802 seconds.
-✔ Test anImpossibleLateLineExcusesNothing() passed after 0.802 seconds.
-✔ Test everyCharacterHasAColor() passed after 0.802 seconds.
-✔ Test theSilenceLimitIsInRealSecondsAtAnySpeed() passed after 0.802 seconds.
-✔ Test stillMeansStill(_:) passed after 0.802 seconds.
-✔ Test aSecondBeganIsAViolation() passed after 0.802 seconds.
-✔ Test onlyTheLastRunIsChecked() passed after 0.802 seconds.
-✔ Test idleSpriteIsTwentyByFourteen() passed after 0.802 seconds.
-✔ Test aStillJumpShowsTheHeartAndHappyFaceForItsWholeLength() passed after 0.802 seconds.
-✔ Test blinkCroakAndSwapBoundariesAreReachedHalfAMicrosecondEarly() passed after 0.802 seconds.
-✔ Test frameBoundsCoverEveryLayer() passed after 0.802 seconds.
-✔ Test jumpEndpoints() passed after 0.802 seconds.
-✔ Test bothSleepsLookTheSame() passed after 0.802 seconds.
-✔ Test blinkShutsTheEyesForTheBlinkLength() passed after 0.802 seconds.
-✔ Test colorsMatchTheReferenceBothWays() passed after 0.801 seconds.
-✔ Test everyActivityHasItsPose() passed after 0.802 seconds.
-✔ Test jumpLengthsAgree() passed after 0.802 seconds.
-✔ Test aLateGapMayBeAsLongAsTheTimeSinceTheLastCheckLine() passed after 0.802 seconds.
-✔ Test startsBesideARightDock() passed after 0.801 seconds.
-✔ Test theReportSaysHowLongTheLogWasQuietAtTheEndFromTheLastLineOnlyACheckAClickOrAWakeWrites() passed after 0.801 seconds.
-✔ Test startsAboveABottomDock() passed after 0.802 seconds.
-✔ Test allGridsMatchTheReference() passed after 0.801 seconds.
-✔ Test airborneCadence() passed after 0.801 seconds.
-✔ Test startsOnTheBottomEdgeWithALeftOrHiddenDock() passed after 0.802 seconds.
-✔ Test bodyNeverShifts(_:) passed after 0.802 seconds.
-✔ Test aLogWithoutAStartedLineIsNotAPass() passed after 0.802 seconds.
-✔ Test sleepingFrogBreathesEvery1_7Seconds() passed after 0.803 seconds.
-✔ Test aRunThatDoesNotBeginSittingIsAViolation(activity:) passed after 0.803 seconds.
-✔ Test aFrogThatIgnoresTheFiveMinuteRuleDoesNotPass() passed after 0.803 seconds.
-✔ Test aLateLineNeverMovesALowerLimit() passed after 0.939 seconds.
-✔ Test anOptionNameIsNotAValue(_:) passed after 0.948 seconds.
-✔ Test theFiveMinuteRuleWaitsOneCheckAfterAJumpEndsAndNoLonger() passed after 1.948 seconds.
-✔ Test aLateLineNeedsAGap() passed after 1.948 seconds.
-✔ Test aJumpNotCausedByAClickIsAViolation() passed after 1.966 seconds.
-✔ Test aBeganLineBeforeTheLastStartedDoesNotCount() passed after 1.966 seconds.
-✔ Test aCroakIsFineWhenSittingOrAtTheLaptopAndWrongAsleepOrInTheAir() passed after 1.966 seconds.
-✔ Test awaySleepStartsAfter300To302SecondsWithoutInput(from:) passed after 1.966 seconds.
-✔ Test theLogMayNotGoSilentForMoreThanSixtyTwoSeconds() passed after 1.966 seconds.
-✔ Test inputDoesNotWakeANap() passed after 1.966 seconds.
-✔ Test showPoseTakesThePoseNames(name:pose:) passed after 1.966 seconds.
-✔ Test croaksLessThanTheLowerLimitOfAwakeTimeApartAreViolations() passed after 1.967 seconds.
-✔ Test anAwaySleepCannotClaimMoreIdleTimeThanHasPassedSinceTheOwnersHand() passed after 1.967 seconds.
-✔ Test anActivityMayEndByTimeUpFrom300To602Seconds(activity:) passed after 1.967 seconds.
-✔ Test theAllowanceIsRealSecondsNotScaledBySpeed() passed after 1.967 seconds.
-✔ Test aNapThatEndsWithoutAnInputCountIsUnreadable() passed after 1.967 seconds.
-✔ Test aDropOnlyFollowsADrag() passed after 1.966 seconds.
-✔ Test anAliveLineMustSayWhereTheFrogIsAndWhatTheRuleThenRequires() passed after 1.966 seconds.
-✔ Test awayCanOnlyComeFromTheRoutine() passed after 1.966 seconds.
-✔ Test anAwakeStretchWithoutACroakLongerThanTheUpperLimitPlusTheAllowanceIsAViolation() passed after 1.967 seconds.
-✔ Test aStuckFrogDoesNotPassEvenIfTheLogKeepsGoing() passed after 1.966 seconds.
-✔ Test lateLinesInTheSameActivityStillEndItsExtraTimeAtItsChange() passed after 1.966 seconds.
-✔ Test awaySleepMayLastForever() passed after 1.967 seconds.
-✔ Test aCroakDueDuringAJumpMayWaitUntilItIsOver() passed after 1.966 seconds.
-✔ Test anUnknownEventIsAViolation() passed after 1.966 seconds.
-✔ Test violationsNameTheLineInTheWholeFile() passed after 1.966 seconds.
-✔ Test anActivityStillGoingOnAtTheLastLineMustNotBeTooLong(activity:) passed after 1.966 seconds.
-✔ Test awaySleepsCountedAreThoseThatBeganAndEndedByTheOwnerReturning() passed after 1.966 seconds.
+◇ Passing 1 argument reopen → false to showingAgainFindsTheStartingCornerOfTheScreensThatAreThereNow(reopen:)
+◇ Passing 1 argument reopen → true to showingAgainFindsTheStartingCornerOfTheScreensThatAreThereNow(reopen:)
+◇ Passing 1 argument name → "" to showPoseRejectsAnyOtherName(_:)
+◇ Passing 1 argument name → "Sitting" to showPoseRejectsAnyOtherName(_:)
+◇ Passing 1 argument name → "nap" to showPoseRejectsAnyOtherName(_:)
+◇ Passing 1 argument name → "awaySleep" to showPoseRejectsAnyOtherName(_:)
+◇ Passing 1 argument name → "sit" to showPoseRejectsAnyOtherName(_:)
+◇ Passing 1 argument name → "jump " to showPoseRejectsAnyOtherName(_:)
+◇ Passing 1 argument name → "all" to showPoseRejectsAnyOtherName(_:)
+◇ Passing 1 argument name → "--log" to showPoseRejectsAnyOtherName(_:)
+✔ Test anActivityStillGoingOnAtTheLastLineMustNotBeTooLong(activity:) passed after 0.808 seconds.
+✔ Test aLateLineMovesNothingForTheActivityAfterIt() passed after 0.809 seconds.
+◇ Passing 1 argument option → "--speed" to anOptionNameIsNotAValue(_:)
+◇ Passing 1 argument option → "--log" to anOptionNameIsNotAValue(_:)
+◇ Passing 1 argument option → "--check-log" to anOptionNameIsNotAValue(_:)
+◇ Passing 1 argument option → "--pose-sheet" to anOptionNameIsNotAValue(_:)
+◇ Passing 1 argument option → "--show-pose" to anOptionNameIsNotAValue(_:)
+✔ Test aStallMayHavePicturesWithinTwoAllowancesOfItsEdgesAndNotBeyond() passed after 0.809 seconds.
+✔ Test theReportSaysHowLongTheLogWasQuietAtTheEndFromTheLastLineOnlyACheckAClickOrAWakeWrites() passed after 0.809 seconds.
+✔ Test anUnreadableLineDoesNotHideARealViolation() passed after 0.809 seconds.
+✔ Test windowMovesButTheBodyDoesNot() passed after 0.810 seconds.
+◇ Passing 1 argument from → "sitting" to awaySleepStartsAfter300To302SecondsWithoutInput(from:)
+◇ Passing 1 argument from → "laptop" to awaySleepStartsAfter300To302SecondsWithoutInput(from:)
+◇ Passing 1 argument from → "nap" to awaySleepStartsAfter300To302SecondsWithoutInput(from:)
+✔ Test violationsNameTheLineInTheWholeFile() passed after 0.815 seconds.
+◇ Passing 1 argument turnOn → true to aRefusalAfterWhichTheSettingIsWhatWasAskedForSaysNothing(turnOn:)
+◇ Passing 1 argument turnOn → false to aRefusalAfterWhichTheSettingIsWhatWasAskedForSaysNothing(turnOn:)
+✔ Test startsBesideARightDock() passed after 0.817 seconds.
+✔ Test aPictureAfterAnEarlierLateLineButInsideALaterStallIsStillInTheMiddleOfIt() passed after 0.821 seconds.
+✔ Test bothSleepsLookTheSame() passed after 0.822 seconds.
+✔ Test aDropOnlyFollowsADrag() passed after 0.822 seconds.
+✔ Test aDamagedAliveLineIsOneViolationNotAStringOfThem() passed after 0.824 seconds.
+✔ Test startsOnTheBottomEdgeWithALeftOrHiddenDock() passed after 0.824 seconds.
+✔ Test startsAboveABottomDock() passed after 0.824 seconds.
+✔ Test showPoseTakesThePoseNames(name:pose:) passed after 0.844 seconds.
+✔ Test everyActivityHasItsPose() passed after 0.869 seconds.
+✔ Test extremeButReadableNumbersAreJudgedNotTrusted() passed after 0.892 seconds.
+✔ Test awayEndedByAClickMayHaveAnyIdleTimeBecauseTheClickIsTheInput() passed after 1.235 seconds.
+✔ Test anEmptyLogIsNotAPass() passed after 1.643 seconds.
+✔ Test theFiveMinuteRuleWaitsOneCheckAfterAJumpEndsAndNoLonger() passed after 1.643 seconds.
+✔ Test croaksLessThanTheLowerLimitOfAwakeTimeApartAreViolations() passed after 1.643 seconds.
+✔ Test anAwaySleepOpenedWithNobodyThereMayStartAtAnyIdleEvenIfTheFirstCheckWasLate() passed after 1.643 seconds.
+✔ Test aNapThatEndsWithoutAnInputCountIsUnreadable() passed after 1.643 seconds.
+✔ Test afterADamagedLineTheCroakCountStartsAgainWithoutJudging() passed after 1.675 seconds.
+✔ Test aLateLineExcusesNoReason() passed after 1.675 seconds.
+✔ Test theReportKeepsTheLongestBelievableLateGapAndZeroWhenThereIsNone() passed after 1.675 seconds.
+✔ Test typingHandsSwapEveryQuarterSecond() passed after 1.676 seconds.
+✔ Test frameBoundsCoverEveryLayer() passed after 1.676 seconds.
+✔ Test anAliveLineLimitMovesOnlyByALateLine() passed after 1.761 seconds.
+✔ Test timeUpNeverPicksTheSameActivity() passed after 1.760 seconds.
+✔ Test anAwaySleepCannotClaimMoreIdleTimeThanHasPassedSinceTheOwnersHand() passed after 1.761 seconds.
+✔ Test anAwaySleepMustEndWithinTwoSecondsOfInput() passed after 1.778 seconds.
+✔ Test aLateLineMovesTheCroakUpperLimitAndACroakIsCountedInTheReport() passed after 1.810 seconds.
+✔ Test aCroakDueDuringAJumpMayWaitUntilItIsOver() passed after 1.813 seconds.
+✔ Test aLateLineMovesTheUpperLimitOfTheActivityItFellInByTheGapMinusTwo() passed after 1.818 seconds.
+✔ Test anImpossibleLateLineExcusesNothing() passed after 1.819 seconds.
+✔ Test jumpBoundariesAreReachedHalfAMicrosecondEarly() passed after 1.818 seconds.
+✔ Test colorsMatchTheReferenceBothWays() passed after 1.818 seconds.
+✔ Test nextChangeIsNeverLate(_:) passed after 1.818 seconds.
+✔ Test aStillJumpShowsTheHeartAndHappyFaceForItsWholeLength() passed after 1.818 seconds.
+✔ Test aFrogWhoseChecksDiedInAwaySleepDoesNotPassBecauseItsAnimationKeepsWriting() passed after 1.819 seconds.
+✔ Test jumpPositions() passed after 1.818 seconds.
+✔ Test boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:) passed after 1.818 seconds.
+✔ Test anAwakeStretchWithoutACroakLongerThanTheUpperLimitPlusTheAllowanceIsAViolation() passed after 1.818 seconds.
+✔ Test blinkShutsTheEyesForTheBlinkLength() passed after 1.818 seconds.
+✔ Test sleepingFrogBreathesEvery1_7Seconds() passed after 1.818 seconds.
+✔ Test airborneCadence() passed after 1.818 seconds.
+✔ Test theLogMayNotGoSilentForMoreThanSixtyTwoSeconds() passed after 1.818 seconds.
+✔ Test everyCharacterHasAColor() passed after 1.818 seconds.
+✔ Test theHeartRisesIntoPlaceThenGoes() passed after 1.819 seconds.
+✔ Test jumpEndpoints() passed after 1.818 seconds.
+✔ Test aLateLineMovesTheLimitOfAJump() passed after 1.818 seconds.
+✔ Test numbersInTheLogMayBeNumbersOrText() passed after 1.818 seconds.
+✔ Test blinkCroakAndSwapBoundariesAreReachedHalfAMicrosecondEarly() passed after 1.818 seconds.
+✔ Test allGridsMatchTheReference() passed after 1.819 seconds.
+✔ Test inputDoesNotWakeANap() passed after 1.818 seconds.
 ◇ Passing 1 argument seed → 0 to aDayNeverGetsStuck(seed:)
 ◇ Passing 1 argument seed → 1 to aDayNeverGetsStuck(seed:)
 ◇ Passing 1 argument seed → 2 to aDayNeverGetsStuck(seed:)
@@ -680,7 +656,6 @@ Build complete! (35.66s)
 ◇ Passing 1 argument seed → 19 to aDayNeverGetsStuck(seed:)
 ◇ Passing 1 argument seed → 20 to aDayNeverGetsStuck(seed:)
 ◇ Passing 1 argument seed → 21 to aDayNeverGetsStuck(seed:)
-Frog: could not read /var/folders/3y/d51nk7gd5yg1yxbxrpzq6l8r0000gn/T/frog-launcher-tests-B688EF8B-CC2C-4A08-A77B-96B0B14D09F4/nope.log: No such file or directory
 ◇ Passing 1 argument seed → 22 to aDayNeverGetsStuck(seed:)
 ◇ Passing 1 argument seed → 23 to aDayNeverGetsStuck(seed:)
 ◇ Passing 1 argument seed → 24 to aDayNeverGetsStuck(seed:)
@@ -759,8 +734,8 @@ Frog: could not read /var/folders/3y/d51nk7gd5yg1yxbxrpzq6l8r0000gn/T/frog-launc
 ◇ Passing 1 argument seed → 97 to aDayNeverGetsStuck(seed:)
 ◇ Passing 1 argument seed → 98 to aDayNeverGetsStuck(seed:)
 ◇ Passing 1 argument seed → 99 to aDayNeverGetsStuck(seed:)
-◇ Passing 1 argument seed → 100 to aDayNeverGetsStuck(seed:)
 ◇ Passing 1 argument seed → 101 to aDayNeverGetsStuck(seed:)
+◇ Passing 1 argument seed → 100 to aDayNeverGetsStuck(seed:)
 ◇ Passing 1 argument seed → 102 to aDayNeverGetsStuck(seed:)
 ◇ Passing 1 argument seed → 103 to aDayNeverGetsStuck(seed:)
 ◇ Passing 1 argument seed → 104 to aDayNeverGetsStuck(seed:)
@@ -859,285 +834,313 @@ Frog: could not read /var/folders/3y/d51nk7gd5yg1yxbxrpzq6l8r0000gn/T/frog-launc
 ◇ Passing 1 argument seed → 197 to aDayNeverGetsStuck(seed:)
 ◇ Passing 1 argument seed → 198 to aDayNeverGetsStuck(seed:)
 ◇ Passing 1 argument seed → 199 to aDayNeverGetsStuck(seed:)
-✔ Test anAwaySleepOpenedWithNobodyThereMayStartAtAnyIdleEvenIfTheFirstCheckWasLate() passed after 7.504 seconds.
-✔ Test aDamagedAliveLineIsOneViolationNotAStringOfThem() passed after 7.504 seconds.
-✔ Test aliveLinesMustBeSixtyTwoSecondsApartFromBeganToTheEnd() passed after 7.504 seconds.
-✔ Test aNapThatBecomesAnAwaySleepIsOneNapAndOneAwaySleep() passed after 7.504 seconds.
-✔ Test numbersInTheLogMayBeNumbersOrText() passed after 7.504 seconds.
-✔ Test atSpeedSixtyAwaySleepStartsAtFiveToSevenSeconds() passed after 7.504 seconds.
-✔ Test normalLaunchHasNoDevelopmentOptions() passed after 7.504 seconds.
-✔ Test aChangeBeforeBeganIsAViolation() passed after 7.504 seconds.
-✔ Test theKnowledgeComesBackAfterTheNextReadableChange() passed after 7.504 seconds.
-✔ Test lateChecksAreCounted() passed after 7.504 seconds.
-✔ Test theCroakCountIsAwakeTimeAndNeitherSleepCounts() passed after 7.504 seconds.
-✔ Test atSpeedSixtyAnActivityLastsFiveToTwelveRealSeconds(activity:) passed after 7.504 seconds.
-✔ Test aLateLineThatTheMiddleOfTheStallRuleDisprovesIsNotCountedNorTheLongest() passed after 7.504 seconds.
-✔ Test tenMoreWaysToFoolTheCheckerAllFail() passed after 7.505 seconds.
-✔ Test aLateLineMovesNothingForTheActivityAfterIt() passed after 7.504 seconds.
-✔ Test aValueThatMerelyStartsWithOneDashIsStillAValue() passed after 7.504 seconds.
-✔ Test theLogsSpeedIsInTheReportAndMayBeNumberOrText() passed after 7.504 seconds.
-✔ Test anAliveLineLimitMovesOnlyByALateLine() passed after 7.504 seconds.
-✔ Test theReportKeepsTheLongestBelievableLateGapAndZeroWhenThereIsNone() passed after 7.504 seconds.
-✔ Test aLateLineMovesTheUpperLimitOfTheActivityItFellInByTheGapMinusTwo() passed after 7.504 seconds.
-✔ Test anActivityTooLongIsAViolationHoweverItEnded(activity:reason:) passed after 7.504 seconds.
-✔ Test awayEndedByAClickMayHaveAnyIdleTimeBecauseTheClickIsTheInput() passed after 7.504 seconds.
-✔ Test anAwaySleepWhoseStartWasLostIsNotCountedButItsEndIsStillChecked() passed after 7.504 seconds.
-✔ Test aFewPicturesAtOneMomentAfterALongSilenceAreWhatAStallLeavesAndProveNothingAboutTheStall() passed after 7.505 seconds.
-✔ Test aStallMayHavePicturesWithinTwoAllowancesOfItsEdgesAndNotBeyond() passed after 7.504 seconds.
-✔ Test extremeButReadableNumbersAreJudgedNotTrusted() passed after 7.504 seconds.
-✔ Test nothingIsReadAsAWholeButDamagedFilesStillGetAnAnswer() passed after 7.504 seconds.
-✔ Test aCroakInTheSameCheckThatWakesTheFrogIsFine() passed after 7.504 seconds.
-✔ Test aCleanLogHasNoViolationsAndSaysWhatItSaw() passed after 7.504 seconds.
-✔ Test anEmptyLogIsNotAPass() passed after 7.504 seconds.
-✔ Test aLateLineMovesTheLimitOfAJump() passed after 7.505 seconds.
-✔ Test whatAnEarlierLateLineCoversIsItsOwnSpanOnlyNotAnythingBeforeIt() passed after 7.504 seconds.
-✔ Test aBlankLineIsNotAProblem() passed after 7.504 seconds.
-✔ Test aSittingThatRestartsBecauseTheMacWokeIsNew() passed after 7.505 seconds.
-✔ Test aCroakBeforeBeganIsNotJudged() passed after 7.504 seconds.
-✔ Test aMacWakeOnlyMakesTheFrogSit() passed after 7.505 seconds.
-✔ Test aPictureAfterAnEarlierLateLineButInsideALaterStallIsStillInTheMiddleOfIt() passed after 7.504 seconds.
-✔ Test aLogWithoutABeganLineIsNotAPass() passed after 7.504 seconds.
-✔ Test aLateLineMovesTheAliveLimitByItsGapMinusTwoAndOnlyForTheNextAlive() passed after 7.504 seconds.
-✔ Test napsWithInputAreCountedOnlyWhenTheyEndByTimeUpOrAwayAndHadInput() passed after 7.504 seconds.
-✔ Test afterADamagedLineTheCroakCountStartsAgainWithoutJudging() passed after 7.504 seconds.
-✔ Test aLateLineMovesTheLimitForAwaySleepStartAndEnd() passed after 7.504 seconds.
-✔ Test aJumpComesFromAClickAndEndsAfterThreePointTwoSeconds() passed after 7.504 seconds.
-✔ Test awayCanStartAtAnyIdleIfTheAppWasOpenedWithNobodyThere() passed after 7.504 seconds.
-✔ Test timeNeverRunsBackward() passed after 7.504 seconds.
-✔ Test aSmallLateLineDoesNotSwitchOffTheMiddleOfAStallRuleForPicturesOutsideItsOwnSpan() passed after 7.505 seconds.
-✔ Test showPoseNeedsAValue() passed after 7.504 seconds.
-✔ Test anActionAlreadyQueuedWhenItIsCancelledNeverRuns() passed after 7.509 seconds.
-✔ Test anAwaySleepEndsOnlyWithInputOrAMacWake() passed after 7.505 seconds.
-✔ Test askingLaterForgetsOldRecords() passed after 6.751 seconds.
-✔ Test clearEmptiesTheMeter() passed after 6.751 seconds.
-✔ Test allInputIsActive() passed after 6.751 seconds.
-✔ Test aDifferentShareAndWindowAreUsed() passed after 6.751 seconds.
-✔ Test theWindowIsExactlyTheLastTwoMinutes() passed after 6.751 seconds.
-✔ Test noInputIsQuiet() passed after 6.751 seconds.
-✔ Test sixtyOfOneTwentyIsActive() passed after 6.751 seconds.
-✔ Test fiftyNineOfOneTwentyIsBetween() passed after 6.751 seconds.
-✔ Test emptyMeterIsBetween() passed after 6.751 seconds.
-✔ Test shareIsOfRecordedSecondsNotOfTheWholeWindow() passed after 6.751 seconds.
-✔ Test aRecordExactlyOneWindowOldIsForgotten() passed after 6.752 seconds.
-✔ Test oneSecondOfInputIsBetween() passed after 6.750 seconds.
-✔ Test inputFrom121SecondsAgoIsForgotten() passed after 6.750 seconds.
-✔ Test idleIsTimeSinceTheOwnersLastSignAndNeverShrinks() passed after 6.747 seconds.
-✔ Test clickDuringJumpIsIgnored() passed after 6.747 seconds.
-✔ Test lateTickInAwaySleepAfterInputStillReturns() passed after 6.747 seconds.
-✔ Test aLongRunKeepsOnlyTheWindow() passed after 6.752 seconds.
-✔ Test aLateLineThatCoversPicturesWrittenInTheMiddleOfItsStallIsFalse() passed after 7.506 seconds.
-✔ Test croakWaitsForAJump() passed after 6.747 seconds.
-✔ Test clickWakesANap() passed after 6.747 seconds.
-✔ Test dropStartsSitting() passed after 6.747 seconds.
-✔ Test clickOrDragAfterTheJumpIsOverReturnsBothChanges() passed after 6.747 seconds.
-✔ Test aFrogWhoseChecksDiedInAwaySleepDoesNotPassBecauseItsAnimationKeepsWriting() passed after 7.506 seconds.
-✔ Test aStrayDropChangesNothing() passed after 6.747 seconds.
-✔ Test callsThatDoNothing() passed after 6.747 seconds.
-✔ Test awayBeatsTheRoutine() passed after 6.747 seconds.
-✔ Test inputDoesNotWakeANap() passed after 6.747 seconds.
-✔ Test macWakeClearsTheActivityMeter() passed after 6.747 seconds.
-✔ Test boundsCoverEveryFrameIncludingBlinkAndCroak(_:_:) passed after 7.509 seconds.
-✔ Test macWakeDuringAJumpLetsItFinish() passed after 6.747 seconds.
-✔ Test macWakeSits() passed after 6.747 seconds.
-✔ Test napBecomesAwaySleep() passed after 6.747 seconds.
-✔ Test openingWithNobodyThere() passed after 6.747 seconds.
-✔ Test macWakeDuringADragDoesNothing() passed after 6.747 seconds.
-✔ Test clickOrDragWorksDuringAwaySleep() passed after 6.747 seconds.
-✔ Test nothingInterruptsAJump() passed after 6.747 seconds.
-✔ Test changeComesBeforeBlinkAndCroak() passed after 6.747 seconds.
-✔ Test ignoredCallsMakeNoBlinkOrCroak() passed after 6.746 seconds.
-✔ Test nothingInterruptsADrag() passed after 6.747 seconds.
-✔ Test macWakeWhileSittingStartsANewSittingPeriod() passed after 6.747 seconds.
-✔ Test wakeAfterATickWithEnormousIdleCausesNoAwaySleep() passed after 6.746 seconds.
-✔ Test sleepDoesNotCountTowardACroak() passed after 6.747 seconds.
-✔ Test convertedNapWakesOnReturn() passed after 6.746 seconds.
-✔ Test inputBetweenChecksStillCountsAsInput() passed after 6.747 seconds.
-✔ Test awayInterruptsAtOnce() passed after 6.747 seconds.
-✔ Test matchesPublishedSplitMix64() passed after 6.746 seconds.
-✔ Test sameSeedSameNumbers() passed after 6.746 seconds.
-✔ Test spedUpLeavesBlinksAndJumpsAlone() passed after 6.746 seconds.
-✔ Test spedUpDividesExactlyFourFields() passed after 6.746 seconds.
-✔ Test standardValues() passed after 6.746 seconds.
-✔ Test aSpedUpBrainActivitiesLastFiveToTenSeconds() passed after 6.746 seconds.
-✔ Test weightsMatchTheTable() passed after 6.746 seconds.
-✔ Test aLateTickGivesAtMostOneOfEachAndRestartsTheClocks() passed after 6.746 seconds.
-✔ Test anyBytesWhatsoeverGetAnAnswer() passed after 7.507 seconds.
-✔ Test atSpeedSixtyTheWindowIsTwoSeconds() passed after 6.746 seconds.
-✔ Test startsSitting() passed after 6.746 seconds.
-✔ Test awaySleepHasNoTimeLimit() passed after 6.747 seconds.
-✔ Test aLargeFractionalStartAndOddTicksChangeNothing() passed after 6.746 seconds.
-✔ Test returnStartsAFullSittingPeriod() passed after 6.747 seconds.
-✔ Test neverRepeats() passed after 6.746 seconds.
-✔ Test inputNeverShortensAnyActivity() passed after 6.746 seconds.
-✔ Test returningNeverJumps() passed after 6.747 seconds.
-✔ Test blinkGaps() passed after 6.746 seconds.
-✔ Test aLateTickMidActivityBlinksOnceAndTimesTheNextFromNow() passed after 6.746 seconds.
-✔ Test inputExactlyOneTickAgoCountsAsInput() passed after 6.746 seconds.
-✔ Test weightsFollowTheTable() passed after 6.746 seconds.
-✔ Test idleExactlyOneTickAgoCountsAndJustOverDoesNot() passed after 6.746 seconds.
-✔ Test routineOnlyIsOutOfReachOfTheFiveMinuteRule() passed after 6.746 seconds.
-✔ Test inputNeverCutsAnActivityShort() passed after 6.746 seconds.
-✔ Test choiceUsesTheLastTwoMinutes() passed after 6.746 seconds.
-✔ Test aCroakDueAtTheStartOfANapWaitsForTheEndOfIt() passed after 6.746 seconds.
-✔ Test changeEventsCarryTimeUpAndTheRightFrom() passed after 6.746 seconds.
-✔ Test aCheckCountsInputExactlyAsTheMeterDoes() passed after 6.745 seconds.
-✔ Test theGapSinceTheLastCheckIsWhatCounts() passed after 6.745 seconds.
-✔ Test aCallThatIsNotACheckLeavesItAlone() passed after 6.745 seconds.
-✔ Test noCheckYetCountsNoInput() passed after 6.745 seconds.
-✔ Test aLateGapOfInputIsOneRecordOfInput() passed after 6.744 seconds.
-✔ Test wakesLoseNoAwakeTime() passed after 6.733 seconds.
-✔ Test aGapDuringAJumpGivesOneChangePerTick() passed after 6.732 seconds.
-✔ Test croaksEvery300To600AwakeSeconds() passed after 6.746 seconds.
-✔ Test neverCroaksOrBlinksAsleep() passed after 6.746 seconds.
-✔ Test poseSheetHasTheRightSizeAndEveryKindOfPicture() passed after 7.510 seconds.
-✔ Test eachInputIsCountedOnce() passed after 6.746 seconds.
-✔ Test activitiesLast300To600() passed after 6.747 seconds.
-✔ Test inputJustOutsideTheWindowDoesNotCount() passed after 6.747 seconds.
-✔ Test halfTheWindowIsActiveAndOneSecondLessIsNot() passed after 6.747 seconds.
-✔ Test noBacklogAfterAGap() passed after 6.733 seconds.
-✔ Test poseSheetPicturesAreTheRightWayUpAndNotMirrored() passed after 7.511 seconds.
-✔ Test poseSheetReportsAFileItCannotWrite() passed after 7.512 seconds.
-✔ Test theLiveScheduleKeepsWorkingWhileAMenuIsOpen() passed after 7.512 seconds.
-✔ Test theLiveScheduleFiresOnceAndNotEarly() passed after 7.513 seconds.
-✔ Test theFrogNeverTakesTheKeyboard() passed after 7.513 seconds.
-✔ Test checkLogOnDamagedEmptyAndCutOffFilesNeverCrashes() passed after 7.513 seconds.
-✔ Test theLiveScheduleIsPreciseEnoughForThirtyRedrawsASecond() passed after 7.512 seconds.
-✔ Test theWholeCheckLogRunPrintsTheReportOnStandardOutputAndReturnsTheCode() passed after 7.513 seconds.
-✔ Test menuHasThreeItemsInOrder() passed after 7.513 seconds.
-✔ Test theWindowKeepsItsFeetStillWhenItsSizeChanges() passed after 7.512 seconds.
-✔ Test theLogAddsToAnExistingFile() passed after 7.513 seconds.
-✔ Test needsApprovalOpensSettings() passed after 7.512 seconds.
-✔ Test notAvailableInTheDevelopmentCopy() passed after 7.512 seconds.
-✔ Test reopeningShowsAHiddenFrog() passed after 7.512 seconds.
-✔ Test theMenuBarIconIsConnectedToOurMenuAndOpeningItAsksTheSystem() passed after 7.512 seconds.
-✔ Test theNoteGoesAwayWhenTheRealSettingChangedSinceTheRefusal(startsOn:) passed after 7.513 seconds.
-✔ Test aMacWakeMakesTheFrogSitEvenIfItAlreadySatAndIsLogged() passed after 7.512 seconds.
-✔ Test iconCoversExactlyTheArtRows() passed after 7.512 seconds.
-✔ Test aReadingThatMakesNoSenseIsClampedBeforeTheBrainAndTheLogSeeIt() passed after 7.512 seconds.
-✔ Test theCheckReadsInputOnceASecondAndNotBefore() passed after 7.512 seconds.
-✔ Test aRefusedTurnOnSaysSoWhenTheMenuNextOpensAndTheCheckmarkStaysOff() passed after 7.512 seconds.
-✔ Test unpausingRedrawsEvenWhenThePictureIsTheSame() passed after 7.512 seconds.
-✔ Test samePoseDoesNotRestart() passed after 7.512 seconds.
-✔ Test pausingMidJumpThenResumingShowsTheCurrentMoment() passed after 7.512 seconds.
-✔ Test aRefusalThatLeavesTheSystemSayingApprovalOrUnavailableKeepsThatTitleNotTheNote(approval:) passed after 7.512 seconds.
-✔ Test drawingNeverPutsTheWindowOnScreenButShowingDoes() passed after 7.512 seconds.
-✔ Test unpausingDrawsOnce() passed after 7.512 seconds.
-✔ Test jumpOnScreen() passed after 7.512 seconds.
-✔ Test sleepingAndDanglingJustPlay() passed after 7.512 seconds.
-✔ Test maxLiftShapesTheWholeJump() passed after 7.512 seconds.
-✔ Test otherWaitsCarryTheirTolerance() passed after 7.512 seconds.
-✔ Test theLiveAppLogStartsWithTheCommitAndUsesTheAnimationClock() passed after 7.512 seconds.
-✔ Test everyWaitDuringAJumpIsStrict() passed after 7.512 seconds.
-✔ Test aWaitMayRunLateByATenthOfItSelfAndNeverMoreThanATenthOfASecond() passed after 7.512 seconds.
-✔ Test showPoseHoldsThatPoseOnTheRealWindow() passed after 7.512 seconds.
-✔ Test checkmarkFollowsTheRealSetting() passed after 7.512 seconds.
-✔ Test drawsEveryArtPixelRightWayUpAndSharp(scale:) passed after 7.512 seconds.
-✔ Test numbersReadBackAsTheSameNumber() passed after 7.512 seconds.
-✔ Test checkLogOnAFileItCannotReadExitsTwoWithAReadableMessage() passed after 7.512 seconds.
-✔ Test stillShowsOnePictureAndNoTimers() passed after 7.512 seconds.
-✔ Test oneActionAtATime() passed after 7.512 seconds.
-✔ Test newPoseRestarts() passed after 7.512 seconds.
-✔ Test everyLineFromOneClickOrWakeHasTheSameTimeEvenWhenTheClockMovesWhileItWorks() passed after 7.512 seconds.
-✔ Test pausedDrawsNothing() passed after 7.512 seconds.
-✔ Test laptopBlinksAndCroaksToo() passed after 7.512 seconds.
-✔ Test failureLeavesItOff() passed after 7.512 seconds.
-✔ Test blinkPlaysOnceThenStops() passed after 7.512 seconds.
-✔ Test croakPlaysItsPhases() passed after 7.512 seconds.
-✔ Test sittingBlinksEveryFourSecondsAndCroaksEveryTen() passed after 7.512 seconds.
-✔ Test unchangedFrameIsNotRedrawn() passed after 7.512 seconds.
-✔ Test windowChangesWithThePicture() passed after 7.512 seconds.
-✔ Test aBlinkDoesNotCarryOverToANewPose() passed after 7.512 seconds.
-✔ Test theRoutineBeginsSittingAndSaysSo() passed after 7.512 seconds.
-✔ Test choosingTurnsTheSettingOnThenOff() passed after 7.512 seconds.
-✔ Test numbersInDetailsReadBackAsTheSameNumberToo() passed after 7.512 seconds.
-✔ Test noLogPathWritesNothing() passed after 7.512 seconds.
-✔ Test aCancelledActionNeverFires() passed after 7.512 seconds.
-✔ Test becomingActiveIsLogged() passed after 7.512 seconds.
-✔ Test checkLogOnABadLogExitsOneAndNamesTheLine() passed after 7.512 seconds.
-✔ Test aRefusalThatLeavesTheSettingAsItWasStillSaysSoEvenIfItIsAskedAgainAndWorks() passed after 7.512 seconds.
-✔ Test validOptionsStartTheApp() passed after 7.512 seconds.
-✔ Test aCancelledLiveActionNeverFires() passed after 7.512 seconds.
-✔ Test aPinnedTimeStampsEveryLineInsideAndNothingAfter() passed after 7.512 seconds.
-✔ Test aRefusalChangesNothingElseInTheMenu() passed after 7.512 seconds.
-✔ Test aCheckAtTheEndOfAJumpThatComesAHairEarlyIsNotLost() passed after 7.512 seconds.
-✔ Test approvalAndUnavailableKeepTheirOwnTitlesAfterARefusal() passed after 7.512 seconds.
-✔ Test aRefusalAfterWhichTheSettingIsWhatWasAskedForSaysNothing(turnOn:) passed after 7.512 seconds.
-✔ Test normalLaunchSitsShowsItsWindowAndOnlyWaitsForTheNextCheck() passed after 7.511 seconds.
-✔ Test aLineStartsOnItsOwnLineAfterAFileThatEndedMidLine() passed after 7.512 seconds.
-✔ Test nothingIsLoggedAboutWhatTheOwnerTypesOrWhichAppsAreOpen() passed after 7.511 seconds.
-✔ Test oneLinePerEventWhateverTheDetails() passed after 7.511 seconds.
-✔ Test theLogShowsWhatWasDrawnAndWhereTheWindowIs() passed after 7.511 seconds.
-✔ Test aFrogOpenedWithNoScreenAppearsOnceThereIsOne(hideFirst:) passed after 7.511 seconds.
-✔ Test theNoteGoesAwayOnceTheOtherWayIsChosenAndSucceeds() passed after 7.511 seconds.
-✔ Test aHiddenFrogStaysHiddenWhateverIsPlayed() passed after 7.511 seconds.
-✔ Test aLogThatCannotBeOpenedStopsTheLaunchWithAReadableMessage() passed after 7.511 seconds.
-✔ Test theLiveAppPassesShowPoseOn() passed after 7.511 seconds.
-✔ Test onlyTheRealAppCanUseTheStartupService(id:) passed after 7.511 seconds.
-✔ Test theFrogEndsAwaySleepWhenTheOwnerComesBackAndWritesWhyAndWhen() passed after 7.511 seconds.
-✔ Test showingAgainFindsTheStartingCornerOfTheScreensThatAreThereNow(reopen:) passed after 7.511 seconds.
-✔ Suite ActivityMeterTests passed after 7.514 seconds.
-✔ Suite BrainPriorityTests passed after 7.514 seconds.
-✔ Suite SeededRandomTests passed after 7.515 seconds.
-✔ Suite TimingsTests passed after 7.514 seconds.
-✔ Suite BrainInputReportTests passed after 7.514 seconds.
-✔ Test aDayNeverGetsStuck(seed:) passed after 6.879 seconds.
-✔ Suite BrainLifetimeTests passed after 7.658 seconds.
-✔ Test aLooseWaitIsNeverEarlyAndRunsBeforeALaterOneAndMenusDoNotStopIt() passed after 7.681 seconds.
-✔ Test theLiveAppReadsInputFromTheSystemAndAnyOtherSourceIsReplaceable() passed after 7.681 seconds.
-✔ Test aRefusedTurnOffSaysSoAndTheCheckmarkStaysOn() passed after 7.711 seconds.
-✔ Test anAliveLineComesEverySixtyRealSecondsWhateverTheSpeed() passed after 7.783 seconds.
-✔ Test theDemosOwnWaitsFollowTheSameToleranceRule() passed after 7.787 seconds.
-✔ Test aSpeedStartsTheAppWithShrunkTimings() passed after 7.787 seconds.
-✔ Test checkLogUsesTheSpeedToScaleItsLimits() passed after 7.788 seconds.
-✔ Test roughlyEqualOverall() passed after 7.213 seconds.
-✔ Suite BrainRoutineTests passed after 7.977 seconds.
-✔ Test honestLivesWithStallsAndWakesAndClicksNeverGetAViolation(speed:) passed after 8.881 seconds.
-✔ Test aWriteThatFailsOrIsCutShortDoesNotSpoilTheNextLine(keep:) passed after 8.884 seconds.
-✔ Test aFrogOpenedWithNobodyThereSleepsAtOnceAndSaysItWasNobody() passed after 8.887 seconds.
-✔ Test theStartedLineSaysTheSpeedAndTheSeed() passed after 8.888 seconds.
-✔ Test theNoteIsAskedOfTheSystemNotRememberedAsTheSetting() passed after 8.915 seconds.
-✔ Test checkLogChecksTheLogsSpeedAgainstTheOneGiven() passed after 8.917 seconds.
-✔ Test hoursOfMadeUpLifeLeaveALogThatTheCheckerPassesAndCountsCorrectly(speed:) passed after 19.667 seconds.
-✔ Test logLinesAreJSON() passed after 19.673 seconds.
-✔ Test theLiveAppWiresTheDevelopmentCopyOutOfTheStartupSetting() passed after 19.673 seconds.
-✔ Test aLooseWaitCanBeCancelledToo() passed after 20.078 seconds.
-✔ Test aVisibleFrogIsNotMovedWhenTheScreenChanges() passed after 20.094 seconds.
-✔ Test aLateCheckIsWrittenBeforeWhatItChanges() passed after 20.103 seconds.
-✔ Test invalidOrNotBuiltOptionsAreRefused(_:) passed after 20.106 seconds.
-✔ Test theBrainsBlinksAndCroaksReachTheFrogsPicture() passed after 20.385 seconds.
-✔ Test showPoseHasNoBrainNoCheckAndNoInputReading() passed after 20.467 seconds.
-✔ Test aFileThatCannotBeOpenedThrows() passed after 20.468 seconds.
-✔ Test checkLogSaysHowManyTimesTheFrogCroaked() passed after 20.468 seconds.
-✔ Test detailsCannotReplaceTheTimeOrTheEvent() passed after 20.468 seconds.
-✔ Test checkLogNeverTouchesTheFile() passed after 20.469 seconds.
-✔ Test aClickOrAWakeAfterAStallIsPrecededByTheLateLineThatExplainsIt() passed after 20.472 seconds.
-✔ Test theSystemsWakeNotificationReachesTheFrog() passed after 20.477 seconds.
-✔ Test aNapThatBecomesAnAwaySleepKeepsItsPictureAndItsAnimation() passed after 20.485 seconds.
-✔ Test theAppsOwnStartingScreenIsTheMainScreen() passed after 20.486 seconds.
-✔ Test aSleepingFrogDrawsExactlyWhenItsPictureChangesAndNotOftener() passed after 20.506 seconds.
-✔ Test theSystemReaderGivesAPlainNumberOfSecondsAndNothingElse() passed after 20.561 seconds.
-✔ Test checkLogOnAContinuedLogLooksOnlyAtTheLastRun() passed after 20.562 seconds.
-✔ Test aFrogOpenedWithNobodyThereWhoseFirstCheckIsLateStillPasses() passed after 20.567 seconds.
-✔ Test hideBecomesShow() passed after 20.567 seconds.
-✔ Test jumpingRepeatsWithOneSecondOfSittingBetween() passed after 20.574 seconds.
-✔ Test poseSheetWritesAReadableImageAndExitsWithoutOpeningTheApp() passed after 20.778 seconds.
-✔ Test aLogThatIsContinuedStillChecksTheLastRunOnly() passed after 20.885 seconds.
-✔ Test theNoteStaysThroughSeveralOpensAndChoosingItTriesAgain() passed after 21.032 seconds.
-✔ Test checkLogOnAGoodLogExitsZeroAndSaysWhatItSaw() passed after 21.034 seconds.
-✔ Test launchShowsHidingRemovesAndReopeningRestoresTheWindow() passed after 21.043 seconds.
-✔ Test aCheckIsLateOnlyWhenMoreThanTheAllowanceAfterTheLast() passed after 21.074 seconds.
-✔ Test theRealAppPassesEverythingToTheSystem() passed after 21.075 seconds.
-✔ Test hideAndQuitItemsCallTheirOwnClosures() passed after 21.161 seconds.
-✔ Test realAppItemsStayEnabledWithNoChangeToTheirTitles() passed after 21.161 seconds.
-✔ Test theDemoKeepsRunningPastItsFirstStep() passed after 21.191 seconds.
-✔ Test theOwnersClickJumpsAndTheJumpEndsOnTime() passed after 21.204 seconds.
-✔ Test theDevelopmentTimingsAreTheOnesAskedFor() passed after 21.204 seconds.
-✔ Test theRealScreenWatcherSeesAWindowMovingOntoARealScreenEvenIfItLeavesAtOnce() passed after 21.205 seconds.
-✔ Test run with 354 tests passed after 21.209 seconds.
+✔ Test idleSpriteIsTwentyByFourteen() passed after 7.938 seconds.
+✔ Test zsAppearOneByOne() passed after 7.938 seconds.
+✔ Test aLogWithoutABeganLineIsNotAPass() passed after 7.938 seconds.
+✔ Test aRunThatDoesNotBeginSittingIsAViolation(activity:) passed after 7.938 seconds.
+✔ Test windowStaysClose(_:) passed after 7.938 seconds.
+✔ Test aLogWithoutAStartedLineIsNotAPass() passed after 7.938 seconds.
+✔ Test aSittingThatRestartsBecauseTheMacWokeIsNew() passed after 7.938 seconds.
+✔ Test dangling() passed after 7.938 seconds.
+✔ Test aFewPicturesAtOneMomentAfterALongSilenceAreWhatAStallLeavesAndProveNothingAboutTheStall() passed after 7.938 seconds.
+✔ Test bodyNeverShifts(_:) passed after 7.938 seconds.
+✔ Test aliveLinesMustBeSixtyTwoSecondsApartFromBeganToTheEnd() passed after 7.938 seconds.
+✔ Test theQuietPosesTellTheTruthAboutWhenTheyChange() passed after 7.938 seconds.
+✔ Test awaySleepsCountedAreThoseThatBeganAndEndedByTheOwnerReturning() passed after 7.938 seconds.
+✔ Test lateChecksAreCounted() passed after 7.938 seconds.
+✔ Test aNapThatBecomesAnAwaySleepIsOneNapAndOneAwaySleep() passed after 7.938 seconds.
+✔ Test croakPuffsTheThroatOnOffOn() passed after 7.938 seconds.
+✔ Test aJumpEndsOnlyWhenItIsOver() passed after 7.938 seconds.
+✔ Test atSpeedSixtyAnActivityLastsFiveToTwelveRealSeconds(activity:) passed after 7.938 seconds.
+✔ Test showPoseNeedsAValue() passed after 7.938 seconds.
+✔ Test stillMeansStill(_:) passed after 7.938 seconds.
+✔ Test theFromMustBeWhatTheFrogWasDoing() passed after 7.938 seconds.
+✔ Test aFrogThatIgnoresTheFiveMinuteRuleDoesNotPass() passed after 7.938 seconds.
+✔ Test aCroakInTheSameCheckThatWakesTheFrogIsFine() passed after 7.938 seconds.
+✔ Test aLateLineNeedsAGap() passed after 7.938 seconds.
+✔ Test anAwaySleepWhoseStartWasLostIsNotCountedButItsEndIsStillChecked() passed after 7.938 seconds.
+✔ Test laterLinesThatAreNotChangesStillShowHowLongTheActivityRan() passed after 7.938 seconds.
+✔ Test aLateLineMovesTheLimitForAwaySleepStartAndEnd() passed after 7.937 seconds.
+✔ Test aMacWakeOnlyMakesTheFrogSit() passed after 7.937 seconds.
+✔ Test aJumpThatEndedLateLeavesTheNextAwaySleepLateByThatMuchAndNoMore() passed after 7.936 seconds.
+✔ Test tenMoreWaysToFoolTheCheckerAllFail() passed after 7.938 seconds.
+✔ Test whatAnEarlierLateLineCoversIsItsOwnSpanOnlyNotAnythingBeforeIt() passed after 7.935 seconds.
+✔ Test aJumpNotCausedByAClickIsAViolation() passed after 7.937 seconds.
+✔ Test theReportSaysItCountsAwaySleepsEndedByTheOwnersReturn() passed after 7.936 seconds.
+✔ Test aLateLineThatTheMiddleOfTheStallRuleDisprovesIsNotCountedNorTheLongest() passed after 7.935 seconds.
+✔ Test aLateLineNeverMovesALowerLimit() passed after 7.935 seconds.
+✔ Test aLateGapMayBeAsLongAsTheTimeSinceTheLastCheckLine() passed after 7.935 seconds.
+✔ Test theKnowledgeComesBackAfterTheNextReadableChange() passed after 7.935 seconds.
+✔ Test napsWithInputAreCountedOnlyWhenTheyEndByTimeUpOrAwayAndHadInput() passed after 7.935 seconds.
+✔ Test anActivityMayEndByTimeUpFrom300To602Seconds(activity:) passed after 7.935 seconds.
+✔ Test anUnreadableLineIsBlamedOnceNotForTheActivityItMayHaveCutInTwo() passed after 7.935 seconds.
+✔ Test severalLateLinesCountTheLargestNotTheSum() passed after 7.935 seconds.
+✔ Test aChangeLineMissingAFieldIsUnreadable() passed after 7.935 seconds.
+✔ Test readsSpeedAndLog() passed after 7.935 seconds.
+✔ Test rejectsBadOptions(_:) passed after 7.935 seconds.
+✔ Test aCroakIsFineWhenSittingOrAtTheLaptopAndWrongAsleepOrInTheAir() passed after 7.935 seconds.
+✔ Test aJumpStillGoingOnAtTheLastLineIsAViolationWhenItIsTooLong() passed after 7.935 seconds.
+✔ Test anActivityTooLongIsAViolationHoweverItEnded(activity:reason:) passed after 7.935 seconds.
+✔ Test aChangeBeforeBeganIsAViolation() passed after 7.935 seconds.
+✔ Test theAllowanceIsRealSecondsNotScaledBySpeed() passed after 7.935 seconds.
+✔ Test showPoseRejectsAnyOtherName(_:) passed after 7.935 seconds.
+✔ Test aSecondBeganIsAViolation() passed after 7.935 seconds.
+✔ Test atSpeedSixtyAwaySleepStartsAtFiveToSevenSeconds() passed after 7.935 seconds.
+✔ Test timeNeverRunsBackward() passed after 7.935 seconds.
+✔ Test awayCanOnlyComeFromTheRoutine() passed after 7.935 seconds.
+✔ Test anAliveLineMustSayWhereTheFrogIsAndWhatTheRuleThenRequires() passed after 7.935 seconds.
+✔ Test lateLinesInTheSameActivityStillEndItsExtraTimeAtItsChange() passed after 7.935 seconds.
+✔ Test anOptionNameIsNotAValue(_:) passed after 7.934 seconds.
+✔ Test croaksAreCountedInTheSummary() passed after 7.935 seconds.
+✔ Test anUnknownEventIsAViolation() passed after 7.934 seconds.
+✔ Test theCroakCountIsAwakeTimeAndNeitherSleepCounts() passed after 7.934 seconds.
+✔ Test aCleanLogHasNoViolationsAndSaysWhatItSaw() passed after 7.934 seconds.
+✔ Test aJumpComesFromAClickAndEndsAfterThreePointTwoSeconds() passed after 7.934 seconds.
+✔ Test aLateLineMovesTheAliveLimitByItsGapMinusTwoAndOnlyForTheNextAlive() passed after 7.934 seconds.
+✔ Test awaySleepStartsAfter300To302SecondsWithoutInput(from:) passed after 7.934 seconds.
+✔ Test theLogsSpeedIsInTheReportAndMayBeNumberOrText() passed after 7.934 seconds.
+✔ Test awaySleepMayLastForever() passed after 7.934 seconds.
+✔ Test nothingIsReadAsAWholeButDamagedFilesStillGetAnAnswer() passed after 7.934 seconds.
+✔ Test aBlankLineIsNotAProblem() passed after 7.934 seconds.
+✔ Test aValueThatMerelyStartsWithOneDashIsStillAValue() passed after 7.934 seconds.
+✔ Test anAwaySleepEndsOnlyWithInputOrAMacWake() passed after 7.934 seconds.
+✔ Test aDragBeginsWithTheHandAndEndsWithADrop() passed after 7.934 seconds.
+✔ Test awayCanStartAtAnyIdleIfTheAppWasOpenedWithNobodyThere() passed after 7.934 seconds.
+✔ Test aClickAfterAStallAndTheChecksOwnLateLineAfterItStillPass() passed after 7.933 seconds.
+✔ Test aNapMayEndByTimeUpOrAFiveMinuteSilenceOrTheOwnersHandOrAWake() passed after 7.933 seconds.
+✔ Test aStuckFrogDoesNotPassEvenIfTheLogKeepsGoing() passed after 7.933 seconds.
+✔ Test aSmallLateLineDoesNotSwitchOffTheMiddleOfAStallRuleForPicturesOutsideItsOwnSpan() passed after 7.934 seconds.
+✔ Test theSilenceLimitIsInRealSecondsAtAnySpeed() passed after 7.933 seconds.
+✔ Test aLateGapOfInputIsOneRecordOfInput() passed after 7.933 seconds.
+✔ Test matchesPublishedSplitMix64() passed after 7.933 seconds.
+✔ Test sameSeedSameNumbers() passed after 7.933 seconds.
+✔ Test aLateLineThatCoversPicturesWrittenInTheMiddleOfItsStallIsFalse() passed after 7.933 seconds.
+✔ Test inputExactlyOneTickAgoCountsAsInput() passed after 7.933 seconds.
+✔ Test startsSitting() passed after 7.933 seconds.
+✔ Test anyBytesWhatsoeverGetAnAnswer() passed after 7.935 seconds.
+✔ Test changeEventsCarryTimeUpAndTheRightFrom() passed after 7.933 seconds.
+✔ Test routineOnlyIsOutOfReachOfTheFiveMinuteRule() passed after 7.933 seconds.
+✔ Test atSpeedSixtyTheWindowIsTwoSeconds() passed after 7.933 seconds.
+✔ Test aCroakDueAtTheStartOfANapWaitsForTheEndOfIt() passed after 7.932 seconds.
+✔ Test aLargeFractionalStartAndOddTicksChangeNothing() passed after 7.933 seconds.
+✔ Test inputNeverShortensAnyActivity() passed after 7.933 seconds.
+✔ Test activitiesLast300To600() passed after 7.933 seconds.
+✔ Test inputJustOutsideTheWindowDoesNotCount() passed after 7.933 seconds.
+✔ Test aLateTickMidActivityBlinksOnceAndTimesTheNextFromNow() passed after 7.932 seconds.
+✔ Test neverCroaksOrBlinksAsleep() passed after 7.933 seconds.
+✔ Test croaksEvery300To600AwakeSeconds() passed after 7.933 seconds.
+✔ Test aLateTickGivesAtMostOneOfEachAndRestartsTheClocks() passed after 7.933 seconds.
+✔ Test idleExactlyOneTickAgoCountsAndJustOverDoesNot() passed after 7.933 seconds.
+✔ Test inputNeverCutsAnActivityShort() passed after 7.933 seconds.
+✔ Test askingLaterForgetsOldRecords() passed after 7.932 seconds.
+✔ Test oneSecondOfInputIsBetween() passed after 7.932 seconds.
+✔ Test shareIsOfRecordedSecondsNotOfTheWholeWindow() passed after 7.931 seconds.
+✔ Test aDifferentShareAndWindowAreUsed() passed after 7.931 seconds.
+✔ Test eachInputIsCountedOnce() passed after 7.933 seconds.
+✔ Test theWindowIsExactlyTheLastTwoMinutes() passed after 7.931 seconds.
+✔ Test inputFrom121SecondsAgoIsForgotten() passed after 7.931 seconds.
+✔ Test aCheckCountsInputExactlyAsTheMeterDoes() passed after 7.931 seconds.
+✔ Test aCallThatIsNotACheckLeavesItAlone() passed after 7.931 seconds.
+✔ Test theGapSinceTheLastCheckIsWhatCounts() passed after 7.931 seconds.
+✔ Test noCheckYetCountsNoInput() passed after 7.931 seconds.
+✔ Test sixtyOfOneTwentyIsActive() passed after 7.931 seconds.
+✔ Test noInputIsQuiet() passed after 7.931 seconds.
+✔ Test allInputIsActive() passed after 7.931 seconds.
+✔ Test clearEmptiesTheMeter() passed after 7.931 seconds.
+✔ Test aRecordExactlyOneWindowOldIsForgotten() passed after 7.931 seconds.
+✔ Test weightsMatchTheTable() passed after 7.931 seconds.
+✔ Test emptyMeterIsBetween() passed after 7.931 seconds.
+✔ Test aSpedUpBrainActivitiesLastFiveToTenSeconds() passed after 7.931 seconds.
+✔ Test fiftyNineOfOneTwentyIsBetween() passed after 7.931 seconds.
+✔ Test standardValues() passed after 7.931 seconds.
+✔ Test spedUpDividesExactlyFourFields() passed after 7.931 seconds.
+✔ Test spedUpLeavesBlinksAndJumpsAlone() passed after 7.931 seconds.
+✔ Test convertedNapWakesOnReturn() passed after 7.931 seconds.
+✔ Test macWakeDuringAJumpLetsItFinish() passed after 7.931 seconds.
+✔ Test aLongRunKeepsOnlyTheWindow() passed after 7.932 seconds.
+✔ Test blinkGaps() passed after 7.933 seconds.
+✔ Test clickOrDragAfterTheJumpIsOverReturnsBothChanges() passed after 7.931 seconds.
+✔ Test macWakeSits() passed after 7.931 seconds.
+✔ Test weightsFollowTheTable() passed after 7.933 seconds.
+✔ Test aStrayDropChangesNothing() passed after 7.931 seconds.
+✔ Test neverRepeats() passed after 7.933 seconds.
+✔ Test idleIsTimeSinceTheOwnersLastSignAndNeverShrinks() passed after 7.931 seconds.
+✔ Test macWakeWhileSittingStartsANewSittingPeriod() passed after 7.931 seconds.
+✔ Test napBecomesAwaySleep() passed after 7.931 seconds.
+✔ Test choiceUsesTheLastTwoMinutes() passed after 7.933 seconds.
+✔ Test lateTickInAwaySleepAfterInputStillReturns() passed after 7.931 seconds.
+✔ Test awayBeatsTheRoutine() passed after 7.931 seconds.
+✔ Test clickWakesANap() passed after 7.931 seconds.
+✔ Test changeComesBeforeBlinkAndCroak() passed after 7.931 seconds.
+✔ Test sleepDoesNotCountTowardACroak() passed after 7.931 seconds.
+✔ Test clickOrDragWorksDuringAwaySleep() passed after 7.931 seconds.
+✔ Test openingWithNobodyThere() passed after 7.931 seconds.
+✔ Test dropStartsSitting() passed after 7.931 seconds.
+✔ Test ignoredCallsMakeNoBlinkOrCroak() passed after 7.931 seconds.
+✔ Test macWakeDuringADragDoesNothing() passed after 7.931 seconds.
+✔ Test wakeAfterATickWithEnormousIdleCausesNoAwaySleep() passed after 7.931 seconds.
+✔ Test inputDoesNotWakeANap() passed after 7.931 seconds.
+✔ Test nothingInterruptsAJump() passed after 7.931 seconds.
+✔ Test awayInterruptsAtOnce() passed after 7.931 seconds.
+✔ Test clickDuringJumpIsIgnored() passed after 7.930 seconds.
+✔ Test callsThatDoNothing() passed after 7.930 seconds.
+✔ Test croakWaitsForAJump() passed after 7.930 seconds.
+✔ Test poseSheetHasTheRightSizeAndEveryKindOfPicture() passed after 7.941 seconds.
+✔ Test theSystemsWakeNotificationReachesTheFrog() passed after 7.942 seconds.
+✔ Test aMacWakeMakesTheFrogSitEvenIfItAlreadySatAndIsLogged() passed after 7.942 seconds.
+✔ Test aFrogOpenedWithNobodyThereWhoseFirstCheckIsLateStillPasses() passed after 7.942 seconds.
+✔ Test iconCoversExactlyTheArtRows() passed after 7.942 seconds.
+✔ Test approvalAndUnavailableKeepTheirOwnTitlesAfterARefusal() passed after 7.942 seconds.
+✔ Test theWindowKeepsItsFeetStillWhenItsSizeChanges() passed after 7.942 seconds.
+✔ Test pausedDrawsNothing() passed after 7.942 seconds.
+✔ Test aVisibleFrogIsNotMovedWhenTheScreenChanges() passed after 7.942 seconds.
+✔ Test unchangedFrameIsNotRedrawn() passed after 7.942 seconds.
+✔ Test aCheckIsLateOnlyWhenMoreThanTheAllowanceAfterTheLast() passed after 7.942 seconds.
+✔ Test drawsEveryArtPixelRightWayUpAndSharp(scale:) passed after 7.942 seconds.
+✔ Test aRefusedTurnOffSaysSoAndTheCheckmarkStaysOn() passed after 7.942 seconds.
+✔ Test aCheckAtTheEndOfAJumpThatComesAHairEarlyIsNotLost() passed after 7.942 seconds.
+✔ Test aHiddenFrogStaysHiddenWhateverIsPlayed() passed after 7.942 seconds.
+✔ Test newPoseRestarts() passed after 7.942 seconds.
+✔ Test aRefusalThatLeavesTheSystemSayingApprovalOrUnavailableKeepsThatTitleNotTheNote(approval:) passed after 7.942 seconds.
+✔ Test noBacklogAfterAGap() passed after 7.254 seconds.
+✔ Test nothingInterruptsADrag() passed after 7.931 seconds.
+✔ Test macWakeClearsTheActivityMeter() passed after 7.930 seconds.
+✔ Test inputBetweenChecksStillCountsAsInput() passed after 7.930 seconds.
+✔ Test awaySleepHasNoTimeLimit() passed after 7.930 seconds.
+✔ Test returnStartsAFullSittingPeriod() passed after 7.932 seconds.
+✔ Test returningNeverJumps() passed after 7.932 seconds.
+✔ Test halfTheWindowIsActiveAndOneSecondLessIsNot() passed after 7.934 seconds.
+✔ Test poseSheetPicturesAreTheRightWayUpAndNotMirrored() passed after 7.941 seconds.
+✔ Test wakesLoseNoAwakeTime() passed after 7.254 seconds.
+✔ Test aGapDuringAJumpGivesOneChangePerTick() passed after 7.254 seconds.
+✔ Test onlyTheRealAppCanUseTheStartupService(id:) passed after 7.943 seconds.
+✔ Test aBlinkDoesNotCarryOverToANewPose() passed after 7.943 seconds.
+✔ Test windowChangesWithThePicture() passed after 7.943 seconds.
+✔ Test aFrogOpenedWithNobodyThereSleepsAtOnceAndSaysItWasNobody() passed after 7.943 seconds.
+✔ Test unpausingRedrawsEvenWhenThePictureIsTheSame() passed after 7.943 seconds.
+✔ Test aWaitMayRunLateByATenthOfItSelfAndNeverMoreThanATenthOfASecond() passed after 7.943 seconds.
+✔ Test noLogPathWritesNothing() passed after 7.943 seconds.
+✔ Test aLooseWaitCanBeCancelledToo() passed after 7.943 seconds.
+✔ Test poseSheetWritesAReadableImageAndExitsWithoutOpeningTheApp() passed after 7.943 seconds.
+✔ Test maxLiftShapesTheWholeJump() passed after 7.943 seconds.
+✔ Test aReadingThatMakesNoSenseIsClampedBeforeTheBrainAndTheLogSeeIt() passed after 7.943 seconds.
+✔ Test everyWaitDuringAJumpIsStrict() passed after 7.943 seconds.
+✔ Test drawingNeverPutsTheWindowOnScreenButShowingDoes() passed after 7.943 seconds.
+✔ Test theLiveAppReadsInputFromTheSystemAndAnyOtherSourceIsReplaceable() passed after 7.943 seconds.
+✔ Test samePoseDoesNotRestart() passed after 7.943 seconds.
+✔ Test aCancelledActionNeverFires() passed after 7.943 seconds.
+✔ Test croakPlaysItsPhases() passed after 7.943 seconds.
+✔ Test unpausingDrawsOnce() passed after 7.943 seconds.
+✔ Test checkLogNeverTouchesTheFile() passed after 7.943 seconds.
+✔ Test aPinnedTimeStampsEveryLineInsideAndNothingAfter() passed after 7.943 seconds.
+✔ Test otherWaitsCarryTheirTolerance() passed after 7.943 seconds.
+✔ Test stillShowsOnePictureAndNoTimers() passed after 7.943 seconds.
+✔ Test theNoteStaysThroughSeveralOpensAndChoosingItTriesAgain() passed after 7.943 seconds.
+✔ Test theMenuBarIconIsConnectedToOurMenuAndOpeningItAsksTheSystem() passed after 7.943 seconds.
+✔ Test oneActionAtATime() passed after 7.943 seconds.
+✔ Test jumpOnScreen() passed after 7.943 seconds.
+✔ Test honestLivesWithStallsAndWakesAndClicksNeverGetAViolation(speed:) passed after 7.943 seconds.
+✔ Test blinkPlaysOnceThenStops() passed after 7.943 seconds.
+✔ Test theLogShowsWhatWasDrawnAndWhereTheWindowIs() passed after 7.943 seconds.
+✔ Test pausingMidJumpThenResumingShowsTheCurrentMoment() passed after 7.943 seconds.
+✔ Test theAppsOwnStartingScreenIsTheMainScreen() passed after 7.943 seconds.
+✔ Test aLineStartsOnItsOwnLineAfterAFileThatEndedMidLine() passed after 7.943 seconds.
+✔ Test aLateCheckIsWrittenBeforeWhatItChanges() passed after 7.943 seconds.
+✔ Test theNoteGoesAwayWhenTheRealSettingChangedSinceTheRefusal(startsOn:) passed after 7.943 seconds.
+✔ Test theLiveScheduleFiresOnceAndNotEarly() passed after 7.943 seconds.
+✔ Test notAvailableInTheDevelopmentCopy() passed after 7.943 seconds.
+✔ Test theSystemReaderGivesAPlainNumberOfSecondsAndNothingElse() passed after 7.943 seconds.
+✔ Test realAppItemsStayEnabledWithNoChangeToTheirTitles() passed after 7.943 seconds.
+✔ Test numbersInDetailsReadBackAsTheSameNumberToo() passed after 7.943 seconds.
+✔ Test checkLogChecksTheLogsSpeedAgainstTheOneGiven() passed after 7.943 seconds.
+✔ Test aRefusalThatLeavesTheSettingAsItWasStillSaysSoEvenIfItIsAskedAgainAndWorks() passed after 7.943 seconds.
+✔ Test everyLineFromOneClickOrWakeHasTheSameTimeEvenWhenTheClockMovesWhileItWorks() passed after 7.943 seconds.
+✔ Test invalidOrNotBuiltOptionsAreRefused(_:) passed after 7.943 seconds.
+✔ Test menuHasThreeItemsInOrder() passed after 7.942 seconds.
+✔ Test aLogThatCannotBeOpenedStopsTheLaunchWithAReadableMessage() passed after 7.942 seconds.
+✔ Test poseSheetReportsAFileItCannotWrite() passed after 7.942 seconds.
+✔ Test aFileThatCannotBeOpenedThrows() passed after 7.942 seconds.
+✔ Test choosingTurnsTheSettingOnThenOff() passed after 7.942 seconds.
+✔ Test theDevelopmentTimingsAreTheOnesAskedFor() passed after 7.942 seconds.
+✔ Test needsApprovalOpensSettings() passed after 7.942 seconds.
+✔ Test showPoseHoldsThatPoseOnTheRealWindow() passed after 7.942 seconds.
+✔ Test theFrogEndsAwaySleepWhenTheOwnerComesBackAndWritesWhyAndWhen() passed after 7.942 seconds.
+✔ Test hideAndQuitItemsCallTheirOwnClosures() passed after 7.942 seconds.
+✔ Test aWriteThatFailsOrIsCutShortDoesNotSpoilTheNextLine(keep:) passed after 7.942 seconds.
+✔ Test theLiveAppLogStartsWithTheCommitAndUsesTheAnimationClock() passed after 7.942 seconds.
+✔ Test theLiveAppPassesShowPoseOn() passed after 7.942 seconds.
+✔ Suite SeededRandomTests passed after 7.945 seconds.
+✔ Suite BrainInputReportTests passed after 7.945 seconds.
+✔ Suite ActivityMeterTests passed after 7.945 seconds.
+✔ Suite TimingsTests passed after 7.945 seconds.
+✔ Suite BrainPriorityTests passed after 7.945 seconds.
+✔ Test aDayNeverGetsStuck(seed:) passed after 7.386 seconds.
+✔ Suite BrainLifetimeTests passed after 8.075 seconds.
+✔ Test theLiveScheduleIsPreciseEnoughForThirtyRedrawsASecond() passed after 8.308 seconds.
+✔ Test theNoteGoesAwayOnceTheOtherWayIsChosenAndSucceeds() passed after 8.409 seconds.
+✔ Test normalLaunchSitsShowsItsWindowAndOnlyWaitsForTheNextCheck() passed after 8.416 seconds.
+✔ Test theRealScreenWatcherSeesAWindowMovingOntoARealScreenEvenIfItLeavesAtOnce() passed after 8.417 seconds.
+✔ Test becomingActiveIsLogged() passed after 8.420 seconds.
+✔ Test aFrogOpenedWithNoScreenAppearsOnceThereIsOne(hideFirst:) passed after 8.427 seconds.
+✔ Test aLogThatIsContinuedStillChecksTheLastRunOnly() passed after 8.539 seconds.
+✔ Test failureLeavesItOff() passed after 8.575 seconds.
+✔ Test roughlyEqualOverall() passed after 8.657 seconds.
+✔ Suite BrainRoutineTests passed after 8.666 seconds.
+✔ Test hoursOfMadeUpLifeLeaveALogThatTheCheckerPassesAndCountsCorrectly(speed:) passed after 19.069 seconds.
+✔ Test checkLogUsesTheSpeedToScaleItsLimits() passed after 19.075 seconds.
+✔ Test theNoteIsAskedOfTheSystemNotRememberedAsTheSetting() passed after 19.110 seconds.
+✔ Test theCheckReadsInputOnceASecondAndNotBefore() passed after 19.114 seconds.
+✔ Test validOptionsStartTheApp() passed after 19.115 seconds.
+✔ Test aRefusalChangesNothingElseInTheMenu() passed after 19.180 seconds.
+✔ Test checkLogOnABadLogExitsOneAndNamesTheLine() passed after 19.181 seconds.
+✔ Test showingAgainFindsTheStartingCornerOfTheScreensThatAreThereNow(reopen:) passed after 19.190 seconds.
+✔ Test aNapThatBecomesAnAwaySleepKeepsItsPictureAndItsAnimation() passed after 19.201 seconds.
+✔ Test checkLogOnAContinuedLogLooksOnlyAtTheLastRun() passed after 19.202 seconds.
+✔ Test logLinesAreJSON() passed after 19.203 seconds.
+✔ Test oneLinePerEventWhateverTheDetails() passed after 19.203 seconds.
+✔ Test theFrogNeverTakesTheKeyboard() passed after 19.228 seconds.
+Frog: could not read /var/folders/3y/d51nk7gd5yg1yxbxrpzq6l8r0000gn/T/frog-launcher-tests-1610E0A3-6EDE-4081-A637-7CD61DC6634C/nope.log: No such file or directory
+✔ Test theWholeCheckLogRunPrintsTheReportOnStandardOutputAndReturnsTheCode() passed after 19.230 seconds.
+✔ Test laptopBlinksAndCroaksToo() passed after 19.234 seconds.
+✔ Test checkLogOnAGoodLogExitsZeroAndSaysWhatItSaw() passed after 19.235 seconds.
+✔ Test theLiveScheduleKeepsWorkingWhileAMenuIsOpen() passed after 19.285 seconds.
+✔ Test theLiveAppWiresTheDevelopmentCopyOutOfTheStartupSetting() passed after 19.285 seconds.
+✔ Test sleepingAndDanglingJustPlay() passed after 19.289 seconds.
+✔ Test theOwnersClickJumpsAndTheJumpEndsOnTime() passed after 19.297 seconds.
+✔ Test jumpingRepeatsWithOneSecondOfSittingBetween() passed after 19.304 seconds.
+✔ Test aSleepingFrogDrawsExactlyWhenItsPictureChangesAndNotOftener() passed after 19.323 seconds.
+✔ Test checkmarkFollowsTheRealSetting() passed after 19.324 seconds.
+✔ Test checkLogSaysHowManyTimesTheFrogCroaked() passed after 19.324 seconds.
+✔ Test checkLogOnAFileItCannotReadExitsTwoWithAReadableMessage() passed after 19.324 seconds.
+✔ Test anActionAlreadyQueuedWhenItIsCancelledNeverRuns() passed after 19.691 seconds.
+✔ Test showPoseHasNoBrainNoCheckAndNoInputReading() passed after 19.786 seconds.
+✔ Test anAliveLineComesEverySixtyRealSecondsWhateverTheSpeed() passed after 19.854 seconds.
+✔ Test aClickOrAWakeAfterAStallIsPrecededByTheLateLineThatExplainsIt() passed after 19.858 seconds.
+✔ Test theRealAppPassesEverythingToTheSystem() passed after 19.858 seconds.
+✔ Test theRoutineBeginsSittingAndSaysSo() passed after 19.861 seconds.
+✔ Test aSpeedStartsTheAppWithShrunkTimings() passed after 19.861 seconds.
+✔ Test theStartedLineSaysTheSpeedAndTheSeed() passed after 19.861 seconds.
+✔ Test reopeningShowsAHiddenFrog() passed after 19.862 seconds.
+✔ Test aRefusalAfterWhichTheSettingIsWhatWasAskedForSaysNothing(turnOn:) passed after 19.964 seconds.
+✔ Test theDemoKeepsRunningPastItsFirstStep() passed after 19.982 seconds.
+✔ Test launchShowsHidingRemovesAndReopeningRestoresTheWindow() passed after 19.986 seconds.
+✔ Test aCancelledLiveActionNeverFires() passed after 20.290 seconds.
+✔ Test hideBecomesShow() passed after 20.290 seconds.
+✔ Test numbersReadBackAsTheSameNumber() passed after 20.291 seconds.
+✔ Test theDemosOwnWaitsFollowTheSameToleranceRule() passed after 20.297 seconds.
+✔ Test theBrainsBlinksAndCroaksReachTheFrogsPicture() passed after 20.579 seconds.
+✔ Test sittingBlinksEveryFourSecondsAndCroaksEveryTen() passed after 20.582 seconds.
+✔ Test aRefusedTurnOnSaysSoWhenTheMenuNextOpensAndTheCheckmarkStaysOff() passed after 20.617 seconds.
+✔ Test aLooseWaitIsNeverEarlyAndRunsBeforeALaterOneAndMenusDoNotStopIt() passed after 23.638 seconds.
+✔ Test nothingIsLoggedAboutWhatTheOwnerTypesOrWhichAppsAreOpen() passed after 23.720 seconds.
+✔ Test checkLogOnDamagedEmptyAndCutOffFilesNeverCrashes() passed after 23.721 seconds.
+✔ Test theLogAddsToAnExistingFile() passed after 23.722 seconds.
+✔ Test detailsCannotReplaceTheTimeOrTheEvent() passed after 23.722 seconds.
+✔ Test run with 355 tests passed after 23.730 seconds.
 [exit code 0]
 
 $ scripts/test-install.sh
-Testing scripts/install.sh in /private/var/folders/3y/d51nk7gd5yg1yxbxrpzq6l8r0000gn/T/frog-install-test.SRcHR2 (never touching /Applications/Frog.app)
+Testing scripts/install.sh in /private/var/folders/3y/d51nk7gd5yg1yxbxrpzq6l8r0000gn/T/frog-install-test.hulKrk (never touching /Applications/Frog.app)
 PASS: the test folder guard accepts only a Frog.app inside this script's own folder
 PASS: the destination check alone allows only a Frog.app inside a temporary folder
 PASS: the test variable pointing somewhere not allowed is refused and nothing happens
@@ -1200,6 +1203,7 @@ PASS: the stop rule of the real run (not testing) lists the right programs and s
 PASS: a leftover with the same process number as this run is not touched, and the old app is not moved inside it
 PASS: interrupted while the old copy is being deleted: it says the new Frog is installed
 PASS: success, but the old copy cannot be deleted: it says where it is kept
+PASS: success with the terminal gone (every write fails): same exit code, same result
 PASS: a leftover is reported even when the installed app is not this project's Frog
 PASS: a half-copied new app from a killed run is reported and removed
 PASS: a half-copied new app that cannot be removed ends the run with a FAIL line and changes nothing
@@ -1213,7 +1217,7 @@ PASS: with something in the way, the printed command (after moving it aside as t
 PASS: a second install at the very moment of the first one's move: its checked app is not deleted by the first
 PASS: nothing was left running by the tests
 PASS: the owner's /Applications/Frog.app is exactly as it was
-74 of 74 cases passed
+75 of 75 cases passed
 [exit code 0]
 
 $ scripts/build-app.sh
@@ -1227,43 +1231,43 @@ Building for production...
 [11/13] Compiling Frog main.swift
 [11/13] Write Objects.LinkFileList
 [12/13] Linking Frog
-Build complete! (31.35s)
+Build complete! (29.81s)
 build/Frog.app: replacing existing signature
-Built build/Frog.app (commit 3f8c45db4740b12d63569d657ea111dc3609643b)
+Built build/Frog.app (commit f4632d40a97238e6127d718070d96d9661ec05f7)
 [exit code 0]
 
 $ scripts/build-app.sh --dev
 [0/1] Planning build
 Building for production...
 [0/2] Write swift-version--1AB21518FC5DEDBE.txt
-Build complete! (0.18s)
+Build complete! (0.15s)
 build/Frog Dev.app: replacing existing signature
-Built build/Frog Dev.app (commit 3f8c45db4740b12d63569d657ea111dc3609643b)
+Built build/Frog Dev.app (commit f4632d40a97238e6127d718070d96d9661ec05f7)
 [exit code 0]
 
-$ scripts/check-app.sh build/Frog.app 3f8c45db4740b12d63569d657ea111dc3609643b
+$ scripts/check-app.sh build/Frog.app f4632d40a97238e6127d718070d96d9661ec05f7
 PASS: signature is valid and sealed
 PASS: signed by an Apple Development authority
 PASS: has a team and is not ad hoc
 PASS: app settings are valid
-PASS: built from commit 3f8c45db4740b12d63569d657ea111dc3609643b
+PASS: built from commit f4632d40a97238e6127d718070d96d9661ec05f7
 [exit code 0]
 
-$ scripts/check-app.sh build/Frog Dev.app 3f8c45db4740b12d63569d657ea111dc3609643b
+$ scripts/check-app.sh build/Frog Dev.app f4632d40a97238e6127d718070d96d9661ec05f7
 PASS: signature is valid and sealed
 PASS: signed by an Apple Development authority
 PASS: has a team and is not ad hoc
 PASS: app settings are valid
-PASS: built from commit 3f8c45db4740b12d63569d657ea111dc3609643b
+PASS: built from commit f4632d40a97238e6127d718070d96d9661ec05f7
 [exit code 0]
 
 $ ditto build/Frog.app build/milestones/M3/Frog.app
 [exit code 0]
 
-$ scripts/check-app.sh build/milestones/M3/Frog.app 3f8c45db4740b12d63569d657ea111dc3609643b
+$ scripts/check-app.sh build/milestones/M3/Frog.app f4632d40a97238e6127d718070d96d9661ec05f7
 PASS: signature is valid and sealed
 PASS: signed by an Apple Development authority
 PASS: has a team and is not ad hoc
 PASS: app settings are valid
-PASS: built from commit 3f8c45db4740b12d63569d657ea111dc3609643b
+PASS: built from commit f4632d40a97238e6127d718070d96d9661ec05f7
 [exit code 0]
