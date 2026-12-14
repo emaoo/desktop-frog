@@ -220,7 +220,7 @@ Checked on this Mac (Apple silicon, macOS 15.6, Swift 6.1 command line tools, no
 - The record also says why each skill, subagent or check was used and what it changed, because the workflow is what the owner is studying. **[call]**
 - Results are recorded as they happened, including failures, with the command that was run and what it showed. **[call]**
 - The record starts at `docs/build-record.md` with the planning decisions already made, and links to one file per milestone, each in date order. **[call]**
-- The project becomes a git repository with a commit for each reviewed piece, so the record can point to exact changes. It is kept in a **private** GitHub repository. **[call]** for private
+- The project becomes a git repository with a commit for each reviewed piece, so the record can point to exact changes. It is kept in a **public** GitHub repository. **[owner]** for public, decided 2026-12-14; it was created private. Personal details, logs and transcripts stay out of it. **[call]**
 - Claude stops and asks if it needs a permission, a download, or a change to anything marked [owner]. **[call]**
 
 ## How it fits together

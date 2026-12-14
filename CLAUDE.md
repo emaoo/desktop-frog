@@ -16,5 +16,6 @@ Rules that are easy to miss:
 - The main session coordinates and never writes app code. Whoever builds something never judges it.
 - Never weaken, skip or delete a check to make it pass. Only the owner can accept a failure.
 - Never type a password.
+- The owner decided on 2026-12-14 to make the GitHub repository public. Treat everything pushed, and every pull request and comment, as readable by anyone: no personal email, certificate holder's name, logs, transcripts, or captures showing anything but the frog.
 - The owner studies how this is built. Log every subagent, skill and tool in `docs/workflow-log.md` as it is used, including skills that fitted but weren't loaded.
 - The owner should always know what is being worked on. Update **Right now** at the top of `docs/progress.md` at every change of state, and say in chat what is done, in progress and next.

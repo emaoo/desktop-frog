@@ -2,11 +2,13 @@
 
 ## Right now
 
-*Updated Dec 13, 20:02*
+*Updated Dec 14, 15:16*
 
 **Working on:** milestone 3, "A life of its own". The code is built, and the review of the whole milestone found no fault in the frog. Its fixes are made and checked. Both apps are built again. Still missing: three checks on the real app.
 
 **Needs you:** are you at your Mac and ready for about 25 minutes? Leave any full-screen app, click Allow on the card for Frog Dev and TextEdit, then keep your hands off the mouse and keyboard until chat says it's done. Installing is a separate question, later.
+
+**Also yours:** changing the GitHub repository to public. The files and history were checked first, and the docs are updated. [What was found](record/milestone-3.md).
 
 ### Milestone 3: A life of its own
 
@@ -42,7 +44,7 @@ States: `not started`, `building`, `in review`, `fixing`, `waiting for owner`, `
 | Item | Branch | State | Start commit | Last reviewed commit | Fix round | Depends on | Next action |
 |---|---|---|---|---|---|---|---|
 | Task 1: Project, signing and app bundle | `m1-on-screen` | done | `cdb174b` | `c2a48e8` | 1 | – | – |
-| Publish private repository | `m1-on-screen` | done | – | – | – | Task 1 | – |
+| Publish private repository | `m1-on-screen` | done | – | – | – | Task 1 | Created private. The owner decided on Dec 14 to make it public. |
 | Task 2: A still frog in the corner | `m1-on-screen` | done | `edc2a9e` | `a1ceea4` | 0 | Task 1 | – |
 | Task 3: Menu and opening at startup | `m1-on-screen` | done | `4099841` | `39417e8` | 1 | Task 2 | – |
 | M1 step 1: app commit and builds | `m1-on-screen` | done | – | `1dd277c` | – | Tasks 1–3 | App commit is `1dd277c` |

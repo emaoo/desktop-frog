@@ -120,7 +120,7 @@ Reviewed `12e1635..c6f0e11`. **Ready with fixes:** 0 Critical, 1 Important, 8 Mi
 | M3R-M3 | Task 11's row | Stopping the hidden frog's brain will collide with the log checker and one test | Added to the row, confirmed |
 | M3R-M4 | `install.sh` | It never says that the install worked, or that a stopped Frog must be reopened | Fixed by the builder, confirmed |
 | M3R-M5 | M1 and M2 review files | Nine finished findings still looked unfinished | Corrected, confirmed |
-| M3R-M6 | Evidence | A two-minute log showing when the owner used the Mac was committed, though the plan says logs never are | Removed from the branch. It is still in the private repository's history: the owner decides. |
+| M3R-M6 | Evidence | A two-minute log showing when the owner used the Mac was committed, though the plan says logs never are | Removed from the branch. It is still in the branch's history, which anyone can read once the repository is public. It holds the frog's events and idle times, nothing typed. Erasing it is the owner's decision. |
 | M3R-M7 | `progress.md` | "Everything is checked" claimed too much | Corrected, confirmed |
 | M3R-M8 | `LogChecker` | The report line "Away sleeps" doesn't say what it counts | Fixed by the builder, confirmed |
 

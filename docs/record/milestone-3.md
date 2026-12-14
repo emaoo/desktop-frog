@@ -243,7 +243,7 @@ Both lessons are now in the rules every later reviewer gets.
 
 33. *The two small wording fixes go in now, though they mean building the app again.* They are the installer's missing "it worked" (M3R-M4) and an unclear line in the log report (M3R-M8). Why: the checks on the screen haven't been done yet, so a new build costs a few minutes now and would cost the owner 25 later. If wrong: a few minutes.
 34. *The log checker isn't loosened for an app that macOS slows unevenly* (M3R-M1). Why: it hasn't been seen, and a false alarm only means looking closer. The R9 steps say what to do. If wrong: the owner's log needs a person to read it.
-35. *Logs stay out of the repository.* The two-minute log (M3R-M6) is removed from the branch and kept on this Mac in `build/logs/`. It is still in the private repository's history. Removing it there means rewriting history, so only the owner decides that. It shows when there was input, never what was typed.
+35. *Logs stay out of the repository.* The two-minute log (M3R-M6) is removed from the branch and kept on this Mac in `build/logs/`. It is still in the branch's history. Removing it there means rewriting history, so only the owner decides that. It shows when there was input, never what was typed.
 
 **Records corrected by the coordinator:** the R9 steps in the plan, Task 11's row, nine old findings that were finished but didn't say so, and "everything is checked", which claimed too much.
 
@@ -260,3 +260,20 @@ Both lessons are now in the rules every later reviewer gets.
 **Step 1 again, build (coordinator).** New app commit `f4632d4`, because the review's fixes changed the app and the installer. From a clean build: "Test run with 355 tests passed", "75 of 75 cases passed", both apps built and signed, and `check-app.sh` passed for Frog, Frog Dev and the saved copy. No warnings. [Full output](../evidence/milestone-3/step-1-build-and-tests.txt). R1 is run again on this build by the evaluator.
 
 **Asked the owner in chat,** at 20:02, whether they are at the Mac and ready for R2, R8 and R10.
+
+**The owner decided to make the repository public,** on Dec 14. They change the setting themselves; when this was written, at 15:16, GitHub still said `PRIVATE`.
+
+**Check before going public (coordinator):** searched the current files, every commit on every branch, and the text and comments of pull requests 1 and 2.
+
+| Looked for | Found |
+|---|---|
+| The owner's personal email | None. Commits use GitHub's no-reply address. |
+| Passwords, keys and tokens | None, by searching for common patterns |
+| Certificate holder's name and email | Left out of the evidence from the start |
+| Images | Three, showing only the frog |
+| Apple team ID | In [M1's signing evidence](../evidence/milestone-1/r1-signing.md). Not a secret: every signed app carries it. |
+| Mac user name | In the folder paths of three saved test outputs |
+| The two-minute log (decision 35) | In this branch's history. It has the frog's events and idle times, nothing typed. |
+| The owner's habits | The records give times of work, breaks and restarts |
+
+The design, the plan and `CLAUDE.md` now say the repository is public. Older entries that call it private are left alone, because it was then. `main` gets these changes when milestone 3 is merged.

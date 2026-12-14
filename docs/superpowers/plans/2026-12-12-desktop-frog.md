@@ -311,7 +311,7 @@ func rejectsBadOptions(_ a: [String]) { #expect(throws: (any Error).self) { try 
   `check-running.sh` proves that the *running* frog is the build we think it is. It finds exactly one process with that name, takes its app's path from `ps -o comm=`, checks that app's `FrogBuildCommit`, and checks that the process started after the app's program file was put there. That last part catches an old copy still running after its file was replaced.
 - [ ] **Step 7:** Run `scripts/build-app.sh && scripts/check-app.sh build/Frog.app`, then the same for `--dev`, giving the current commit each time. Expected: all `PASS`; with a wrong commit, `FAIL`. Then copy the app to a temporary folder, append one byte to the copy's program, and check the copy. Expected: `FAIL`, exit 1.
 - [ ] **Step 8: Commit** "Add project and signed app bundle"
-- [ ] **Step 9: Publish (coordinator), only after this task passes review.** `gh repo create desktop-frog --private --source .`, verify `gh repo view --json visibility` prints `PRIVATE`, and push `main` and `m1-on-screen`.
+- [ ] **Step 9: Publish (coordinator), only after this task passes review.** `gh repo create desktop-frog --private --source .`, verify `gh repo view --json visibility` prints `PRIVATE`, and push `main` and `m1-on-screen`. *(Done 2026-12-12. On 2026-12-14 the owner decided to make the repository public, so don't set it back to private.)*
 
 ### Task 2: A still frog in the corner
 
