@@ -195,3 +195,9 @@ Both lessons are now in the rules every later reviewer gets.
 **Builder cut off at 12:13** by the owner's usage limit. Work stopped until the owner continued it at 19:01. The coordinator checked before going on: one file changed and not committed (three new tests in `scripts/test-install.sh`), nothing left running, and the owner's Frog the same as before. It read the builder's two commands since it was woken: only the assigned work, inside its temporary folder.
 
 **Builder woken at 19:01** to carry on from those tests.
+
+**Builder returned from fix round 2 of the installer gaps,** at 19:05. Commit `24cd1f3`. The command for getting the old Frog back is now alone on the last line, and the new test runs it. The installer now recognizes its own new app by its identity on disk. Claimed: the three new cases failed before the fix; now 74 of 74 installer cases pass, three times in a row.
+
+**Check (coordinator):** on `24cd1f3`, `scripts/test.sh` printed "Test run with 354 tests passed" and `scripts/test-install.sh` "74 of 74 cases passed", both with exit code 0. The owner's Frog is unchanged and not running.
+
+**Installer re-reviewer woken** at 19:07 to check only these two fixes. Why not a new agent: it built none of this, it found both problems, and it can repeat its own tests.

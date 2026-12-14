@@ -111,9 +111,10 @@ All were the general-purpose type. "Uses" is how many times the agent used a too
 | 30 | 10:48 | Builder, installer and startup gaps | Sonnet | Four gaps from M1, and five leftovers from Task 8 | Done, with concerns | 61 | 234,000 | 23 |
 | | 11:27 | woken for fix round 1 | | Fourteen findings | Done, says all fourteen are fixed | 22 | 289,000 | 25 |
 | | 12:11 | woken for fix round 2 | | Two small findings | Cut off by the usage limit | 2 | | 1 |
-| | 19:01 | woken to continue | | The same two findings | *Working* | | | |
+| | 19:01 | woken to continue | | The same two findings | Done, says both are fixed | 5 | 301,000 | 5 |
 | 31 | 11:11 | Reviewer, installer and startup gaps | Opus | Check against the assignment, then quality | **Needs fixes:** 5 Important, 9 Minor | 24 | 157,000 | 15 |
 | 32 | 11:52 | Re-reviewer, installer and startup gaps | Sonnet | Only the fourteen fixes | All fixed, 2 new Minor | 35 | 117,000 | 18 |
+| | 19:07 | woken for fix round 2 | | Only the last two fixes | *Working* | | | |
 
 ## Each subagent, explained
 
