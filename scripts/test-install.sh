@@ -86,6 +86,7 @@ cat > "$T/shims/shim" <<'SHIM'
 # action: fail | before:SIGNAL | after:SIGNAL (sent to the install.sh whose pid is in $SHIM_PIDFILE)
 #         | plant (after the command, make a foreign folder at $SHIM_PLANT) | plantprev (before it, make
 #         a leftover .Frog-previous-N.app in $SHIM_PARENT with the pid of install.sh)
+#         | run (before the command, run $SHIM_RUN_CMD to its end: a second install at that very moment)
 #         | failsig:SIGNAL:MICROSECONDS (a signal now, the command fails, the same signal again that long
 #         after the failure, from a helper that outlives it)
 tool="${0##*/}"
@@ -107,6 +108,7 @@ if [ -f "${SHIM_RULES:-/nonexistent}" ]; then
             before:*) kill -"${act#before:}" "$(cat "$SHIM_PIDFILE")" ;;
             plantprev) mkdir -p "$SHIM_PARENT/.Frog-previous-$(cat "$SHIM_PIDFILE").app"; echo mine > "$SHIM_PARENT/.Frog-previous-$(cat "$SHIM_PIDFILE").app/marker" ;;
             plant) after="$after plant" ;;
+            run) bash -c "$SHIM_RUN_CMD" ;;
             failsig:*)
                 IFS=: read -r _ sig us <<< "$act"
                 python3 -I -c 'import os, signal, sys, time
@@ -761,6 +763,63 @@ expect_rc_not0
 expect_says "$T/src/new.app did not pass check-app.sh; nothing was changed"
 expect_commit "$(dest)" OLD "the old app"
 expect_no_junk
+finish_case
+
+# ===== Fix round 2 =====================================================================================
+
+# The restore command: take the line from the output, check it is ours, and run it.
+restore_line() { printf '%s\n' "$OUT" | grep '^mv -- ' | tail -1; }
+run_restore_line() { # runs the printed command in the temporary folder only; sets bad if it is not
+    local line; line="$(restore_line)"
+    [ -n "$line" ] || { bad "no line starting with 'mv -- ' in the output"; return; }
+    case "$line" in *"$T"/*"$T"/*) ;; *) bad "the command does not name two paths inside the test folder: $line"; return ;; esac
+    case "$line" in *";"*|*"&"*|*'|'*|*'$('*|*'`'*) bad "the command is not one plain mv: $line"; return ;; esac
+    ( cd "$T" && eval "$line" ) 2>&1 || bad "running the printed command failed: $line"
+}
+
+begin "the printed restore command is on its own line and, run as it stands, puts the old app back (path with a space)"
+DIR="$T/c$CASES with space"; mkdir -p "$DIR/apps"; : > "$DIR/rules"
+install_old
+rule "codesign|--verify --strict */apps/Frog.app|1|fail"
+rule "mv|*/.Frog-previous-*.app */apps/Frog.app|all|fail"
+run_install "$DIR" "$T/src/new.app"
+expect_rc_not0
+expect_says "NOT be put back"
+last="$(printf '%s\n' "$OUT" | tail -1)"
+case "$last" in "mv -- "*) ;; *) bad "the last line of the output is not the command alone: $last" ;; esac
+rm -rf "$(dest)"                                  # the failed new app is what is at DEST: clear it, then paste
+run_restore_line
+expect_commit "$(dest)" OLD "the old app, after running the printed command"
+finish_case
+
+begin "with something in the way, the printed command (after moving it aside as told) puts the old app back"
+install_old
+rule "mv|*/apps/Frog.app */.Frog-previous-*.app|1|after:plant"
+run_install "$DIR" "$T/src/new.app"
+expect_says "out of the way"
+last="$(printf '%s\n' "$OUT" | tail -1)"
+case "$last" in "mv -- "*) ;; *) bad "the last line of the output is not the command alone: $last" ;; esac
+mv "$(dest)" "$DIR/aside"                         # what the message tells the owner to do first
+run_restore_line
+expect_commit "$(dest)" OLD "the old app, after running the printed command"
+[ -f "$DIR/aside/foreign.txt" ] || bad "the foreign folder was lost"
+finish_case
+
+begin "a second install at the very moment of the first one's move: its checked app is not deleted by the first"
+install_old
+SHIM_RUN_CMD="env -u SHIM_RULES -u SHIM_PIDFILE FROG_TEST_DEST='$(dest)' '$INSTALL_SH' '$T/src/new.app' > '$DIR/b.out' 2>&1; echo \$? > '$DIR/b.rc'"
+guard_dest "$(dest)" || die "refusing to build a second install command for $(dest)"
+export SHIM_RUN_CMD
+rule "mv|*/.Frog-new-*.app */apps/Frog.app|1|run"
+run_install "$DIR" "$T/src/new.app"
+unset SHIM_RUN_CMD
+[ "$(cat "$DIR/b.rc" 2>/dev/null)" = 0 ] || bad "setup: the second install did not succeed: $(cat "$DIR/b.out" 2>/dev/null)"
+expect_commit "$(dest)" NEW "the second install's app"
+expect_checks_pass "$(dest)"
+expect_rc_not0
+expect_not_says "was restored"
+prev="$(ls -d "$DIR"/apps/.Frog-previous-*.app 2>/dev/null | head -1)"
+[ -n "$prev" ] && expect_commit "$prev" OLD "the kept old app" || bad "the old app is not kept"
 finish_case
 
 begin "nothing was left running by the tests"

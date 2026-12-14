@@ -37,6 +37,7 @@ PREVIOUS="$(unique_name previous)"
 # any moment finds the intent recorded; finish() then looks at the disk to see what happened.
 MOVING_OLD=0     # the old app is being (or has been) moved to $PREVIOUS
 PLACING_NEW=0    # the new app is being (or has been) moved to $DEST
+STAGED_ID=""     # device:inode of the staged copy; a rename keeps it, so it tells our app at $DEST from another
 DONE=0           # the new app is in place and has passed its check
 REASON=""        # why the script is stopping, when it is not a plain early failure
 SHOWN=0          # a FAIL line has been printed
@@ -74,7 +75,7 @@ frog_note() {
 # The last thing that runs, however the script ends (it is the EXIT trap, and a signal calls it
 # directly). $1 is the exit code when a signal calls it.
 finish() {
-    local code=${1:-$?} outcome="" back
+    local code=${1:-$?} outcome="" back="" cmd=""
     trap '' INT TERM HUP QUIT     # nothing may interrupt this, and it must not run twice
     trap - EXIT
     set +e                        # set -e is still on inside a trap: one failing step must not skip the rest
@@ -87,23 +88,26 @@ finish() {
         exit "$code"
     fi
     [ "$code" -ne 0 ] || code=1
-    back="mv -- $(printf '%q %q' "$PREVIOUS" "$DEST")"
+    back="mv -- $(printf '%q %q' "$PREVIOUS" "$DEST")"   # printed alone on the last line, to be pasted
     if [ "$MOVING_OLD" = 1 ] && [ -d "$PREVIOUS" ]; then
         # The old app is aside. At DEST there can be the new app this run put there, or, if
         # PLACING_NEW is 0, something that is not ours and is never deleted.
-        if [ "$PLACING_NEW" = 1 ] && [ -e "$DEST" ]; then rm_ours "$DEST"; fi
+        # (Our app only if it is the very folder we staged: another install may have put its own there.)
+        if [ "$PLACING_NEW" = 1 ] && [ -n "$STAGED_ID" ] && [ "$(stat -f %d:%i "$DEST" 2>/dev/null)" = "$STAGED_ID" ]; then
+            rm_ours "$DEST"
+        fi
         if [ -e "$DEST" ]; then
-            outcome="the old app could NOT be put back: something is at $DEST and is left alone. The old app is kept at $PREVIOUS. Move what is at $DEST out of the way, then run: $back"
+            outcome="the old app could NOT be put back: something is at $DEST and is left alone. The old app is kept at $PREVIOUS. Move what is at $DEST out of the way, then run the command below"; cmd="$back"
         elif mv "$PREVIOUS" "$DEST" && [ -d "$DEST" ] && [ ! -e "$PREVIOUS" ]; then
             outcome="the old app was restored"
         else
-            outcome="the old app could NOT be put back. It is kept at $PREVIOUS. To put it back, run: $back"
+            outcome="the old app could NOT be put back. It is kept at $PREVIOUS. To put it back, run the command below"; cmd="$back"
         fi
     elif [ "$PLACING_NEW" = 1 ] && [ -e "$DEST" ]; then
-        # a first install: there was no old app, so the new one must not stay
-        rm_ours "$DEST"
-        if [ -e "$DEST" ]; then outcome="the new app could not be removed from $DEST"
-        else outcome="the new app was removed; there is no old app to restore"; fi
+        # a first install: there was no old app, so the new one must not stay (if it is ours)
+        if [ -n "$STAGED_ID" ] && [ "$(stat -f %d:%i "$DEST" 2>/dev/null)" = "$STAGED_ID" ]; then rm_ours "$DEST"; fi
+        if [ ! -e "$DEST" ]; then outcome="the new app was removed; there is no old app to restore"
+        else outcome="the new app could not be removed from $DEST, or it is not ours and is left alone"; fi
     else
         outcome="nothing was changed"
     fi
@@ -116,6 +120,7 @@ finish() {
         REASON="the script stopped unexpectedly (exit code $code)"
     fi
     echo "FAIL: $REASON; $outcome" >&2
+    [ -z "$cmd" ] || echo "$cmd" >&2
     exit "$code"
 }
 on_signal() { # name, exit code. The EXIT trap must not run as well: finish() ends the script itself.
@@ -163,6 +168,7 @@ scripts/check-app.sh "$SRC" || fail "$SRC did not pass check-app.sh; nothing was
 
 ditto "$SRC" "$STAGED" || fail "could not copy $SRC; nothing was changed"
 scripts/check-app.sh "$STAGED" >/dev/null || fail "the copy did not pass check-app.sh; nothing was changed"
+STAGED_ID="$(stat -f %d:%i "$STAGED")"
 
 # Stop what runs from DEST, even when nothing is at DEST any more (see frog_pids in frog-dest.sh).
 PIDS="$(frog_pids "$DEST" "$TESTING")"
